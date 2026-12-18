@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إيطالي كل يوم</title>
+<meta name="claude:search" content="An intensive daily Italian course (A2 in 9 weeks, B2 in 25) for Arabic and English speakers, written in Egyptian Arabic, built around real-life phrases for travel, moving residence, paperwork, numbers, directions, food and conversation. Each day has a mission: spaced-repetition review, new phrases with audio and pronunciation, a numbers listening drill, a pronunciation checker that colours each word you say, and a timed conversation with an AI partner in role-play scenes, plus a grammar course up to B1 with drills, AI-written graded stories, slang and formal-register units, unit quizzes, a weekly exam and an AI-graded speaking test with a progress history. Red, blue and yellow Italian poster look with a street-facade illustration. Like a language-learning app or phrasebook with flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,600&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141112);--ink:light-dark(#1d191a,#f4efec);--mut:light-dark(#655d5f,#aba2a4);--line:light-dark(#e8e1de,#2f2829);--soft:light-dark(#f8f4f1,#1d191a);--red:light-dark(#b3202c,#d8414c);--redbg:#b3202c;--blue:light-dark(#1d5ca3,#79aee9);--yel:#f2b705;--ok:light-dark(#1f7a46,#5cc98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+[lang=it]{font-family:"Bodoni Moda",Georgia,serif;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;padding:6px 16px;cursor:pointer;font-weight:700}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.blu{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1b2c)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;width:100%}
+a{color:var(--blue)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+/* hero */
+header{background:var(--redbg);color:#fff;position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin-bottom:6px}
+.hero .it{font-size:clamp(22px,2.6vw,30px);font-style:italic;color:#ffe7a6;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
+.stat b{display:block;font-size:clamp(32px,4vw,46px);line-height:1;font-weight:800}
+.stat span{font-size:14px;opacity:.9}
+.hero svg{width:100%;height:auto;display:block;max-height:340px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:200px}}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a .pill{background:var(--yel);color:#1d191a;border-radius:999px;font-size:13px;padding:0 7px}
+section.view{display:none}section.view.on{display:block}
+/* today */
+.mission{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--soft)}
+.step .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;background:var(--bg);border:2px solid var(--ink)}
+.step.done{border-color:var(--ok)}.step.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.step h3{margin:0}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:9px}
+.step.done .bar i{background:var(--ok)}
+@media(max-width:560px){.step{grid-template-columns:44px minmax(0,1fr)}.step .n{width:44px;height:44px;font-size:18px}.step button{grid-column:1/-1}}
+.banner{border-radius:16px;padding:14px 18px;margin-bottom:16px;font-weight:600}
+.banner.warn{background:var(--yel);color:#1d191a}
+.banner.good{background:var(--ok);color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.phase{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.phase .track{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px;position:relative}
+.phase.cur .track{border-color:var(--red);background:var(--red);color:#fff}
+.phase.past .track{opacity:.6}
+.blue-band{background:var(--blue);color:light-dark(#fff,#0c1b2c)}
+.yel-band{background:var(--yel);color:#1d191a}
+.yel-band a{color:#1d191a}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-weight:700;font-size:15px}
+/* cards */
+.card{border:2px solid var(--ink);border-radius:22px;padding:clamp(18px,3vw,32px);background:var(--bg);max-width:720px;margin:0 auto;text-align:center;box-shadow:8px 8px 0 var(--yel)}
+.card .big{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:10px 0}
+.card .pr{font-size:20px;color:var(--blue);font-weight:700}
+.card .ar{font-size:22px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.ico{display:inline-flex;align-items:center;gap:6px}
+.ico svg{width:20px;height:20px}
+.heard{margin-top:12px;font-size:15px}
+.score{font-weight:800}
+.mic-only{display:none}body.mic .mic-only{display:inline-flex}
+body.listening .micbtn{background:var(--red);border-color:var(--red);color:#fff}
+.meta{font-size:14px;color:var(--mut);margin-bottom:6px}
+.empty{text-align:center;padding:30px 10px}
+/* lessons */
+details.unit{border:2px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--soft)}
+details.unit summary{cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;list-style:none;min-height:44px}
+details.unit summary::-webkit-details-marker{display:none}
+details.unit summary b{font-size:19px}
+details.unit .prog{font-size:14px;color:var(--mut)}
+details.unit[open]{border-color:var(--ink);background:var(--bg)}
+.tip{background:var(--yel);color:#1d191a;border-radius:12px;padding:10px 14px;margin:0 18px 12px;font-size:15px}
+.ph{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.ph .i{font-size:19px;text-align:left}
+.ph .p{color:var(--blue);font-size:14px;font-weight:600}
+.ph .a{font-weight:600}
+.ph button{min-height:44px;width:44px;padding:0;display:grid;place-items:center;border-width:0;background:var(--soft)}
+.ph.known .i::after{content:" ✓";color:var(--ok);font-family:Cairo,sans-serif}
+@media(max-width:600px){.ph{grid-template-columns:44px minmax(0,1fr)}.ph .a{grid-column:2}}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 16px}
+/* talk */
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.scen button{border-radius:999px;font-size:15px;min-height:44px}
+.scen button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chat{border:2px solid var(--line);border-radius:18px;padding:14px;min-height:300px;max-height:60vh;overflow-y:auto;background:var(--soft);display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px}
+.msg.ai{background:var(--bg);border:2px solid var(--ink);align-self:flex-start}
+.msg.me{background:var(--blue);color:light-dark(#fff,#0c1b2c);align-self:flex-end}
+.msg .it{font-size:19px}
+.msg .tr{font-size:15px;color:var(--mut);margin-top:4px}
+.msg .tr.hide{filter:blur(5px);cursor:pointer;user-select:none}
+.fix{background:var(--yel);color:#1d191a;border-radius:12px;padding:8px 12px;font-size:15px;align-self:stretch}
+.try{font-size:15px;align-self:flex-start}
+.try button{min-height:36px;font-size:15px;padding:2px 12px;border-width:1px}
+.inrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:10px}
+.timer{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1}
+@media(max-width:560px){.inrow{grid-template-columns:minmax(0,1fr) auto}.inrow .send{grid-column:1/-1}}
+/* numbers */
+.numans{max-width:280px;margin:14px auto 0;text-align:center;font-size:24px;direction:ltr}
+.modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* method */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.fact{border-top:4px solid var(--ink);padding-top:10px}
+.fact h3{margin-bottom:4px}
+.split{display:flex;height:54px;border-radius:12px;overflow:hidden;font-weight:800;font-size:15px}
+.split div{display:grid;place-items:center;text-align:center;padding:0 6px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.key{border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.key b[lang=it]{font-size:20px}
+.prose{max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px;margin-bottom:24px}
+.kpis div{border-top:4px solid var(--ink);padding-top:8px}.kpis b{display:block;font-size:clamp(30px,4vw,42px);line-height:1.1;font-weight:800}.kpis span{font-size:14px;color:var(--mut)}
+.opts{display:grid;gap:8px;margin-top:14px}.opts button{text-align:start;font-weight:600;border-width:2px}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.opts button.wrongo{background:var(--red);border-color:var(--red);color:#fff;opacity:1}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.tiles button{font-size:18px;border-width:2px;min-width:44px}
+.tiles.ans{min-height:60px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.hrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.hrow .bar{margin:0;height:14px}.hrow .bar i.ok{background:var(--ok)}
+.urow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.urow .s{font-weight:800}.urow .s.pass{color:var(--ok)}
+.msg.grade{max-width:100%;align-self:stretch;background:var(--bg);border:3px solid var(--blue)}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.gl{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;border:2px solid var(--line);background:var(--soft);padding:10px 14px;font-weight:400}
+.gl .lv{font-weight:800;color:var(--blue)}.gl .s{font-weight:800}.gl .s.pass{color:var(--ok)}
+.drow{display:flex;gap:10px;align-items:center}.drow button{flex:none;padding:8px 12px}.drill{padding:12px 0;border-bottom:1px solid var(--line)}.drill .i{font-size:19px}.drill input{max-width:320px;margin-top:6px}
+.gres{font-weight:700;margin-top:4px;font-size:15px}
+.story{font-size:21px;line-height:1.8;margin:14px 0}.sent{cursor:pointer;border-radius:6px;padding:1px 2px}.sent:hover,.sent:focus{background:var(--yel);color:#1d191a;outline:none}.sent.on{background:var(--yel);color:#1d191a}
+.en{direction:ltr;unicode-bidi:isolate;font-family:Cairo,system-ui,sans-serif;font-size:15px;color:var(--mut);font-weight:400}
+.card .en{font-size:17px;margin-top:2px}
+.pw{display:inline-block;padding:2px 8px;margin:3px;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.pw.ok{background:var(--ok);color:#fff}.pw.near{background:var(--blue);color:light-dark(#fff,#0c1b2c)}.pw.bad{background:var(--red);color:#fff}.pw.no{border-color:var(--line)}
+.bigmic{width:96px;height:96px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--red);border-color:var(--red);color:#fff}
+.bigmic svg{width:40px;height:40px}body.listening .bigmic{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tips{text-align:start;background:var(--yel);color:#1d191a;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
+.micnote{color:var(--red);font-size:14px}
+.kbIn{font-size:18px}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>إيطالي كل يوم</h1>
+      <p class="it" lang="it">Parla italiano, ogni giorno.</p>
+      <p style="margin:0 0 18px;max-width:52ch">جمل حقيقية هتستخدمها من أول ما تنزل المطار لحد ما تستلم الباسبور الجديد وتقعد تدردش مع أبوك بالإيطالي.</p>
+      <div class="stats">
+        <div class="stat"><b id="sDays">—</b><span>يوم فاضل على السفر</span></div>
+        <div class="stat"><b id="sStreak">0</b><span>يوم ورا بعض</span></div>
+        <div class="stat"><b id="sKnown">0</b><span>جملة اتعلمتها</span></div>
+        <div class="stat"><b id="sWeek">1</b><span>الأسبوع من ٢٥</span></div>
+      </div>
+    </div>
+    <svg viewBox="0 0 520 340" role="img" aria-label="واجهة بيت إيطالي فيه بار، وفقاعة كلام بتقول تشاو">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d23a45"/><stop offset="1" stop-color="#b3202c"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4c770"/><stop offset="1" stop-color="#e9a94a"/></linearGradient>
+        <linearGradient id="wall2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0dcc0"/><stop offset="1" stop-color="#dfc29c"/></linearGradient>
+      </defs>
+      <rect width="520" height="340" fill="url(#sky)"/>
+      <path d="M0 250 Q60 200 120 230 T260 220 T400 215 T520 225 V340 H0Z" fill="#9c1a25" opacity=".6"/>
+      <!-- left building -->
+      <rect x="40" y="70" width="210" height="270" fill="url(#wall)"/>
+      <rect x="220" y="70" width="30" height="270" fill="#c98a33" opacity=".55"/>
+      <rect x="32" y="60" width="226" height="16" fill="#8f4b1c"/>
+      <g fill="#2f2a2b">
+        <path d="M66 150 v-36 a18 18 0 0 1 36 0 v36z"/><path d="M128 150 v-36 a18 18 0 0 1 36 0 v36z"/><path d="M190 150 v-36 a18 18 0 0 1 36 0 v36z"/>
+      </g>
+      <g fill="#1f6b4f"><rect x="54" y="98" width="12" height="52"/><rect x="102" y="98" width="12" height="52"/><rect x="116" y="98" width="12" height="52"/><rect x="164" y="98" width="12" height="52"/><rect x="178" y="98" width="12" height="52"/><rect x="226" y="98" width="12" height="52" opacity=".9"/></g>
+      <rect x="60" y="150" width="48" height="6" fill="#8f4b1c"/><rect x="122" y="150" width="48" height="6" fill="#8f4b1c"/><rect x="184" y="150" width="48" height="6" fill="#8f4b1c"/>
+      <circle cx="76" cy="146" r="7" fill="#d8414c"/><circle cx="88" cy="144" r="6" fill="#2c8a5a"/><circle cx="200" cy="146" r="7" fill="#d8414c"/>
+      <!-- awning -->
+      <g><path d="M50 200 H240 L250 232 H40Z" fill="#fff"/>
+      <g fill="#1d5ca3"><path d="M50 200 h19 l-2 32 h-21z"/><path d="M88 200 h19 l1 32 h-21z"/><path d="M126 200 h19 l3 32 h-21z"/><path d="M164 200 h19 l5 32 h-21z"/><path d="M202 200 h19 l7 32 h-21z"/></g>
+      <path d="M40 232 q11 10 21 0 q11 10 21 0 q11 10 21 0 q11 10 21 0 q11 10 21 0 q11 10 21 0 q11 10 21 0 q11 10 21 0 q11 10 21 0 q11 10 21 0" fill="#fff"/></g>
+      <rect x="110" y="178" width="70" height="20" rx="3" fill="#1d191a"/><text x="145" y="193" direction="ltr" fill="#f2b705" font-family="Bodoni Moda,Georgia,serif" font-size="15" text-anchor="middle" font-weight="600">BAR</text>
+      <rect x="70" y="246" width="70" height="94" fill="#3a2f2c"/><rect x="76" y="252" width="58" height="60" fill="#f6d68a" opacity=".85"/>
+      <rect x="160" y="246" width="60" height="94" fill="#5a3a24"/><circle cx="208" cy="296" r="3" fill="#f2b705"/>
+      <!-- table -->
+      <ellipse cx="290" cy="334" rx="70" ry="8" fill="#000" opacity=".25"/>
+      <rect x="262" y="292" width="56" height="6" rx="3" fill="#2f2a2b"/><rect x="287" y="298" width="6" height="36" fill="#2f2a2b"/>
+      <path d="M280 280 h18 l-2 12 h-14z" fill="#fff"/><path d="M298 283 q7 0 5 6 q-2 3 -6 2" fill="none" stroke="#fff" stroke-width="2"/>
+      <!-- right building -->
+      <rect x="350" y="110" width="170" height="230" fill="url(#wall2)"/>
+      <rect x="344" y="100" width="182" height="14" fill="#7a3b17"/>
+      <g fill="#2f2a2b"><rect x="372" y="140" width="34" height="50"/><rect x="440" y="140" width="34" height="50"/><rect x="372" y="220" width="34" height="50"/><rect x="440" y="220" width="34" height="50"/></g>
+      <g fill="#b3202c"><rect x="362" y="140" width="10" height="50"/><rect x="406" y="140" width="10" height="50"/><rect x="430" y="140" width="10" height="50"/><rect x="474" y="140" width="10" height="50"/></g>
+      <!-- speech bubble -->
+      <path d="M300 24 h190 a16 16 0 0 1 16 16 v48 a16 16 0 0 1 -16 16 h-130 l-26 22 l4 -22 h-38 a16 16 0 0 1 -16 -16 v-48 a16 16 0 0 1 16 -16z" fill="#fff"/>
+      <text x="395" y="62" direction="ltr" unicode-bidi="embed" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-size="24" font-style="italic" font-weight="600" fill="#1d191a">Ciao! Come stai?</text>
+      <text x="395" y="90" text-anchor="middle" font-family="Cairo,sans-serif" font-size="15" fill="#b3202c" font-weight="700">أهلاً! عامل إيه؟</text>
+      <!-- passport -->
+      <g transform="translate(400 262) rotate(-8)"><rect width="62" height="82" rx="6" fill="#7a1a22"/><circle cx="31" cy="36" r="12" fill="none" stroke="#f2b705" stroke-width="2"/><rect x="14" y="58" width="34" height="3" fill="#f2b705"/><rect x="18" y="66" width="26" height="3" fill="#f2b705"/></g>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="أقسام">
+  <div class="scroll">
+    <a href="#oggi" data-v="oggi">النهاردة</a>
+    <a href="#ripasso" data-v="ripasso">مراجعة <span class="pill" id="duePill">0</span></a>
+    <a href="#nuove" data-v="nuove">جمل جديدة</a>
+    <a href="#parla" data-v="parla">اتكلم</a>
+    <a href="#pronuncia" data-v="pronuncia">نطق</a>
+    <a href="#numeri" data-v="numeri">أرقام</a>
+    <a href="#lezioni" data-v="lezioni">كل الدروس</a>
+    <a href="#grammatica" data-v="grammatica">قواعد</a>
+    <a href="#storie" data-v="storie">قصص</a>
+    <a href="#esami" data-v="esami">امتحانات</a>
+    <a href="#metodo" data-v="metodo">الطريقة</a>
+  </div>
+</nav>
+
+<main>
+<!-- TODAY -->
+<section class="view" id="v-oggi">
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <div id="banner"></div>
+      <h2>مهمة النهاردة</h2>
+      <p class="mut" style="margin-top:0">الخطوات دي = يوم محسوب. حوالي ساعة ونص على الموقع، وساعة ونص سمع بره الموقع. خلّصهم بالترتيب.</p>
+      <div class="mission" id="mission"></div>
+      <p id="gSug" style="margin-top:16px"></p>
+    </div>
+    <div>
+      <h2>الخطة: A2 في ٩ أسابيع، B2 في ٢٥</h2>
+      <div id="phases"></div>
+      <p class="small mut">المرحلة الحالية بالأحمر. الكويستورا والبيانات الشخصية بتيجي قبل ميعاد سفرك.</p>
+    </div>
+  </div></div>
+  <div class="band yel-band"><div class="wrap grid2">
+    <div>
+      <h2>العهد</h2>
+      <p style="margin-top:0">اكتب ليه بتعمل كده. هيظهر لك هنا كل يوم. لما تكسل، اقراه.</p>
+      <div class="field"><label for="pact">أنا بتعلم إيطالي عشان…</label>
+      <textarea id="pact" rows="3" placeholder="عشان لما أدخل الكويستورا لوحدي أتكلم وأخلّص ورقي من غير ما حد يترجم لي، وعشان أتكلم مع بابا بلغته."></textarea></div>
+      <p class="small" style="margin:0">القاعدة الوحيدة: <b>عمرك ما تفوّت يومين ورا بعض.</b> يوم واحد بيحصل، اتنين بيبقوا عادة.</p>
+    </div>
+    <div>
+      <h2>إعداداتك</h2>
+      <div class="field"><label>انقل تقدّمك لجهاز أو لينك تاني</label>
+      <div class="row" style="justify-content:flex-start;margin:0"><button id="exBtn">انسخ كود تقدّمي</button><button id="imBtn">حط كود تقدّم</button></div>
+      <textarea id="exTxt" rows="2" dir="ltr" style="display:none;font-size:12px;margin-top:6px"></textarea><p class="small mut" id="exMsg" style="margin:4px 0 0"></p></div>
+      <div class="field"><label for="trip">ميعاد السفر</label><input type="date" id="trip"></div>
+      <div class="field"><label for="per">جمل جديدة في اليوم</label>
+        <select id="per"><option value="10">١٠ (يوم مشغول)</option><option value="15">١٥ (مستحسن)</option><option value="20">٢٠</option><option value="25">٢٥ (وحش)</option></select></div>
+      <div class="field"><label for="voice">صوت النطق</label><select id="voice"></select></div>
+      <div class="field"><label for="rate">سرعة الكلام</label><select id="rate"><option value="0.8">أبطأ</option><option value="0.9">متوسط</option><option value="1">عادي زي الإيطاليين</option></select></div>
+      <div class="row" style="justify-content:flex-start;margin:0 0 12px"><button id="vTest" class="ico">اسمع تجربة</button></div>
+      <p class="small" id="vNote" style="margin:0 0 12px"></p>
+      <p class="small" id="syncNote" style="margin:0">التقدم بيتحفظ على الجهاز ده.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- REVIEW -->
+<section class="view" id="v-ripasso"><div class="band"><div class="wrap">
+  <h2>مراجعة</h2>
+  <p class="mut" style="margin-top:0">هتشوف المعنى بالعربي. <b>قولها بالإيطالي بصوت عالي الأول</b>، بعدين اقلب الكارت. ده أقوى تمرين للذاكرة.</p>
+  <div id="revTop" class="row" style="margin-bottom:12px"></div>
+  <div id="rev"></div>
+</div></div></section>
+
+<!-- NEW -->
+<section class="view" id="v-nuove"><div class="band"><div class="wrap">
+  <h2>جمل جديدة</h2>
+  <p class="mut" style="margin-top:0">اسمع الجملة ٣ مرات وكررها ورا الصوت (ده اسمه shadowing). متحفظش الكتابة، احفظ الصوت.</p>
+  <div id="learn"></div>
+</div></div></section>
+
+<!-- TALK -->
+<section class="view" id="v-parla"><div class="band"><div class="wrap grid2">
+  <div>
+    <h2>اتكلم</h2>
+    <div class="card" id="voiceCard" style="text-align:start;margin-bottom:24px">
+      <h3 style="margin-top:0">🎧 محادثة صوت مع Gemini أو Claude (ده الأهم)</h3>
+      <ol class="small" style="padding-inline-start:20px;margin:6px 0 10px">
+        <li>اختار الموقف، ودوس «انسخ».</li>
+        <li>افتح Gemini (أو Claude) ← شات جديد ← الزق الرسالة وابعتها، واستنى لما يرد.</li>
+        <li>في نفس الشات دوس زرار <b>Live</b> (الموجة 〰️ جنب خانة الكتابة) واتكلم معاه بصوتك ١٠ دقايق. متكتبش ومتبصش على الشاشة.</li>
+        <li>لما توقف قول «basta»، وهو هيقولك غلطاتك و٥ جمل تحفظها. ارجع هنا ودوس «خلصت».</li>
+      </ol>
+      <select id="vScen" aria-label="الموقف"></select>
+      <textarea id="vPrompt" readonly rows="5" dir="ltr" style="width:100%;margin-top:8px;font-size:13px"></textarea>
+      <div class="row"><button class="pri" id="vCopy">انسخ الرسالة</button><button id="vDone">خلصت ١٠ دقايق صوت ✓</button></div>
+      <p class="small mut" id="vMsg" style="margin:4px 0 0"></p>
+    </div>
+    <h3>أو اكتب هنا</h3>
+    <p class="mut" style="margin-top:0">اختار موقف. المدرس هيلعب الدور ويكلمك بالإيطالي، ويصحح غلطك بالمصري. اكتب أو اتكلم.</p>
+    <div class="scen" id="scen"></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="inrow">
+      <input id="say" placeholder="اكتب بالإيطالي… (لو مش عارف، اكتب بالعربي وهو هيعلمك)" autocomplete="off">
+      <button class="micbtn mic-only ico" id="sayMic" aria-label="اتكلم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="pri send" id="send">ابعت</button>
+    </div>
+    <p class="small mut" id="talkNote"></p>
+  </div>
+  <div>
+    <div class="meta">وقت الكلام النهاردة</div>
+    <div class="timer" id="tTimer">0:00</div>
+    <div class="bar"><i id="tBar" style="width:0"></i></div>
+    <p class="small mut" id="tGoal"></p>
+    <h3 style="margin-top:20px">لو وقفت ومش عارف تقول إيه</h3>
+    <div id="rescue"></div>
+    <h3 style="margin-top:20px">كلم نفسك (من غير إنترنت)</h3>
+    <p class="small mut" style="margin-top:0">جاوب على كل سؤال بصوت عالي ٣٠ ثانية. مش مهم الغلط، المهم متسكتش.</p>
+    <ol id="mono" style="padding-inline-start:20px"></ol>
+  </div>
+</div></div></section>
+
+<!-- NUMBERS -->
+<section class="view" id="v-numeri"><div class="band"><div class="wrap">
+  <h2>تمرين الأرقام</h2>
+  <p class="mut" style="margin-top:0">أصعب حاجة في أي بلد: لما البياع يقول السعر بسرعة. اسمع واكتب الرقم.</p>
+  <div class="modes" id="modes"></div>
+  <div class="card">
+    <div class="meta" id="nCount"></div>
+    <div class="row" style="margin-top:0">
+      <button class="pri ico" id="nPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>اسمع</button>
+      <button id="nSlow">ببطء</button>
+    </div>
+    <input id="nIn" class="numans" inputmode="decimal" placeholder="12,50" aria-label="الرقم اللي سمعته">
+    <div class="row"><button class="blu" id="nCheck">صح؟</button><button id="nShow">ورّيني</button><button id="nNext">اللي بعده</button></div>
+    <div class="heard" id="nRes"></div>
+  </div>
+</div></div></section>
+
+<!-- LESSONS -->
+<section class="view" id="v-lezioni"><div class="band"><div class="wrap">
+  <h2>كل الدروس</h2>
+  <p class="mut" style="margin-top:0">كل جملة في الموقع، مرتبة بالمواقف. اضغط على أي جملة تسمعها. علامة ✓ يعني اتعلمتها.</p>
+  <div class="ugrid" id="units"></div>
+</div></div></section>
+
+<!-- METHOD -->
+<section class="view" id="v-pronuncia"><div class="band"><div class="wrap">
+  <h2>اختبار النطق</h2>
+  <p class="mut prose" style="margin-top:0">اسمع الجملة، دوس على الميكروفون، وقولها. الموقع هيحوّل صوتك لكلام إيطالي ويقارنه بالجملة الصح. كل كلمة هتتلوّن: <b style="color:var(--ok)">أخضر</b> اتفهمت صح، <b style="color:var(--blue)">أزرق</b> قريبة، <b style="color:var(--red)">أحمر</b> متفهمتش. ودوس على أي كلمة عشان تسمعها لوحدها.</p>
+  <div class="field" style="max-width:420px"><label for="pSrc">بتتمرن على إيه؟</label><select id="pSrc"></select></div>
+  <div id="pron"></div>
+  <p class="small mut prose" style="margin-top:18px">الاختبار ده بيقيس حاجة واحدة: الكمبيوتر فهم كلامك ولا لأ. ولو الكمبيوتر فهمك، الإيطالي غالباً هيفهمك. بس مش بيقيس كل تفصيلة في اللكنة. الميكروفون بيشتغل على Chrome أو Edge على الكمبيوتر، أو على تطبيق Claude للكمبيوتر. على تطبيق الموبايل مش متاح.</p>
+</div></div></section>
+
+<section class="view" id="v-grammatica"><div class="band"><div class="wrap">
+  <h2>القواعد</h2>
+  <p class="mut prose" style="margin-top:0">١٩ درس من الصفر لحد مستوى B2. كل درس فيه شرح بالمصري وأمثلة بصوت وتمرين. الجمل بتعلمك تتكلم بسرعة، والقواعد بتخليك تعمل جمل جديدة بنفسك وتتكلم صح.</p>
+  <div id="gram"></div>
+</div></div></section>
+
+<section class="view" id="v-storie"><div class="band"><div class="wrap">
+  <h2>قصص</h2>
+  <p class="mut prose" style="margin-top:0">قصة قصيرة على قد مستواك. اسمعها الأول من غير ما تقرا، بعدين اقرا، ودوس على أي جملة عشان تشوف معناها. ده «السمع المفهوم» اللي بيبني ودنك.</p>
+  <div class="scen" id="stTopics"></div>
+  <p class="small mut" id="stNote"></p>
+  <div id="story"></div>
+</div></div></section>
+
+<section class="view" id="v-esami"><div class="band"><div class="wrap">
+  <div id="exam" style="display:none"></div>
+  <div id="exHome">
+    <h2>امتحانات وتقدمك</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div>
+        <h3>امتحان الأسبوع</h3>
+        <p id="wkTxt" style="margin-top:0"></p>
+        <button class="pri" id="wkGo">ابدأ امتحان الأسبوع</button>
+        <h3 style="margin-top:28px">امتحان شفهي مع ممتحن</h3>
+        <p class="mut" style="margin-top:0">٦ ردود منك من غير مساعدة ولا ترجمة. بعدها هتاخد مستواك (A0 لحد B1) ودرجة وكل غلطة بتصحيحها.</p>
+        <div class="scen" id="oral"></div>
+        <h3 style="margin-top:28px">آخر النتايج</h3>
+        <div id="hist"></div>
+      </div>
+      <div>
+        <h3>امتحان كل درس</h3>
+        <p class="mut small" style="margin-top:0">١٠ أسئلة: سمع، اختيار، ترتيب كلمات، وكتابة. ٨٠٪ أو أكتر يبقى نجحت في الدرس.</p>
+        <div id="uex"></div>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="view" id="v-metodo">
+  <div class="band"><div class="wrap">
+    <h2>إيه اللي بيخلي الواحد يتعلم أسرع؟</h2>
+    <p class="prose" style="margin-top:0"><b>الإجابة المختصرة:</b> السمع بيديك الكمية، والكلام بيخليك تستخدمها، والمراجعة بتمنعك تنسى. القراية أقل أهمية لهدفك. الموقع ده مبني على ٦ حاجات الأبحاث بتقول إنها بتشتغل:</p>
+    <div class="facts">
+      <div class="fact"><h3>تفتكر، متقراش تاني</h3><p>إنك تحاول تطلّع الجملة من دماغك قبل ما تشوفها بيثبتها أكتر بكتير من إنك تقراها تاني. (Roediger &amp; Karpicke، ٢٠٠٦). عشان كده المراجعة بتوريك العربي الأول.</p></div>
+      <div class="fact"><h3>مراجعة متباعدة</h3><p>تراجع الجملة بعد يوم، بعد ٣، بعد أسبوع، بعد شهر. بتفتكرها أكتر بكتير من المذاكرة مرة واحدة كبيرة. (Cepeda وزملاؤه، ٢٠٠٦ — تحليل لمئات التجارب). الموقع بيحسب المواعيد لوحده.</p></div>
+      <div class="fact"><h3>جمل كاملة، مش كلمات</h3><p>الناس بتتكلم بقطع جاهزة: «Posso pagare con la carta?». لما تحفظ القطعة كلها بتقدر تقولها على طول من غير ما تركّب قواعد في دماغك.</p></div>
+      <div class="fact"><h3>سمع كتير أصعب سنة بسيطة</h3><p>محتاج ساعات سمع لحاجة فاهم معظمها (Krashen). يوتيوب ببطء، بودكاست للمبتدئين، وكلام أبوك. ده اللي بيخلي ودنك تفهم السرعة الحقيقية.</p></div>
+      <div class="fact"><h3>اتكلم بدري</h3><p>لما تحاول تتكلم بتكتشف إنت ناقصك إيه بالظبط (Swain). عشان كده فيه ١٠ دقايق كلام كل يوم، حتى لو غلط.</p></div>
+      <div class="fact"><h3>إنجليزيتك ميزة</h3><p>آلاف الكلمات الإيطالية شبه الإنجليزي: -tion تبقى -zione (station = stazione)، و-ty تبقى -tà (city = città، university = università). لو مش عارف كلمة، جرّب الإنجليزي بنطق إيطالي، هتصيب كتير.</p></div>
+      <div class="fact"><h3>الشادوينج</h3><p>تسمع وتكرر ورا الصوت فوراً. بيحسّن النطق وفهم السمع مع بعض (دراسات Hamada على متعلمين يابانيين). اعمله وإنت ماشي أو في المواصلات.</p></div>
+    </div>
+  </div></div>
+  <div class="band blue-band"><div class="wrap grid2">
+    <div>
+      <h2>تقسيم الساعة اليومية</h2>
+      <div class="split" aria-label="تقسيم الوقت">
+        <div style="flex:4;background:#f2b705;color:#1d191a">سمع ٤٠٪</div>
+        <div style="flex:3.5;background:#b3202c;color:#fff">كلام ٣٥٪</div>
+        <div style="flex:2.5;background:#fff;color:#1d191a">مراجعة ٢٥٪</div>
+      </div>
+      <p>ساعة ونص على الموقع (مراجعة، جمل، أرقام، ٢٠ دقيقة كلام، قصة وقاعدة)، وساعة ونص سمع وإنت بتعمل حاجة تانية: مواصلات، جيم، مشي. من الأسبوع العاشر: مسلسل أو يوتيوب إيطالي بترجمة إيطالي مش إنجليزي.</p>
+      <h3>هل A2 في ٩ أسابيع وB2 في ٢٥ ممكن؟</h3>
+      <p>ممكن، بس بشرط واحد: <b>٣ ساعات كل يوم</b>. المعاهد بتقدّر إن الواحد محتاج حوالي ٢٠٠ ساعة عشان يوصل A2، وحوالي ٥٠٠–٦٠٠ ساعة عشان يوصل B2. ٣ ساعات × ٧ أيام × ٩ أسابيع ≈ ١٩٠ ساعة، و٢٥ أسبوع ≈ ٥٢٠ ساعة. إنجليزيتك هتوفر عليك كتير، لأن آلاف الكلمات شبه بعض. لو عملت ساعة بس في اليوم، الهدف هيتأخر للضعف. الأرقام دي تقريبية.</p>
+    </div>
+    <div>
+      <h2>ميزتك الكبيرة: أبوك</h2>
+      <ul>
+        <li>من الأسبوع الرابع: مكالمة ١٠ دقايق في الأسبوع معاه <b>بالإيطالي بس</b>. لو وقفت، قول «Come si dice…?».</li>
+        <li>رسايل الواتساب معاه بالإيطالي، حتى لو جملة واحدة: «Ciao papà, come stai?».</li>
+        <li>اطلب منه يسجل لك ڤويس ببطء للجمل اللي في درس الكويستورا والبيانات.</li>
+      </ul>
+      <h2 style="margin-top:24px">سمع من بره الموقع</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/@EasyItalian">Easy Italian</a> — ناس في الشارع في إيطاليا، بترجمة.</li>
+        <li><a href="https://coffeebreaklanguages.com/coffeebreakitalian/">Coffee Break Italian</a> — بودكاست من الصفر.</li>
+        <li><a href="https://www.youtube.com/@italianoautomatico">Italiano Automatico</a> — بعد الشهر التالت، كله بالإيطالي.</li>
+      </ul>
+      <p class="small">أسماء المصادر دي معروفة، بس لو حاجة اتغيرت ابحث عنها باسمها.</p>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>صوت إيطالي أحسن على جهازك</h2>
+    <p class="prose" style="margin-top:0">الموقع بيختار أحسن صوت إيطالي لقاه على جهازك. ولو نزّلت صوت عالي الجودة، النطق هيبقى طبيعي جداً. من «إعداداتك» في صفحة النهاردة تقدر تختار الصوت والسرعة.</p>
+    <ul class="prose">
+      <li><b>آيفون وآيباد:</b> Settings ← Accessibility ← Spoken Content ← Voices ← Italian ← نزّل <b>Alice</b> أو <b>Federica</b> بنسخة <b>Enhanced</b> أو <b>Premium</b>.</li>
+      <li><b>ماك:</b> System Settings ← Accessibility ← Spoken Content ← System voice ← Manage Voices ← Italiano.</li>
+      <li><b>أندرويد:</b> Settings ← Text-to-speech ← Google ← Install voice data ← Italiano. وكروم على أندرويد بيستخدم صوت Google الإيطالي.</li>
+      <li><b>ويندوز:</b> افتح الموقع من Edge، فيه أصوات «Natural» إيطالي ببلاش (زي Elsa وIsabella وDiego). أو Settings ← Time &amp; language ← Speech ← Add voices ← Italian.</li>
+    </ul>
+    <p class="small mut">الأصوات اللي جنبها ★ في القايمة هي الأصوات الطبيعية عالية الجودة. بعد ما تنزّل صوت جديد اقفل الموقع وافتحه تاني.</p>
+    <h2 style="margin-top:32px">إزاي تقرا النطق بالعربي</h2>
+    <p class="prose" style="margin-top:0">الكتابة العربية تحت كل جملة مساعدة بس. الصوت هو المرجع. القواعد دي هتريحك:</p>
+    <div class="keys" id="keys"></div>
+  </div></div>
+  <div class="band yel-band"><div class="wrap prose">
+    <h2>خطتك في إيطاليا</h2>
+    <p><b>لو عنوانك هو هو:</b> تحجز ميعاد في الكويستورا التابعة لعنوانك على <a href="https://www.passaportonline.poliziadistato.it/">موقع الباسبور بتاع الشرطة</a>، وتروح بالورق. كل الكلام اللي هتحتاجه في درس «عنوانك» ودرس «الكويستورا».</p>
+    <p><b>لو هتغيّر لعنوان جديد:</b> الأول تروح الـ<span lang="it">Anagrafe</span> في البلدية وتعمل تغيير عنوان (<span lang="it">cambio di indirizzo</span>). البوليس البلدي ممكن ييجي يتأكد، فخلي اسمك على الجرس. بعد كده الباسبور.</p>
+    <p>الورق المطلوب ومواعيد الحجز بتختلف من كويستورا للتانية، فبص على موقع الكويستورا بتاعتكم قبل ما تسافر. واتمرن على الموقفين في تبويب «اتكلم».</p>
+  </div></div>
+</section>
+</main>
+<footer class="band"><div class="wrap">التقدم بتاعك محفوظ ليك إنت بس. الجمل اتكتبت بإيطالي عادي بتاع كل يوم؛ لو أبوك قال حاجة مختلفة، صدّقه هو.</div></footer>
+
+<script>
+{
+const U=[
+{id:"saluti",t:"Saluti e presentazioni",ar:"التحية والتعارف",tip:"مع صحابك قول tu (كومي سطاي). مع أي موظف أو حد غريب قول Lei (كومي سطا). في الكويستورا والبلدية دايماً Lei.",p:[
+["Ciao!","تشاو","أهلاً / باي (مع الأصحاب)","Hi! / Bye! (with friends)"],
+["Buongiorno.","بون جورنو","صباح الخير (لحد العصر)","Good morning."],
+["Buonasera.","بوونا سيرا","مساء الخير","Good evening."],
+["Arrivederci.","آرّيڤيديرتشي","مع السلامة (رسمي)","Goodbye. (formal)"],
+["Come stai?","كومي سطاي؟","عامل إيه؟ (لصاحبك)","How are you? (to a friend)"],
+["Come sta?","كومي سطا؟","حضرتك عامل إيه؟","How are you? (formal)"],
+["Bene, grazie. E tu?","بيني، گراتسيي. إي تو؟","كويس، شكراً. وإنت؟","Fine, thanks. And you?"],
+["Come ti chiami?","كومي تي كيامي؟","اسمك إيه؟","What's your name?"],
+["Mi chiamo Ahmed.","مي كيامو أحمد","اسمي أحمد","My name is Ahmed."],
+["Piacere!","پياتشيري","تشرفنا","Nice to meet you!"],
+["Di dove sei?","دي دوڤي سيي؟","إنت منين؟","Where are you from?"],
+["Sono egiziano, ma sono nato in Italia.","سونو إجيتسيانو، ما سونو ناتو إن إيتاليا","أنا مصري، بس اتولدت في إيطاليا","I'm Egyptian, but I was born in Italy."],
+["Quanti anni hai?","كوانتي أنّي آي؟","عندك كام سنة؟","How old are you?"],
+["Ho venticinque anni.","أو ڤينتيتشينكوي أنّي","عندي ٢٥ سنة","I'm twenty-five."],
+["Per favore. Grazie. Prego.","پير فاڤوري. گراتسيي. پريگو","لو سمحت. شكراً. العفو/اتفضل","Please. Thank you. You're welcome."],
+["Scusi.","سكوزي","لو سمحت / آسف (لحد غريب)","Excuse me. (formal)"],
+["A domani!","آ دوماني","أشوفك بكرة","See you tomorrow!"],
+["Vivo a Londra, ma ho una casa in Italia.","ڤيڤو آ لوندرا، ما أو أونا كازا إن إيتاليا","ساكن في لندن، بس عندي بيت في إيطاليا","I live in London, but I have a house in Italy."],
+["Parlo arabo e inglese.","پارلو آرابو إي إنگليزي","بتكلم عربي وإنجليزي","I speak Arabic and English."]]},
+{id:"aiuto",t:"Sopravvivenza",ar:"جمل النجاة لما تتوه في الكلام",tip:"دي أهم وحدة. بالجمل دي تقدر تكمل أي كلام حتى لو مش فاهم نصه.",p:[
+["Non capisco.","نون كاپيسكو","مش فاهم","I don't understand."],
+["Può ripetere, per favore?","پوو ريپيتيري، پير فاڤوري؟","ممكن تعيد لو سمحت؟","Could you repeat, please?"],
+["Più piano, per favore.","پيو پيانو، پير فاڤوري","أبطأ شوية لو سمحت","More slowly, please."],
+["Parla inglese?","پارلا إنگليزي؟","بتتكلم إنجليزي؟","Do you speak English?"],
+["Parlo poco italiano.","پارلو پوكو إيتاليانو","بتكلم إيطالي شوية صغيرين","I speak a little Italian."],
+["Come si dice in italiano?","كومي سي ديتشي إن إيتاليانو؟","إزاي تتقال بالإيطالي؟","How do you say it in Italian?"],
+["Cosa vuol dire?","كوزا ڤوول ديري؟","يعني إيه؟","What does it mean?"],
+["Può scriverlo, per favore?","پوو سكريڤيرلو؟","ممكن تكتبها لو سمحت؟","Could you write it down, please?"],
+["Un momento, per favore.","أون مومينتو، پير فاڤوري","لحظة لو سمحت","One moment, please."],
+["Ho una domanda.","أو أونا دوماندا","عندي سؤال","I have a question."],
+["Va bene. D'accordo.","ڤا بيني. داكّوردو","ماشي. متفقين","OK. Agreed."],
+["Non lo so.","نون لو سو","مش عارف","I don't know."],
+["Mi può aiutare?","مي پوو آيوتاري؟","ممكن تساعدني؟","Can you help me?"],
+["Sì. No. Forse.","سي. نو. فورسي","أيوه. لأ. يمكن","Yes. No. Maybe."]]},
+{id:"numeri",t:"Numeri e prezzi",ar:"الأرقام والأسعار",tip:"٢١ = ventuno و٢٨ = ventotto (الحرف الأخير من العشرات بيقع). السنة بتتقال رقم واحد طويل: 2027 = duemilaventisette. اتمرن في تبويب «أرقام».",p:[
+["uno, due, tre, quattro, cinque","أونو، دوي، تري، كواتّرو، تشينكوي","١، ٢، ٣، ٤، ٥","one, two, three, four, five"],
+["sei, sette, otto, nove, dieci","سيي، سيتّي، أوتّو، نوڤي، دييتشي","٦، ٧، ٨، ٩، ١٠","six, seven, eight, nine, ten"],
+["undici, dodici, tredici, quattordici, quindici","أونديتشي، دوديتشي، تريديتشي، كواتّورديتشي، كوينديتشي","١١ لحد ١٥","eleven to fifteen"],
+["sedici, diciassette, diciotto, diciannove, venti","سيديتشي، ديتشاسّيتّي، ديتشوتّو، ديتشانّوڤي، ڤينتي","١٦ لحد ٢٠","sixteen to twenty"],
+["trenta, quaranta, cinquanta, sessanta","ترينتا، كوارانتا، تشينكوانتا، سيسّانتا","٣٠، ٤٠، ٥٠، ٦٠","thirty, forty, fifty, sixty"],
+["settanta, ottanta, novanta, cento","سيتّانتا، أوتّانتا، نوڤانتا، تشينتو","٧٠، ٨٠، ٩٠، ١٠٠","seventy, eighty, ninety, a hundred"],
+["mille, duemila","ميلّي، دويميلا","١٠٠٠، ٢٠٠٠","a thousand, two thousand"],
+["Quanto costa?","كوانتو كوستا؟","بكام؟","How much is it?"],
+["Quanto costano?","كوانتو كوستانو؟","دول بكام؟","How much are they?"],
+["Costa dodici euro e cinquanta.","كوستا دوديتشي إيورو إي تشينكوانتا","بـ ١٢ يورو و٥٠","It's twelve euros fifty."],
+["È troppo caro.","إي تروپّو كارو","ده غالي أوي","It's too expensive."],
+["Posso pagare con la carta?","پوسّو پاگاري كون لا كارتا؟","ينفع أدفع بالكارت؟","Can I pay by card?"],
+["Il mio numero di telefono è...","إل ميو نوميرو دي تيليفونو إي","رقم تليفوني هو...","My phone number is..."]]},
+{id:"verbi",t:"Verbi chiave",ar:"موتور الكلام: أهم ١٠ أفعال",tip:"السر: voglio / posso / devo + فعل في المصدر = مئات الجمل. Voglio andare… Posso pagare… Devo firmare…",p:[
+["Sono, sei, è.","سونو، سيي، إي","أنا (أكون)، إنت، هو","I am, you are, he/she is."],
+["Ho, hai, ha.","أو، آي، آ","عندي، عندك، عنده (الـh مبتتنطقش)","I have, you have, he/she has."],
+["Vado, vai, va.","ڤادو، ڤاي، ڤا","أنا رايح، إنت رايح، هو رايح","I go, you go, he/she goes."],
+["Faccio, fai, fa.","فاتشو، فاي، فا","بعمل، بتعمل، بيعمل","I do, you do, he/she does."],
+["Voglio... Vorrei...","ڤوليو... ڤورّيي...","عايز... (وvorrei أأدب)","I want... I would like..."],
+["Voglio andare in centro.","ڤوليو آنداري إن تشينترو","عايز أروح وسط البلد","I want to go to the city centre."],
+["Posso entrare?","پوسّو إنتراري؟","ممكن أدخل؟","May I come in?"],
+["Devo andare.","ديڤو آنداري","لازم أمشي","I have to go."],
+["Ho fatto. Ho mangiato. Ho visto.","أو فاتّو. أو مانجاتو. أو ڤيستو","عملت. أكلت. شفت","I did. I ate. I saw."],
+["Sono andato. Sono arrivato ieri.","سونو آنداتو. سونو آرّيڤاتو ييري","رحت. وصلت امبارح","I went. I arrived yesterday."],
+["Ho detto. Ho capito.","أو ديتّو. أو كاپيتو","قلت. فهمت","I said. I understood."],
+["Domani andrò a Roma.","دوماني آندرو آ روما","بكرة هروح روما","Tomorrow I'll go to Rome."],
+["Mi piace. Non mi piace.","مي پياتشي. نون مي پياتشي","بحبه. مبحبوش","I like it. I don't like it."]]},
+{id:"tempo",t:"Orari e date",ar:"الوقت والمواعيد والتواريخ",tip:"الساعة: sono le + الرقم (sono le tre). ماعدا الساعة واحدة: è l'una. ونص = e mezza، وربع = e un quarto.",p:[
+["Che ore sono?","كي أوري سونو؟","الساعة كام؟","What time is it?"],
+["Sono le tre e mezza.","سونو لي تري إي ميدزا","الساعة ٣ ونص","It's half past three."],
+["È l'una.","إي لونا","الساعة واحدة","It's one o'clock."],
+["A che ora apre? A che ora chiude?","آ كي أورا آپري؟ آ كي أورا كيودي؟","بيفتح الساعة كام؟ بيقفل الساعة كام؟","What time does it open? What time does it close?"],
+["oggi, domani, ieri","أودجي، دوماني، ييري","النهاردة، بكرة، امبارح","today, tomorrow, yesterday"],
+["lunedì, martedì, mercoledì","لونيدي، مارتيدي، ميركوليدي","الاتنين، التلات، الأربع","Monday, Tuesday, Wednesday"],
+["giovedì, venerdì, sabato, domenica","جوڤيدي، ڤينيردي، ساباتو، دومينيكا","الخميس، الجمعة، السبت، الحد","Thursday, Friday, Saturday, Sunday"],
+["la mattina, il pomeriggio, la sera","لا ماتّينا، إل پوميريدجو، لا سيرا","الصبح، بعد الضهر، بالليل","the morning, the afternoon, the evening"],
+["Ho un appuntamento alle dieci.","أو أون آپّونتامينتو آلّي دييتشي","عندي ميعاد الساعة ١٠","I have an appointment at ten."],
+["Che giorno è oggi?","كي جورنو إي أودجي؟","النهاردة إيه؟","What day is it today?"],
+["gennaio, febbraio, marzo, aprile, maggio, giugno","جينّايو، فيبّرايو، مارتسو، آپريلي، مادجو، جونيو","يناير لحد يونيو","January to June"],
+["luglio, agosto, settembre, ottobre, novembre, dicembre","لوليو، آگوستو، سيتّيمبري، أوتّوبري، نوڤيمبري، ديتشيمبري","يوليو لحد ديسمبر","July to December"],
+["Sono in ritardo, mi scusi.","سونو إن ريتاردو، مي سكوزي","أنا متأخر، آسف","I'm late, sorry."],
+["Tra dieci minuti.","ترا دييتشي مينوتي","كمان ١٠ دقايق","In ten minutes."]]},
+{id:"strada",t:"Indicazioni",ar:"السؤال على الطريق",tip:"ابدأ دايماً بـ Scusi. وهتسمع destra (يمين) وsinistra (شمال) كتير — احفظهم كويس لأنهم بيتلخبطوا.",p:[
+["Scusi, dov'è la stazione?","سكوزي، دوڤي لا ستاتسيوني؟","لو سمحت، المحطة فين؟","Excuse me, where is the station?"],
+["Dove si trova la Questura?","دوڤي سي تروڤا لا كويستورا؟","الكويستورا (مكتب الجوازات) فين؟","Where is the Questura?"],
+["C'è una farmacia qui vicino?","تشي أونا فارماتشيا كوي ڤيتشينو؟","فيه صيدلية قريبة؟","Is there a pharmacy near here?"],
+["È lontano?","إي لونتانو؟","بعيد؟","Is it far?"],
+["Vada sempre dritto.","ڤادا سيمپري دريتّو","امشي على طول","Go straight on."],
+["Giri a destra. Giri a sinistra.","جيري آ ديسترا. جيري آ سينيسترا","لف يمين. لف شمال","Turn right. Turn left."],
+["al semaforo, all'incrocio","آل سيمافورو، آلّينكروتشو","عند الإشارة، عند التقاطع","at the traffic light, at the crossroads"],
+["È qui. È lì.","إي كوي. إي لي","هنا. هناك","It's here. It's there."],
+["Quanto ci vuole a piedi?","كوانتو تشي ڤوولي آ پيئيدي؟","ياخد قد إيه مشي؟","How long does it take on foot?"],
+["Mi sono perso.","مي سونو پيرسو","أنا تهت","I'm lost."],
+["Come arrivo a questo indirizzo?","كومي آرّيڤو آ كويستو إنديريتسو؟","أوصل للعنوان ده إزاي؟","How do I get to this address?"],
+["davanti, dietro, accanto","داڤانتي، دييترو، آكّانتو","قدام، ورا، جنب","in front, behind, next to"],
+["la prima strada a destra","لا پريما سترادا آ ديسترا","أول شارع يمين","the first street on the right"]]},
+{id:"bar",t:"Al bar e al ristorante",ar:"في البار والمطعم",tip:"في إيطاليا caffè يعني إسبريسو صغير. وفي بارات كتير بتدفع الأول على الكاشير وبعدين تاخد الإيصال للبار.",p:[
+["Un caffè, per favore.","أون كافّي، پير فاڤوري","قهوة إسبريسو لو سمحت","An espresso, please."],
+["Vorrei un cappuccino e un cornetto.","ڤورّيي أون كاپّوتشينو إي أون كورنيتّو","عايز كابتشينو وكرواسون","I'd like a cappuccino and a croissant."],
+["Un tavolo per uno, per favore.","أون تاڤولو پير أونو","ترابيزة لفرد واحد","A table for one, please."],
+["Posso vedere il menù?","پوسّو ڤيديري إل مينو؟","ممكن أشوف المنيو؟","Can I see the menu?"],
+["Cosa mi consiglia?","كوزا مي كونسيليا؟","تنصحني بإيه؟","What do you recommend?"],
+["C'è carne di maiale?","تشي كارني دي مايالي؟","فيه لحمة خنزير؟","Is there pork?"],
+["Non mangio maiale.","نون مانجو مايالي","مبكلش خنزير","I don't eat pork."],
+["Senza alcol, per favore.","سينتسا آلكول","من غير كحول","Without alcohol, please."],
+["Un'acqua naturale.","أوناكّوا ناتورالي","مية عادية (مش فوارة)","A still water."],
+["Il conto, per favore.","إل كونتو، پير فاڤوري","الحساب لو سمحت","The bill, please."],
+["Da portare via.","دا پورتاري ڤيا","تيك أواي","To take away."],
+["Dov'è il bagno?","دوڤي إل بانيو؟","الحمام فين؟","Where is the toilet?"],
+["Era tutto buonissimo!","إيرا توتّو بوونيسّيمو","كل حاجة كانت حلوة جداً","Everything was delicious!"]]},
+{id:"trasporti",t:"Trasporti",ar:"القطر والأتوبيس والمطار",tip:"تذكرة القطر الإقليمي والأتوبيس لازم تختمها (convalidare) في الماكينة قبل ما تركب، وإلا ممكن تدفع غرامة.",p:[
+["Un biglietto per Roma, per favore.","أون بيلْيِتّو پير روما","تذكرة لروما لو سمحت","A ticket to Rome, please."],
+["Solo andata o andata e ritorno?","سولو آنداتا أو آنداتا إي ريتورنو؟","ذهاب بس ولا ذهاب وعودة؟","Single or return?"],
+["Da quale binario parte?","دا كوالي بيناريو پارتي؟","بيطلع من أنهي رصيف؟","Which platform does it leave from?"],
+["A che ora parte il treno?","آ كي أورا پارتي إل تريينو؟","القطر بيقوم الساعة كام؟","What time does the train leave?"],
+["Il treno è in ritardo.","إل تريينو إي إن ريتاردو","القطر متأخر","The train is late."],
+["Dove compro il biglietto dell'autobus?","دوڤي كومپرو إل بيلْيِتّو ديلّاوتوبوس؟","أشتري تذكرة الأتوبيس منين؟","Where do I buy the bus ticket?"],
+["Devo convalidare il biglietto?","ديڤو كونڤاليداري إل بيلْيِتّو؟","لازم أختم التذكرة؟","Do I have to validate the ticket?"],
+["Questo autobus va in centro?","كويستو آوتوبوس ڤا إن تشينترو؟","الأتوبيس ده رايح وسط البلد؟","Does this bus go to the centre?"],
+["Qual è la prossima fermata?","كوال إي لا پروسّيما فيرماتا؟","المحطة الجاية إيه؟","What's the next stop?"],
+["Scendo qui.","شيندو كوي","هنزل هنا","I'm getting off here."],
+["Quanto costa fino all'aeroporto?","كوانتو كوستا فينو آلّاإيروپورتو؟","بكام لحد المطار؟","How much is it to the airport?"],
+["la metro, il treno, l'autobus, l'aereo","لا ميترو، إل تريينو، لاوتوبوس، لاإيريو","المترو، القطر، الأتوبيس، الطيارة","the metro, the train, the bus, the plane"],
+["Il volo è cancellato.","إل ڤولو إي كانتشيلّاتو","الرحلة اتلغت","The flight is cancelled."]]},
+{id:"negozi",t:"Spesa e negozi",ar:"الشوبينج والسوبرماركت",tip:"Lo prendo = هاخده. وscontrino = الإيصال، اطلبه دايماً.",p:[
+["Sto solo guardando.","ستو سولو گواردَندو","بتفرج بس","I'm just looking."],
+["Avete l'acqua?","آڤيتي لاكّوا؟","عندكم مية؟","Do you have water?"],
+["Lo prendo.","لو پريندو","هاخده","I'll take it."],
+["un chilo, mezzo chilo","أون كيلو، ميدزو كيلو","كيلو، نص كيلو","a kilo, half a kilo"],
+["Posso provarlo?","پوسّو پروڤارلو؟","ممكن أقيسه؟","Can I try it on?"],
+["Ha una taglia più grande?","آ أونا تاليا پيو گراندي؟","عندك مقاس أكبر؟","Do you have a bigger size?"],
+["Mi fa uno sconto?","مي فا أونو سكونتو؟","تعملي خصم؟","Can you give me a discount?"],
+["Mi serve una busta.","مي سيرڤي أونا بوستا","محتاج كيس","I need a bag."],
+["Dove pago?","دوڤي پاگو؟","أدفع فين؟","Where do I pay?"],
+["Posso avere lo scontrino?","پوسّو آڤيري لو سكونترينو؟","ممكن الإيصال؟","Can I have the receipt?"],
+["Basta così, grazie.","باستا كوزي، گراتسيي","كده كفاية، شكراً","That's all, thanks."],
+["pane, latte, frutta, pollo, uova","پاني، لاتّي، فروتّا، پولّو، ووڤا","عيش، لبن، فاكهة، فراخ، بيض","bread, milk, fruit, chicken, eggs"]]},
+{id:"alloggio",t:"Alloggio",ar:"الفندق أو الشقة",tip:"Ho una prenotazione = عندي حجز. أول جملة هتقولها في أي فندق.",p:[
+["Ho una prenotazione a nome Ahmed.","أو أونا پرينوتاتسيوني آ نومي أحمد","عندي حجز باسم أحمد","I have a booking under the name Ahmed."],
+["Per quante notti?","پير كوانتي نوتّي؟","كام ليلة؟","For how many nights?"],
+["Per tre notti.","پير تري نوتّي","تلات ليالي","For three nights."],
+["La colazione è inclusa?","لا كولاتسيوني إي إنكلوزا؟","الفطار معمول حسابه؟","Is breakfast included?"],
+["Qual è la password del Wi-Fi?","كوال إي لا پاسوورد ديل وايفاي؟","باسورد الواي فاي إيه؟","What's the Wi-Fi password?"],
+["La doccia non funziona.","لا دوتشا نون فونتسيونا","الدش مش شغال","The shower doesn't work."],
+["Non c'è acqua calda.","نون تشي آكّوا كالدا","مفيش مية سخنة","There's no hot water."],
+["Posso lasciare le valigie qui?","پوسّو لاشاري لي ڤاليجي كوي؟","ممكن أسيب الشنط هنا؟","Can I leave my luggage here?"],
+["Ho perso la chiave.","أو پيرسو لا كيياڤي","ضيعت المفتاح","I lost the key."],
+["A che ora devo lasciare la camera?","آ كي أورا ديڤو لاشاري لا كاميرا؟","لازم أسيب الأوضة الساعة كام؟","What time do I have to leave the room?"],
+["Mi serve un asciugamano.","مي سيرڤي أون آشوگامانو","محتاج فوطة","I need a towel."]]},
+{id:"colla",t:"La colla della conversazione",ar:"لزق الكلام: إزاي تكمّل ١٠ دقايق",tip:"دي الكلمات اللي بتخليك تكسب وقت تفكر، وتخلي الطرف التاني يكمل الكلام. الإيطاليين بيستخدموها في كل جملة.",p:[
+["Allora...","آلّورا","طيب / بص...","So... / Well..."],
+["Cioè...","تشوي","يعني...","I mean..."],
+["Secondo me...","سيكوندو مي","في رأيي...","In my opinion..."],
+["Anche io. Neanche io.","آنكي إيو. نيانكي إيو","وأنا كمان. ولا أنا","Me too. Me neither."],
+["Infatti!","إنفاتّي","بالظبط!","Exactly!"],
+["Davvero?","داڤّيرو؟","بجد؟","Really?"],
+["Che bello! Che peccato!","كي بيلّو! كي پيكّاتو!","حلو أوي! يا خسارة!","How nice! What a pity!"],
+["Comunque...","كومونكوي","على العموم...","Anyway..."],
+["Non ho capito l'ultima parola.","نون أو كاپيتو لولتيما پارولا","مفهمتش آخر كلمة","I didn't get the last word."],
+["Come hai detto?","كومي آي ديتّو؟","قلت إيه؟","What did you say?"],
+["E tu cosa ne pensi?","إي تو كوزا ني پينسي؟","وإنت رأيك إيه؟","And what do you think?"],
+["Raccontami!","راكّونتامي","احكيلي!","Tell me!"],
+["Aspetta, fammi pensare.","آسپيتّا، فامّي پينساري","استنى، سيبني أفكر","Wait, let me think."],
+["Non so come dirlo...","نون سو كومي ديرلو","مش عارف أقولها إزاي...","I don't know how to say it..."]]},
+{id:"emozioni",t:"Emozioni e opinioni",ar:"مشاعرك ورأيك",tip:"عشان تعمل كلام حقيقي لازم تعرف تقول إنت حاسس بإيه ورأيك إيه. Penso che + sia (مش è) — هتفهمها في درس القواعد بتاع congiuntivo.",p:[
+["Sono contento.","سونو كونتينتو","أنا مبسوط","I'm happy."],
+["Sono stanco morto.","سونو ستانكو مورتو","أنا هلكان","I'm dead tired."],
+["Sono arrabbiato.","سونو آرّابّياتو","أنا متعصب","I'm angry."],
+["Sono preoccupato.","سونو پريوكّوپاتو","أنا قلقان","I'm worried."],
+["Mi annoio.","مي آنّويو","أنا زهقان","I'm bored."],
+["Ho fame. Ho sete. Ho sonno.","أو فامي. أو سيتي. أو سونّو","جعان. عطشان. عايز أنام","I'm hungry. I'm thirsty. I'm sleepy."],
+["Hai ragione.","آي راجوني","عندك حق","You're right."],
+["Sono d'accordo. Non sono d'accordo.","سونو داكّوردو. نون سونو داكّوردو","موافق. مش موافق","I agree. I don't agree."],
+["Penso che sia una buona idea.","پينسو كي سيا أونا بوونا إيديا","أعتقد إنها فكرة كويسة","I think it's a good idea."],
+["Mi sembra strano.","مي سيمبرا سترانو","شكلها غريبة","It seems strange to me."],
+["Non mi interessa.","نون مي إنتيريسّا","مش فارقة معايا","I'm not interested."],
+["Mi dispiace.","مي ديسپياتشي","أنا آسف / زعلان عشانك","I'm sorry."],
+["Che bello vederti!","كي بيلّو ڤيديرتي","فرحان إني شفتك!","So nice to see you!"],
+["Sono orgoglioso di te.","سونو أورگوليوزو دي تي","أنا فخور بيك","I'm proud of you."]]},
+{id:"giornata",t:"La mia giornata",ar:"يومك من الصبح لليل",tip:"لو عرفت تحكي يومك كله بالإيطالي، تقدر تتكلم ١٠ دقايق في أي حتة. اتمرن تحكيه بصوت عالي كل يوم بالليل.",p:[
+["Mi sveglio alle sette.","مي زڤيليو آلّي سيتّي","بصحى الساعة ٧","I wake up at seven."],
+["Mi alzo, mi lavo e mi vesto.","مي آلتسو، مي لاڤو إي مي ڤيستو","بقوم، أغسل وشي، وألبس","I get up, wash and get dressed."],
+["Faccio colazione.","فاتشو كولاتسيوني","بفطر","I have breakfast."],
+["Esco di casa alle otto.","إسكو دي كازا آلّي أوتّو","بخرج من البيت الساعة ٨","I leave home at eight."],
+["Prendo la metro per andare al lavoro.","پريندو لا ميترو پير آنداري آل لاڤورو","باخد المترو عشان أروح الشغل","I take the metro to go to work."],
+["Pranzo all'una.","پراندزو آلّونا","بتغدى الساعة ١","I have lunch at one."],
+["Torno a casa verso le sei.","تورنو آ كازا ڤيرسو لي سيي","برجع البيت حوالي ٦","I get home around six."],
+["Cucino la cena.","كوتشينو لا تشينا","بطبخ العشا","I cook dinner."],
+["Lavo i piatti.","لاڤو إي پياتّي","بغسل المواعين","I wash the dishes."],
+["Faccio la spesa il sabato.","فاتشو لا سپيزا إل ساباتو","بشتري الطلبات يوم السبت","I do the shopping on Saturday."],
+["Guardo una serie e vado a letto.","گواردو أونا سيريي إي ڤادو آ ليتّو","بتفرج على مسلسل وأنام","I watch a series and go to bed."],
+["Il fine settimana mi riposo.","إل فيني سيتّيمانا مي ريپوزو","في الويك إند بريّح","At the weekend I rest."]]},
+{id:"famiglia",t:"Famiglia e chiacchiere",ar:"الدردشة مع أبوك وصحابك",tip:"اسأل أسئلة مفتوحة (Cosa…? Come…? Perché…?) عشان الطرف التاني يتكلم أكتر وإنت تسمع أكتر.",p:[
+["Cosa fai nella vita?","كوزا فاي نيلّا ڤيتا؟","بتشتغل إيه؟","What do you do for a living?"],
+["Lavoro come ingegnere.","لاڤورو كومي إنجينييري","بشتغل مهندس","I work as an engineer."],
+["Ho un fratello e due sorelle.","أو أون فراتيلّو إي دوي سوريلّي","عندي أخ واحد وأختين","I have a brother and two sisters."],
+["Cosa ti piace fare?","كوزا تي پياتشي فاري؟","بتحب تعمل إيه؟","What do you like doing?"],
+["Mi piace il calcio.","مي پياتشي إل كالتشو","بحب الكورة","I like football."],
+["Per che squadra tifi?","پير كي سكوادرا تيفي؟","بتشجع أنهي فريق؟","Which team do you support?"],
+["Che hai fatto oggi?","كي آي فاتّو أودجي؟","عملت إيه النهاردة؟","What did you do today?"],
+["Oggi ho lavorato e poi sono uscito con gli amici.","أودجي أو لاڤوراتو إي پوي سونو أوشيتو كون لي آميتشي","النهاردة اشتغلت وبعدين خرجت مع صحابي","Today I worked and then went out with friends."],
+["Che tempo fa? Fa caldo. Fa freddo.","كي تيمپو فا؟ فا كالدو. فا فريدّو","الجو عامل إيه؟ حر. برد","What's the weather like? It's hot. It's cold."],
+["Hai mangiato?","آي مانجاتو؟","أكلت؟","Have you eaten?"],
+["Mi manchi, papà.","مي مانكي، پاپّا","وحشتني يا بابا","I miss you, dad."],
+["Ti voglio bene.","تي ڤوليو بيني","بحبك (للعيلة والأصحاب)","I love you. (family and friends)"],
+["Ci sentiamo dopo.","تشي سينتيامو دوپو","نتكلم بعدين","Talk to you later."]]},
+{id:"indirizzo",t:"Indirizzo e cosa devo fare",ar:"عنوانك وإزاي تشرح إنت عايز إيه",tip:"لو العنوان هو هو: قول عنوانك صح وخلاص. لو عنوان جديد (حتى في نفس البلدية) لازم تغيّره في الـAnagrafe في البلدية قبل الباسبور، وممكن البوليس البلدي (vigili) ييجي يتأكد. ولما تشرح طلباتك رتّبها: Prima… poi… alla fine… (الأول… بعدين… في الآخر…).",p:[
+["Sono già residente qui.","سونو جا ريزيدينتي كوي","أنا مقيم هنا أصلاً","I'm already a resident here."],
+["Il mio indirizzo è via Roma, numero dieci.","إل ميو إنديريتسو إي ڤيا روما، نوميرو دييتشي","عنواني: شارع روما، رقم ١٠","My address is Via Roma, number ten."],
+["Il codice postale è...","إل كوديتشي پوستالي إي","الرقم البريدي هو...","The postcode is..."],
+["Abito al secondo piano.","آبيتو آل سيكوندو پيانو","ساكن في الدور التاني","I live on the second floor."],
+["L'indirizzo è lo stesso.","لينديريتسو إي لو ستيسّو","العنوان هو هو","The address is the same."],
+["Ho cambiato indirizzo.","أو كامبياتو إنديريتسو","غيرت عنواني","I've changed address."],
+["Vorrei fare il cambio di indirizzo.","ڤورّيي فاري إل كامبيو دي إنديريتسو","عايز أعمل تغيير عنوان","I'd like to register a change of address."],
+["Il nuovo indirizzo è...","إل نووڤو إنديريتسو إي","العنوان الجديد هو...","The new address is..."],
+["Sono qui per rinnovare il passaporto.","سونو كوي پير رينّوڤاري إل پاسّاپورتو","أنا هنا عشان أجدد الباسبور","I'm here to renew my passport."],
+["Vorrei fare due cose.","ڤورّيي فاري دوي كوزي","عايز أعمل حاجتين","I'd like to do two things."],
+["Prima... poi... alla fine...","پريما... پوي... آلّا فيني...","الأول... بعدين... في الآخر...","First... then... finally..."],
+["Mi può dire cosa devo fare?","مي پوو ديري كوزا ديڤو فاري؟","ممكن تقولي أعمل إيه؟","Can you tell me what I need to do?"],
+["Il mio nome è sul campanello.","إل ميو نومي إي سول كامپانيلّو","اسمي مكتوب على الجرس","My name is on the doorbell."],
+["Mi serve un certificato di residenza.","مي سيرڤي أون تشيرتيفيكاتو دي ريزيدينتسا","محتاج شهادة سكن","I need a certificate of residence."],
+["Quanto tempo ci vuole?","كوانتو تيمپو تشي ڤوولي؟","ياخد قد إيه وقت؟","How long does it take?"]]},
+{id:"questura",t:"Questura e passaporto",ar:"الكويستورا وتجديد الباسبور",tip:"هتسمع الموظف يقول جمل بصيغة الأمر: Firmi (امضي)، Guardi qui (بص هنا)، Si accomodi (اتفضل اقعد). اتعلمهم عشان تفهم المطلوب منك.",p:[
+["Devo rinnovare il passaporto.","ديڤو رينّوڤاري إل پاسّاپورتو","لازم أجدد الباسبور","I need to renew my passport."],
+["Il mio passaporto sta per scadere.","إل ميو پاسّاپورتو ستا پير سكاديري","الباسبور بتاعي قرب يخلص","My passport is about to expire."],
+["Il mio passaporto è scaduto.","إل ميو پاسّاپورتو إي سكادوتو","الباسبور بتاعي خلص","My passport has expired."],
+["Ho prenotato un appuntamento online.","أو پرينوتاتو أون آپّونتامينتو أونلاين","حجزت ميعاد أونلاين","I booked an appointment online."],
+["Quali documenti servono?","كوالي دوكومينتي سيرڤونو؟","محتاج أنهي ورق؟","Which documents are needed?"],
+["Ecco il mio documento.","إيكّو إل ميو دوكومينتو","اتفضل الورقة/البطاقة بتاعتي","Here is my ID."],
+["la carta d'identità","لا كارتا ديدينتيتا","البطاقة الشخصية","the identity card"],
+["due fototessere","دوي فوتوتيسّيري","صورتين باسبور","two passport photos"],
+["la marca da bollo","لا ماركا دا بولّو","الدمغة (طابع الرسوم)","the revenue stamp (fee stamp)"],
+["la ricevuta del pagamento","لا ريتشيڤوتا ديل پاگامينتو","إيصال الدفع","the payment receipt"],
+["Devo pagare qualcosa?","ديڤو پاگاري كوالكوزا؟","لازم أدفع حاجة؟","Do I have to pay anything?"],
+["Quando sarà pronto?","كواندو سارا پرونتو؟","هيكون جاهز إمتى؟","When will it be ready?"],
+["Posso ritirarlo io?","پوسّو ريتيرارلو إيو؟","ممكن أستلمه بنفسي؟","Can I collect it myself?"],
+["Devo lasciare le impronte digitali?","ديڤو لاشاري لي إمپرونتي ديجيتالي؟","لازم أبصم؟","Do I have to give fingerprints?"],
+["Firmi qui, per favore.","فيرمي كوي، پير فاڤوري","امضي هنا لو سمحت (هتسمعها)","Sign here, please."],
+["Sono residente in questo comune.","سونو ريزيدينتي إن كويستو كوموني","أنا مقيم في البلدية دي","I'm a resident of this town."],
+["A quale sportello devo andare?","آ كوالي سپورتيلّو ديڤو آنداري؟","أروح أنهي شباك؟","Which counter should I go to?"],
+["Devo prendere il numero?","ديڤو پريندِري إل نوميرو؟","لازم آخد رقم دور؟","Do I have to take a number?"]]},
+{id:"dati",t:"Dati personali",ar:"بياناتك: لما يسألوك في البلدية أو الكويستورا",tip:"في التهجي الإيطاليين بيستخدموا أسامي مدن: A come Ancona، B come Bologna، M come Milano. اتمرن تتهجى اسمك كده.",p:[
+["Nome e cognome?","نومي إي كونْيومي؟","الاسم واسم العيلة؟","Name and surname?"],
+["Data di nascita?","داتا دي ناشيتا؟","تاريخ الميلاد؟","Date of birth?"],
+["Sono nato il tre marzo duemila.","سونو ناتو إل تري مارتسو دويميلا","اتولدت ٣ مارس ٢٠٠٠","I was born on the third of March, two thousand."],
+["Luogo di nascita?","لووگو دي ناشيتا؟","مكان الميلاد؟","Place of birth?"],
+["Sono nato a Milano.","سونو ناتو آ ميلانو","اتولدت في ميلانو","I was born in Milan."],
+["Ho la doppia cittadinanza, italiana ed egiziana.","أو لا دوپّيا تشيتّاديناندزا، إيتاليانا إد إجيتسيانا","معايا جنسيتين، إيطالي ومصري","I have dual citizenship, Italian and Egyptian."],
+["Indirizzo di residenza?","إنديريتسو دي ريزيدينتسا؟","عنوان سكنك؟","Address of residence?"],
+["Il codice fiscale?","إل كوديتشي فيسكالي؟","الكود الضريبي؟ (زي الرقم القومي)","Your tax code?"],
+["Stato civile? Celibe.","ستاتو تشيڤيلي؟ تشيليبي","الحالة الاجتماعية؟ أعزب","Marital status? Single."],
+["Professione?","پروفيسّيوني؟","المهنة؟","Occupation?"],
+["Mio padre si chiama...","ميو پادري سي كياما","أبويا اسمه...","My father's name is..."],
+["Quanto è alto? Un metro e ottanta.","كوانتو إي آلتو؟ أون ميترو إي أوتّانتا","طولك قد إيه؟ متر و٨٠","How tall are you? One metre eighty."],
+["Di che colore sono gli occhi? Castani.","دي كي كولوري سونو لي أوكّي؟ كاستاني","لون عينيك إيه؟ بني","What colour are your eyes? Brown."],
+["Compili questo modulo.","كومپيلي كويستو مودولو","املا الاستمارة دي","Fill in this form."],
+["Come si scrive?","كومي سي سكريڤي؟","بتتكتب إزاي؟","How do you spell it?"]]},
+{id:"telefono",t:"Telefono, SIM e banca",ar:"الموبايل والشريحة والفلوس",tip:"لما ترد على التليفون في إيطاليا بتقول Pronto? مش Ciao.",p:[
+["Vorrei una SIM con internet.","ڤورّيي أونا سيم كون إنتيرنيت","عايز شريحة فيها إنترنت","I'd like a SIM with internet."],
+["Quanti giga ci sono?","كوانتي جيگا تشي سونو؟","فيها كام جيجا؟","How many gigabytes are there?"],
+["Il mio telefono è scarico.","إل ميو تيليفونو إي سكاريكو","موبايلي فاصل شحن","My phone is dead."],
+["Posso caricare il telefono qui?","پوسّو كاريكاري إل تيليفونو كوي؟","ممكن أشحن الموبايل هنا؟","Can I charge my phone here?"],
+["Pronto? Chi parla?","پرونتو؟ كي پارلا؟","ألو؟ مين معايا؟","Hello? Who's speaking?"],
+["Mi richiami più tardi?","مي ريكيامي پيو تاردي؟","تكلمني بعدين؟","Can you call me back later?"],
+["C'è un bancomat qui vicino?","تشي أون بانكومات كوي ڤيتشينو؟","فيه ماكينة ATM قريبة؟","Is there a cash machine near here?"],
+["La carta non funziona.","لا كارتا نون فونتسيونا","الكارت مش شغال","The card doesn't work."],
+["Mi manda un messaggio?","مي ماندا أون ميسّادجو؟","تبعتلي رسالة؟","Can you send me a message?"]]},
+{id:"emergenze",t:"Emergenze e salute",ar:"الطوارئ والصحة",tip:"رقم الطوارئ الموحد في إيطاليا وأوروبا ١١٢. احفظه.",p:[
+["Aiuto!","آيوتو!","الحقوني!","Help!"],
+["Chiamate un'ambulanza!","كياماتي أونامبولانتسا!","اطلبوا إسعاف!","Call an ambulance!"],
+["Chiamate la polizia!","كياماتي لا پوليتسيا!","اطلبوا البوليس!","Call the police!"],
+["Mi sento male.","مي سينتو مالي","أنا تعبان","I feel ill."],
+["Mi fa male la testa.","مي فا مالي لا تيستا","راسي بتوجعني","I have a headache."],
+["Mi fa male lo stomaco.","مي فا مالي لو ستوماكو","معدتي بتوجعني","I have a stomach ache."],
+["Ho la febbre.","أو لا فيبّري","عندي سخونية","I have a fever."],
+["Ho bisogno di un medico.","أو بيزونْيو دي أون ميديكو","محتاج دكتور","I need a doctor."],
+["Dov'è l'ospedale?","دوڤي لوسپيدالي؟","المستشفى فين؟","Where is the hospital?"],
+["Ho perso il portafoglio.","أو پيرسو إل پورتافوليو","ضيعت المحفظة","I lost my wallet."],
+["Mi hanno rubato il telefono.","مي آنّو روباتو إل تيليفونو","اتسرق موبايلي","My phone was stolen."],
+["Devo fare una denuncia.","ديڤو فاري أونا دينونتشا","لازم أعمل محضر","I need to report it to the police."]]},
+{id:"gergo",t:"Il parlato e lo slang",ar:"العامية: زي ما الشباب بيتكلموا",tip:"دي لغة صحابك والشارع. مع موظف أو حد كبير متقولش Che palle ولا Sei fuori. بس لو فهمتها هتفهم ٩٠٪ من كلام الشباب.",p:[
+["Che figata!","كي فيگاتا!","جامد أوي! / تحفة!","That's awesome!"],
+["Boh.","بوه","معرفش (وإنت بتهز كتافك)","Dunno."],
+["Magari!","ماگاري!","ياريت!","I wish! / Hopefully!"],
+["Mannaggia!","مانّادجا!","يوه! / يا خبر! (لما حاجة تبوظ)","Damn! / Oh no!"],
+["Figurati!","فيگوراتي!","ولا يهمك / مفيش حاجة","Don't mention it!"],
+["Ci sta.","تشي ستا","منطقي / ماشي، معقول","Fair enough. / Makes sense."],
+["Mi raccomando!","مي راكّوماندو!","خلي بالك بقى! / أوعى تنسى","Don't forget! / Please make sure!"],
+["Ma dai!","ما داي!","لا يا شيخ! / بجد؟!","Come on! / No way!"],
+["Sei fuori?","سيي فووري؟","إنت اتجننت؟","Are you crazy?"],
+["Non mi va.","نون مي ڤا","مليش مزاج","I don't feel like it."],
+["Ti va di uscire stasera?","تي ڤا دي أوشيري ستازيرا؟","ليك مزاج نخرج الليلة؟","Do you fancy going out tonight?"],
+["Fa niente.","فا نيينتي","مش مشكلة","Never mind."],
+["Che casino!","كي كازينو!","إيه الهرجلة دي!","What a mess!"],
+["Che schifo!","كي سكيفو!","إيه القرف ده!","Gross!"],
+["Meno male!","مينو مالي!","الحمد لله / كويس إنها جت كده","Thank goodness!"],
+["Sbrigati!","زبريگاتي!","اخلص! / بسرعة","Hurry up!"],
+["Tranquillo!","ترانكويلّو!","ريّح / متقلقش","Relax! / Don't worry!"],
+["Che palle!","كي پالّي!","يا ساتر على الملل! (عامية قليلة الأدب شوية)","What a drag! (rude-ish)"],
+["Vabbè.","ڤابّي","خلاص ماشي","Oh well. / Fine."],
+["Ci vediamo!","تشي ڤيدييامو!","نتقابل!","See you!"]]},
+{id:"modi",t:"Modi di dire",ar:"تعبيرات وأمثال بيقولوها كل يوم",tip:"التعبيرات دي هي اللي بتخلي كلامك يبان «إيطالي من جوه». متترجمهاش كلمة بكلمة، احفظ معناها.",p:[
+["In bocca al lupo! Crepi!","إن بوكّا آل لووپو! كريپي!","ربنا معاك! (قبل امتحان أو مقابلة) — والرد: Crepi!","Good luck! (reply: Crepi!)"],
+["Non vedo l'ora!","نون ڤيدو لورا!","مش قادر أستنى!","I can't wait!"],
+["Costa un occhio della testa.","كوستا أون أوكّيو ديلّا تيستا","غالي نار","It costs an arm and a leg."],
+["Sono al verde.","سونو آل ڤيردي","أنا مفلس","I'm broke."],
+["Acqua in bocca!","آكّوا إن بوكّا!","سر بينّا! متقولش لحد","Keep it to yourself!"],
+["Piove a catinelle.","پيووڤي آ كاتينيلّي","الدنيا بتمطر جامد","It's raining cats and dogs."],
+["Ogni morte di papa.","أونْيي مورتي دي پاپا","كل فين وفين","Once in a blue moon."],
+["Non ha peli sulla lingua.","نون آ پيلي سولّا لينگوا","بيقول اللي في دماغه على طول","He doesn't mince his words."],
+["Chi dorme non piglia pesci.","كي دورمي نون پيليا پيشي","اللي ينام ما ياخدش حاجة","The early bird catches the worm."],
+["Tutto fa brodo.","توتّو فا برودو","كله بيفيد","Every little helps."],
+["Ho preso un granchio.","أو پريزو أون گرانكيو","فهمت غلط / غلطت غلطة","I got it wrong."],
+["È una persona in gamba.","إي أونا پيرسونا إن گامبا","ده واحد شاطر وجدع","He's a capable person."],
+["Ha la testa tra le nuvole.","آ لا تيستا ترا لي نوڤولي","سرحان","He has his head in the clouds."],
+["Facciamo due passi?","فاتشامو دوي پاسّي؟","نتمشى شوية؟","Shall we go for a walk?"]]},
+{id:"formale",t:"Il registro formale",ar:"الكلام الرسمي: إيميلات ومكالمات ومكاتب",tip:"Lei / La / Le / Sua بحرف كبير في الإيميل يعني احترام. وكلمات زي potrebbe وsarebbe (الصيغة المؤدبة) بتخلي أي طلب محترم.",p:[
+["Gentile Signore, Gentile Signora,","جينتيلي سينْيوري، جينتيلي سينْيورا","السيد المحترم / السيدة المحترمة (أول الإيميل)","Dear Sir, Dear Madam,"],
+["Le scrivo per chiedere un'informazione.","لي سكريڤو پير كييديري أونينفورماتسيوني","بكتب لحضرتك عشان أسأل عن حاجة","I'm writing to ask for some information."],
+["Sarebbe possibile spostare l'appuntamento?","ساريبّي پوسّيبيلي سپوستاري لاپّونتامينتو؟","ممكن نغير الميعاد؟","Would it be possible to move the appointment?"],
+["Potrebbe dirmi a che ora apre l'ufficio?","پوتريبّي ديرمي آ كي أورا آپري لوفّيتشو؟","ممكن حضرتك تقولي المكتب بيفتح الساعة كام؟","Could you tell me what time the office opens?"],
+["Le sarei grato se mi rispondesse.","لي ساريي گراتو سي مي ريسپونديسّي","أكون ممتن لو حضرتك رديت عليا","I would be grateful if you could reply."],
+["In allegato trova i documenti.","إن آلّيگاتو تروڤا إي دوكومينتي","مرفق الورق","Please find the documents attached."],
+["La ringrazio per la disponibilità.","لا رينگراتسيو پير لا ديسپونيبيليتا","شكراً لحضرتك على تعاونك","Thank you for your help."],
+["Resto in attesa di una Sua risposta.","ريستو إن آتّيزا دي أونا سوا ريسپوستا","في انتظار رد حضرتك","I look forward to hearing from you."],
+["Cordiali saluti.","كورديالي سالوتي","مع خالص التحية","Kind regards."],
+["Mi scusi per il disturbo.","مي سكوزي پير إل ديستوربو","آسف على الإزعاج","Sorry to bother you."],
+["Mi può passare l'ufficio passaporti?","مي پوو پاسّاري لوفّيتشو پاسّاپورتي؟","ممكن تحولني على مكتب الجوازات؟","Could you put me through to the passport office?"],
+["Richiamo più tardi.","ريكيامو پيو تاردي","هتصل تاني بعدين","I'll call back later."],
+["Come posso aiutarLa?","كومي پوسّو آيوتارلا؟","أقدر أساعد حضرتك إزاي؟ (هتسمعها)","How can I help you? (formal)"]]},
+{id:"lavoro",t:"Lavoro e studio",ar:"الشغل والدراسة",tip:"Che lavoro fai? من أول الأسئلة اللي أي إيطالي هيسألها لك بعد اسمك.",p:[
+["Che lavoro fai?","كي لاڤورو فاي؟","بتشتغل إيه؟","What's your job?"],
+["Lavoro in un ufficio.","لاڤورو إن أون أوفّيتشو","بشتغل في مكتب","I work in an office."],
+["Lavoro a tempo pieno.","لاڤورو آ تيمپو پيينو","بشتغل دوام كامل","I work full-time."],
+["Lavoro da casa.","لاڤورو دا كازا","بشتغل من البيت","I work from home."],
+["Il mio capo è simpatico.","إل ميو كاپو إي سيمپاتيكو","مديري لطيف","My boss is nice."],
+["I miei colleghi sono bravi.","إي مييي كولّيگي سونو براڤي","زمايلي كويسين","My colleagues are good."],
+["Ho un colloquio di lavoro.","أو أون كولّوكويو دي لاڤورو","عندي إنترفيو شغل","I have a job interview."],
+["Quanto è lo stipendio?","كوانتو إي لو ستيپينديو؟","المرتب كام؟","How much is the salary?"],
+["Sono in ferie.","سونو إن فيريي","أنا في إجازة","I'm on holiday."],
+["Ho finito il turno.","أو فينيتو إل تورنو","خلصت الشيفت","I've finished my shift."],
+["Studio economia all'università.","ستوديو إيكونوميا آلّونيڤيرسيتا","بدرس اقتصاد في الجامعة","I study economics at university."],
+["Cerco lavoro.","تشيركو لاڤورو","بدور على شغل","I'm looking for work."]]},
+{id:"messaggi",t:"Messaggi e social",ar:"الرسايل والسوشيال ميديا",tip:"الإيطاليين بيختصروا في الشات: cmq = comunque، xké = perché، nn = non، tvb = ti voglio bene. لو أبوك بعتلك حاجة زي دي، دلوقتي هتفهمها.",p:[
+["Ci sei?","تشي سيي؟","إنت موجود؟ / فاضي؟","Are you there? / Are you free?"],
+["Che fai stasera?","كي فاي ستازيرا؟","هتعمل إيه الليلة؟","What are you doing tonight?"],
+["Scrivimi quando arrivi.","سكريڤيمي كواندو آرّيڤي","ابعتلي لما توصل","Text me when you arrive."],
+["Sto arrivando!","ستو آرّيڤاندو!","أنا جاي في السكة!","I'm on my way!"],
+["Scusa, ho visto ora il messaggio.","سكوزا، أو ڤيستو أورا إل ميسّادجو","آسف، لسه شايف الرسالة","Sorry, I've only just seen the message."],
+["Mandami la posizione.","ماندامي لا پوزيتسيوني","ابعتلي اللوكيشن","Send me your location."],
+["comunque, perché, non (cmq, xké, nn)","كومونكوي، پيركي، نون","على العموم، ليه/عشان، مش (اختصارات الشات)","anyway, why/because, not (chat abbreviations)"],
+["Ti voglio bene (tvb).","تي ڤوليو بيني","بحبك (للعيلة والصحاب)","I love you (tvb)."],
+["Un abbraccio!","أون آبّراتشو!","حضن! (آخر الرسالة)","A hug!"],
+["Buonanotte, a domani!","بوونانوتّي، آ دوماني!","تصبح على خير، أشوفك بكرة!","Good night, see you tomorrow!"]]},
+{id:"calcio",t:"Calcio e tempo libero",ar:"الكورة والفسح",tip:"الكورة أسهل طريقة تفتح بيها كلام مع أي إيطالي. اسأله: Per che squadra tifi?",p:[
+["Hai visto la partita?","آي ڤيستو لا پارتيتا؟","شفت الماتش؟","Did you see the match?"],
+["Chi ha vinto?","كي آ ڤينتو؟","مين كسب؟","Who won?"],
+["Abbiamo perso due a uno.","آبّيامو پيرسو دوي آ أونو","خسرنا ٢–١","We lost two-one."],
+["È finita pari.","إي فينيتا پاري","خلصت تعادل","It ended in a draw."],
+["Che gol!","كي گول!","إيه الجون ده!","What a goal!"],
+["L'arbitro è un disastro!","لاربيترو إي أون ديزاسترو!","الحكم ده مصيبة!","The referee is a disaster!"],
+["Era fuorigioco.","إيرا فووريجوكو","كان أوفسايد","It was offside."],
+["Forza Azzurri!","فورتسا آدزورّي!","يلا يا منتخب!","Come on, Italy!"],
+["Gioco a calcetto il giovedì.","جوكو آ كالتشيتّو إل جوڤيدي","بلعب خماسي يوم الخميس","I play five-a-side on Thursdays."],
+["Vado in palestra.","ڤادو إن پاليسترا","رايح الجيم","I'm going to the gym."],
+["Andiamo al cinema?","آندييامو آل تشينيما؟","نروح السينما؟","Shall we go to the cinema?"]]},
+{id:"discutere",t:"Discutere",ar:"تناقش زي الإيطاليين (B1–B2)",tip:"الكلمات دي هي الفرق بين واحد بيتكلم كويس وواحد بيتكلم «زي الإيطاليين». استخدمها في تبويب «اتكلم» في موقف «نقاش».",p:[
+["Dal mio punto di vista...","دال ميو پونتو دي ڤيستا","من وجهة نظري...","From my point of view..."],
+["Da un lato... dall'altro...","دا أون لاتو... دالّالترو","من ناحية... ومن ناحية تانية...","On the one hand... on the other..."],
+["Hai ragione, però...","آي راجوني، پيرو","عندك حق، بس...","You're right, but..."],
+["Non sono del tutto convinto.","نون سونو ديل توتّو كونڤينتو","مش مقتنع أوي","I'm not entirely convinced."],
+["Dipende.","ديپيندي","على حسب","It depends."],
+["Il problema è che...","إل پروبليما إي كي","المشكلة إن...","The problem is that..."],
+["A dire il vero...","آ ديري إل ڤيرو","بصراحة...","To be honest..."],
+["Per quanto riguarda il lavoro...","پير كوانتو ريگواردا إل لاڤورو","بالنسبة للشغل...","As far as work is concerned..."],
+["Tutto sommato, è andata bene.","توتّو سومّاتو، إي آنداتا بيني","في الآخر، عدّت على خير","All in all, it went well."],
+["Faccio un esempio.","فاتشو أون إيزيمپيو","هديك مثال","Let me give an example."],
+["Mi spiego?","مي سپييگو؟","فاهمني؟","Do you see what I mean?"],
+["Insomma...","إنسومّا","يعني في الآخر...","So basically..."],
+["Sono d'accordo fino a un certo punto.","سونو داكّوردو فينو آ أون تشيرتو پونتو","موافق لحد ما","I agree up to a point."],
+["In conclusione...","إن كونكلوزيوني","في النهاية...","In conclusion..."]]}
+];
+const G=[
+{id:"articoli",lv:"A1",t:"Articoli e genere",ar:"المذكر والمؤنث وأداة التعريف",ex:"كل اسم في الإيطالي يا مذكر يا مؤنث. غالباً اللي بيخلص بـ o مذكر (il libro) واللي بيخلص بـ a مؤنث (la casa). اللي بيخلص بـ e ممكن يبقى أي حاجة، فاحفظه مع أداته.\nأداة التعريف (ال): المذكر il. وقبل s + حرف ساكن أو قبل z بتبقى lo (lo zaino). وقبل حرف متحرك بتبقى l' (l'amico). المؤنث la، وقبل حرف متحرك l'.\nالجمع: o تبقى i، وa تبقى e. وأداة il تبقى i، وlo وl' للمذكر يبقوا gli، وla تبقى le.\nالنكرة (واحد/واحدة): un للمذكر، uno قبل s+ساكن وz، una للمؤنث، un' للمؤنث قبل متحرك.",
+tb:[["il libro, i libri","الكتاب، الكتب"],["lo studente, gli studenti","الطالب، الطلبة"],["l'amico, gli amici","الصاحب، الصحاب"],["la casa, le case","البيت، البيوت"],["l'ora, le ore","الساعة، الساعات"],["un caffè, uno zaino, una birra, un'amica","قهوة، شنطة ضهر، بيرة، صاحبة"]],
+dr:[["___ passaporto è scaduto.","Il","الباسبور خلص"],["Dove sono ___ documenti?","i","الورق فين؟"],["___ stazione è lontana.","La","المحطة بعيدة"],["Ho ___ amica a Roma.","un'","عندي صاحبة في روما"],["Dove sono ___ chiavi?","le","المفاتيح فين؟"],["___ studenti sono in classe.","Gli","الطلبة في الفصل"]]},
+{id:"presente",lv:"A1",t:"Il presente regolare",ar:"المضارع للأفعال العادية",ex:"الأفعال ٣ أنواع حسب آخرها: -are (parlare = يتكلم)، -ere (prendere = ياخد)، -ire (dormire = ينام). شيل الآخر وحط النهاية حسب الشخص.\nمش لازم تقول الضمير (io, tu…) لأن نهاية الفعل بتوضح مين.\nفيه أفعال -ire بتاخد isc في النص: capire = capisco, capisci, capisce, capiamo, capite, capiscono.",
+tb:[["io parlo, prendo, dormo","أنا"],["tu parli, prendi, dormi","إنت"],["lui / lei / Lei parla, prende, dorme","هو، هي، حضرتك"],["noi parliamo, prendiamo, dormiamo","إحنا"],["voi parlate, prendete, dormite","إنتوا"],["loro parlano, prendono, dormono","هم"]],
+dr:[["Io ___ (parlare) un po' di italiano.","parlo","بتكلم إيطالي شوية"],["Tu ___ (lavorare) a Londra?","lavori","إنت بتشتغل في لندن؟"],["Noi ___ (prendere) il treno.","prendiamo","إحنا بناخد القطر"],["Loro ___ (dormire) fino a tardi.","dormono","هم بيناموا لحد متأخر"],["Lei ___ (capire) l'inglese?","capisce","حضرتك بتفهم إنجليزي؟"],["Voi ___ (abitare) qui?","abitate","إنتوا ساكنين هنا؟"]]},
+{id:"irregolari",lv:"A1",t:"I verbi irregolari",ar:"أهم الأفعال الشاذة",ex:"الأفعال دي بتتقال كل دقيقة ومش ماشية على القاعدة، فاحفظها زي ما هي. اسمع كل سطر وكرره لحد ما يبقى زي الأغنية.",
+tb:[["essere: sono, sei, è, siamo, siete, sono","يكون"],["avere: ho, hai, ha, abbiamo, avete, hanno","عنده"],["andare: vado, vai, va, andiamo, andate, vanno","يروح"],["fare: faccio, fai, fa, facciamo, fate, fanno","يعمل"],["venire: vengo, vieni, viene, veniamo, venite, vengono","ييجي"],["stare: sto, stai, sta, stiamo, state, stanno","يبقى (حال)"],["dire: dico, dici, dice, diciamo, dite, dicono","يقول"],["uscire: esco, esci, esce, usciamo, uscite, escono","يخرج"]],
+dr:[["Noi ___ (andare) al mare domani.","andiamo","إحنا رايحين البحر بكرة"],["Loro ___ (avere) una casa a Napoli.","hanno","عندهم بيت في نابولي"],["Cosa ___ (fare) tu stasera?","fai","هتعمل إيه الليلة؟"],["Io ___ (venire) con te.","vengo","أنا جاي معاك"],["Come ___ (stare) i tuoi?","stanno","أهلك عاملين إيه؟"],["Io ___ (uscire) alle otto.","esco","بخرج الساعة ٨"]]},
+{id:"riflessivi",lv:"A1",t:"I verbi riflessivi",ar:"الأفعال اللي بترجع عليك (mi chiamo)",ex:"أفعال زي chiamarsi (اسمه)، svegliarsi (يصحى)، alzarsi (يقوم)، lavarsi (يغسل نفسه). قبل الفعل بتحط ضمير: mi, ti, si, ci, vi, si.\nفي الماضي بتاخد essere: mi sono svegliato = صحيت.",
+tb:[["mi chiamo","اسمي"],["ti svegli","إنت بتصحى"],["si alza","هو بيقوم"],["ci vediamo","بنشوف بعض"],["vi divertite","إنتوا بتنبسطوا"],["si sposano","هم بيتجوزوا"]],
+dr:[["Come ___ chiami?","ti","اسمك إيه؟"],["Io ___ sveglio presto.","mi","أنا بصحى بدري"],["Noi ___ vediamo domani.","ci","هنشوف بعض بكرة"],["Mio padre ___ chiama Marco.","si","أبويا اسمه ماركو"],["Ieri mi ___ svegliato tardi.","sono","امبارح صحيت متأخر"],["Voi ___ divertite?","vi","إنتوا مبسوطين؟"]]},
+{id:"preposizioni",lv:"A1",t:"Le preposizioni",ar:"حروف الجر (a, in, da, di, su)",ex:"a = في/لـ (مع المدن): a Roma. in = في (مع البلاد والأماكن): in Italia، in banca. da = من، أو عند حد: da Londra، dal medico. di = بتاع / من: di Milano. su = على. per = عشان / لـ. con = مع.\nلما الحرف ييجي قبل أداة تعريف بيلزقوا في بعض: a + il = al، in + il = nel، da + il = dal، di + il = del، su + il = sul. ومع la: alla, nella, dalla, della, sulla.",
+tb:[["Vado a Roma. Vado in Italia.","رايح روما. رايح إيطاليا"],["Vengo da Londra.","جاي من لندن"],["Vado dal medico.","رايح للدكتور"],["al bar, alla stazione","في البار، في المحطة"],["nel cassetto, nella borsa","في الدرج، في الشنطة"],["il libro del professore","كتاب الأستاذ"],["sul tavolo","على الترابيزة"]],
+dr:[["Abito ___ Londra.","a","ساكن في لندن"],["Sono nato ___ Italia.","in","اتولدت في إيطاليا"],["Torno ___ lavoro alle sei.","dal","برجع من الشغل الساعة ٦"],["Il passaporto è ___ borsa.","nella","الباسبور في الشنطة"],["Ci vediamo ___ stazione.","alla","نتقابل في المحطة"],["Le chiavi sono ___ tavolo.","sul","المفاتيح على الترابيزة"]]},
+{id:"passato",lv:"A2",t:"Il passato prossimo",ar:"الماضي (عملت، رحت)",ex:"الماضي = avere أو essere في المضارع + تصريف اسمه participio. -are تبقى -ato (parlato)، -ere تبقى -uto (avuto)، -ire تبقى -ito (dormito).\nمعظم الأفعال بتاخد avere. أفعال الحركة والتغيير (andare, venire, arrivare, partire, uscire, tornare, nascere, stare, essere) بتاخد essere، وساعتها آخر الكلمة بيتغير مع الفاعل: sono andato (ولد)، sono andata (بنت)، siamo andati (جمع).\nشواذ مهمين: fatto, detto, visto, preso, messo, scritto, letto, aperto, venuto, nato, stato.",
+tb:[["Ho mangiato una pizza.","أكلت بيتزا"],["Hai visto Marco?","شفت ماركو؟"],["Abbiamo preso il treno.","أخدنا القطر"],["Sono arrivato ieri.","وصلت امبارح"],["Mia madre è nata in Egitto.","أمي اتولدت في مصر"],["Siamo usciti tardi.","خرجنا متأخر"]],
+dr:[["Ieri ___ lavorato tanto.","ho","امبارح اشتغلت كتير"],["Sono ___ (andare) a Roma.","andato","رحت روما"],["Cosa hai ___ (fare) ieri?","fatto","عملت إيه امبارح؟"],["Mia sorella è ___ (arrivare) stamattina.","arrivata","أختي وصلت الصبح"],["Abbiamo ___ (vedere) un film.","visto","شفنا فيلم"],["Non ___ capito.","ho","مفهمتش"]]},
+{id:"imperfetto",lv:"A2",t:"L'imperfetto",ar:"الماضي المستمر (كنت بعمل)",ex:"بتستخدمه للعادة في الماضي (كنت بروح كل يوم)، وللوصف (كان الجو حلو)، وللحاجة اللي كانت شغالة لما حصلت حاجة تانية.\nالنهايات: -avo, -avi, -ava, -avamo, -avate, -avano. ومع -ere و-ire: -evo و-ivo. الشاذ المهم: essere = ero, eri, era, eravamo, eravate, erano.\nالفرق: Quando ero piccolo, andavo al mare (عادة) — Ieri sono andato al mare (مرة واحدة).",
+tb:[["Da piccolo abitavo a Londra.","وأنا صغير كنت ساكن في لندن"],["Era una bella giornata.","كان يوم حلو"],["Mentre dormivo, ha chiamato papà.","وأنا نايم، بابا اتصل"],["Facevamo sempre colazione insieme.","كنا دايماً بنفطر مع بعض"],["C'era tanta gente.","كان فيه ناس كتير"]],
+dr:[["Quando ___ (essere) bambino, giocavo a calcio.","ero","لما كنت صغير كنت بلعب كورة"],["Mio padre ___ (lavorare) in una fabbrica.","lavorava","أبويا كان بيشتغل في مصنع"],["Ieri ___ (fare) molto freddo.","faceva","امبارح كان برد جداً"],["Noi ___ (andare) al mare ogni estate.","andavamo","كنا بنروح البحر كل صيف"],["Mentre ___ (mangiare), è arrivato Luca.","mangiavo","وأنا باكل، لوكا وصل"],["C'___ molta gente alla festa.","era","كان فيه ناس كتير في الحفلة"]]},
+{id:"futuro",lv:"A2",t:"Il futuro semplice",ar:"المستقبل",ex:"النهايات: -rò, -rai, -rà, -remo, -rete, -ranno. أفعال -are بتبقى -erò: parlare = parlerò.\nشواذ: essere = sarò، avere = avrò، andare = andrò، fare = farò، venire = verrò، potere = potrò، dovere = dovrò.\nفي الكلام العادي الإيطاليين بيستخدموا المضارع كتير للمستقبل القريب: Domani vado a Roma.",
+tb:[["Domani partirò per l'Italia.","بكرة هسافر إيطاليا"],["Quando arriverai?","هتوصل إمتى؟"],["Sarà pronto la settimana prossima.","هيكون جاهز الأسبوع الجاي"],["Avremo tempo domani.","هيبقى عندنا وقت بكرة"],["Ti chiamerò stasera.","هكلمك الليلة"]],
+dr:[["Domani ___ (andare) in Questura.","andrò","بكرة هروح الكويستورا"],["Il passaporto ___ (essere) pronto lunedì.","sarà","الباسبور هيكون جاهز الاتنين"],["Noi ___ (avere) una risposta presto.","avremo","هيبقى عندنا رد قريب"],["Tu ___ (venire) alla festa?","verrai","هتيجي الحفلة؟"],["Io ti ___ (chiamare) domani.","chiamerò","هكلمك بكرة"],["Loro ___ (fare) le vacanze in Sicilia.","faranno","هيقضوا الإجازة في صقلية"]]},
+{id:"pronomi",lv:"A2",t:"I pronomi",ar:"الضماير (هاخده، هقوله)",ex:"مفعول مباشر (مين/إيه): mi, ti, lo (هو/ده), la (هي), ci, vi, li, le.\nمفعول غير مباشر (لمين): mi, ti, gli (ليه)، le (ليها)، Le (لحضرتك)، ci, vi, gli (ليهم).\nبيتحطوا قبل الفعل: Lo prendo = هاخده. Gli scrivo = هكتبله.\nne = منه/منها (كمية): Ne voglio due = عايز منه اتنين. ci = هناك: Ci vado domani = هروح هناك بكرة.",
+tb:[["Il passaporto? Lo rinnovo domani.","الباسبور؟ هجدده بكرة"],["La chiamo stasera.","هكلمها الليلة"],["Gli ho detto tutto.","قلتله كل حاجة"],["Le scrivo una mail.","هكتب لحضرتك إيميل"],["Quante ne vuoi? Ne voglio tre.","عايز كام منه؟ عايز تلاتة"],["Ci vado a piedi.","هروح هناك مشي"]],
+dr:[["Il biglietto? ___ compro alla stazione.","Lo","التذكرة؟ هشتريها من المحطة"],["La pizza? ___ prendo anch'io.","La","البيتزا؟ هاخدها أنا كمان"],["Marco? ___ telefono domani.","Gli","ماركو؟ هتصل بيه بكرة"],["Mele? ___ voglio un chilo.","Ne","تفاح؟ عايز منه كيلو"],["Roma? ___ vado a maggio.","Ci","روما؟ هروح هناك في مايو"],["Signora, ___ posso aiutare?","La","يا مدام، أقدر أساعدك؟"]]},
+{id:"condizionale",lv:"B1",t:"Il condizionale",ar:"الصيغة المؤدبة و«لو» (vorrei، potrei)",ex:"بتستخدمه عشان تطلب بأدب، أو تقول حاجة كنت هتعملها لو. النهايات: -rei, -resti, -rebbe, -remmo, -reste, -rebbero. ونفس شواذ المستقبل: vorrei, potrei, dovrei, sarei, avrei, andrei, farei.\nVorrei = عايز (بأدب). Potrebbe…? = ممكن حضرتك…؟ Dovrei = المفروض إني.",
+tb:[["Vorrei un caffè.","عايز قهوة (بأدب)"],["Potrebbe ripetere?","ممكن حضرتك تعيد؟"],["Dovrei studiare di più.","المفروض أذاكر أكتر"],["Mi piacerebbe vivere in Italia.","نفسي أعيش في إيطاليا"],["Sarebbe possibile pagare con la carta?","هل ممكن أدفع بالكارت؟"]],
+dr:[["___ (volere) un biglietto per Milano.","Vorrei","عايز تذكرة لميلانو"],["___ (potere) aiutarmi, per favore?","Potrebbe","ممكن حضرتك تساعدني؟"],["Io ___ (dovere) chiamare mio padre.","dovrei","المفروض أكلم أبويا"],["Mi ___ (piacere) andare a Venezia.","piacerebbe","نفسي أروح فينيسيا"],["___ (essere) possibile cambiare l'appuntamento?","Sarebbe","ممكن نغير الميعاد؟"],["Noi ___ (andare) volentieri.","andremmo","كنا نروح بكل سرور"]]},
+{id:"imperativo",lv:"B1",t:"L'imperativo",ar:"الأمر (امضي، استنى)",ex:"مع tu: أفعال -are بتخلص بـ a (parla!)، وأفعال -ere و-ire بتخلص بـ i (prendi! dormi!).\nمع Lei (رسمي): بتتعكس: -are بتخلص بـ i (parli!)، و-ere و-ire بتخلص بـ a (prenda! senta!).\nالنفي مع tu: non + المصدر: Non parlare!\nمهم تفهمه لأن الموظفين هيكلموك بيه: Firmi qui. Aspetti. Si accomodi.",
+tb:[["Aspetta! Aspetti!","استنى! (صاحب / رسمي)"],["Scusa! Scusi!","لو سمحت"],["Senti! Senta!","اسمع! / لو سمحت يا فندم"],["Vieni qui! Venga qui!","تعالى هنا"],["Firmi qui.","امضي هنا (رسمي)"],["Non preoccuparti!","متقلقش!"]],
+dr:[["(tu, guardare) ___ qui!","Guarda","بص هنا!"],["(Lei, firmare) ___ qui, per favore.","Firmi","امضي هنا لو سمحت"],["(tu, prendere) ___ l'autobus 64.","Prendi","خد الأتوبيس ٦٤"],["(Lei, aspettare) ___ un momento.","Aspetti","استنى لحظة"],["(tu) Non ___ (parlare) così!","parlare","متتكلمش كده!"],["(Lei, sentire) ___, scusi...","Senta","لو سمحت يا فندم..."]]},
+{id:"congiuntivo",lv:"B1",t:"Il congiuntivo presente",ar:"بعد penso che و spero che",ex:"بعد أفعال الرأي والأمل والشك (penso che، credo che، spero che، voglio che، è importante che) الفعل بيتغير لصيغة اسمها congiuntivo.\n-are بتبقى -i: che parli. -ere و-ire بتبقى -a: che prenda، che dorma.\nشواذ مهمين: essere = sia، avere = abbia، andare = vada، fare = faccia، potere = possa، stare = stia.\nالإيطاليين نفسهم ساعات بيغلطوا فيه، بس لو استخدمته صح هتبان متعلم ومحترم.",
+tb:[["Penso che sia vero.","أعتقد إنه صح"],["Spero che tu stia bene.","أتمنى تكون كويس"],["Credo che abbia ragione.","أعتقد إن عنده حق"],["È importante che tu venga.","مهم إنك تيجي"],["Voglio che tu mi chiami.","عايزك تكلمني"]],
+dr:[["Penso che ___ (essere) una buona idea.","sia","أعتقد إنها فكرة كويسة"],["Spero che tu ___ (stare) bene.","stia","أتمنى تكون كويس"],["Credo che Marco ___ (avere) ragione.","abbia","أعتقد إن ماركو عنده حق"],["È meglio che tu ___ (andare) ora.","vada","أحسن تمشي دلوقتي"],["Non credo che lui ___ (parlare) inglese.","parli","مظنش إنه بيتكلم إنجليزي"],["Voglio che voi ___ (fare) presto.","facciate","عايزكم تخلصوا بسرعة"]]},
+{id:"gerundio",lv:"B1",t:"Stare + gerundio",ar:"بعمل دلوقتي حالاً (sto facendo)",ex:"stare + -ando / -endo = بعمل الحاجة دي دلوقتي: Sto mangiando = باكل دلوقتي.\nstare per + مصدر = على وشك: Sto per uscire = خارج حالاً.\n-are بتبقى -ando، و-ere و-ire بيبقوا -endo. شواذ: fare = facendo، dire = dicendo.",
+tb:[["Sto lavorando.","بشتغل دلوقتي"],["Cosa stai facendo?","بتعمل إيه دلوقتي؟"],["Stiamo arrivando.","إحنا جايين في السكة"],["Il treno sta per partire.","القطر على وشك يقوم"],["Sta piovendo.","الدنيا بتمطر"]],
+dr:[["Cosa stai ___ (fare)?","facendo","بتعمل إيه؟"],["Sto ___ (studiare) l'italiano.","studiando","بذاكر إيطالي"],["(io) ___ arrivando, aspettami!","Sto","أنا جاي، استناني!"],["Il film sta ___ iniziare.","per","الفيلم على وشك يبدأ"],["Sta ___ (piovere) forte.","piovendo","بتمطر جامد"],["Cosa state ___ (dire)?","dicendo","بتقولوا إيه؟"]]},
+{id:"comparativi",lv:"B1",t:"I comparativi",ar:"المقارنة (أكبر من، أحسن)",ex:"più … di = أكتر من: Roma è più antica di Londra. meno … di = أقل من. così … come = زي.\nأحسن = migliore (صفة) أو meglio (مع فعل). أوحش = peggiore أو peggio. الأحسن خالص: il migliore.\nوللتأكيد زود -issimo: bello = حلو، bellissimo = حلو جداً.",
+tb:[["Londra è più grande di Roma.","لندن أكبر من روما"],["Il treno è meno caro dell'aereo.","القطر أرخص من الطيارة"],["Parli italiano meglio di me!","بتتكلم إيطالي أحسن مني!"],["È il ristorante migliore della città.","ده أحسن مطعم في المدينة"],["La pizza era buonissima.","البيتزا كانت حلوة جداً"]],
+dr:[["Roma è ___ antica di Londra.","più","روما أقدم من لندن"],["Oggi sto ___ di ieri.","meglio","النهاردة أنا أحسن من امبارح"],["Il bus è ___ veloce del treno.","meno","الأتوبيس أبطأ من القطر"],["Questo è il caffè ___ d'Italia!","migliore","دي أحسن قهوة في إيطاليا!"],["Il film era ___ (bello, molto molto).","bellissimo","الفيلم كان حلو جداً"],["Mio fratello è più alto ___ me.","di","أخويا أطول مني"]]},
+{id:"relativi",lv:"B1",t:"I pronomi relativi",ar:"«اللي»: che و cui",ex:"che = اللي (فاعل أو مفعول): la persona che parla، il libro che leggo.\ncui = اللي بعد حرف جر: la città in cui vivo (المدينة اللي ساكن فيها)، l'amico con cui esco، il motivo per cui…\nil quale / la quale = نفس المعنى بس رسمي أكتر، هتشوفه في الجوابات.\nchi = اللي / مين (بشكل عام): Chi dorme non piglia pesci.",
+tb:[["L'uomo che lavora qui è mio zio.","الراجل اللي شغال هنا عمي"],["La città in cui vivo è Londra.","المدينة اللي ساكن فيها لندن"],["L'amico con cui esco si chiama Luca.","الصاحب اللي بخرج معاه اسمه لوكا"],["Il motivo per cui studio è mio padre.","السبب اللي بذاكر عشانه هو أبويا"],["Ecco il documento di cui ho bisogno.","دي الورقة اللي محتاجها"]],
+dr:[["La ragazza ___ hai visto è mia sorella.","che","البنت اللي شفتها أختي"],["La casa in ___ abito è grande.","cui","البيت اللي ساكن فيه كبير"],["Il treno ___ parte alle otto è pieno.","che","القطر اللي بيقوم الساعة ٨ مليان"],["L'ufficio a ___ devo andare è chiuso.","cui","المكتب اللي لازم أروحه مقفول"],["Non so ___ ha chiamato.","chi","معرفش مين اتصل"],["Il collega con ___ lavoro è simpatico.","cui","الزميل اللي بشتغل معاه لطيف"]]},
+{id:"combinati",lv:"B2",t:"I pronomi combinati",ar:"ضميرين مع بعض (glielo، me lo)",ex:"لما ضمير «لمين» ييجي مع ضمير «إيه»، الأول بيتغير: mi تبقى me، ti تبقى te، ci تبقى ce، vi تبقى ve.\nو gli و le بيبقوا glie وبيلزقوا في التاني: glielo، gliela، glieli، gliele.\nMe lo dai? = تديهولي؟ Glielo dico io = أنا هقولهوله / هقولهولها / هقوله لحضرتك.\nومع ne: me ne، te ne، gliene. Me ne vado = أنا ماشي.",
+tb:[["Me lo puoi spiegare?","ممكن تشرحهولي؟"],["Te lo dico domani.","هقولهولك بكرة"],["Il passaporto? Glielo do subito.","الباسبور؟ هديهوله على طول"],["Ce ne sono tre.","فيه تلاتة منهم"],["Me ne vado.","أنا ماشي"]],
+dr:[["Il libro? ___ presti? (a me)","Me lo","الكتاب؟ تسلفهولي؟"],["La chiave? ___ do io. (a te)","Te la","المفتاح؟ أنا هديهولك"],["I documenti? ___ mando oggi. (a lui)","Glieli","الورق؟ هبعتهوله النهاردة"],["La verità? ___ dico domani. (a lei)","Gliela","الحقيقة؟ هقولهالها بكرة"],["Mele? ___ dai due? (a me)","Me ne","تفاح؟ تديني منه اتنين؟"],["Questa storia ___ racconto dopo. (a voi)","ve la","الحكاية دي هحكيهالكم بعدين"]]},
+{id:"ipotetico",lv:"B2",t:"Il periodo ipotetico",ar:"«لو كنت… كنت هـ» (se avessi…)",ex:"عشان تقول «لو» عن حاجة مش حقيقية أو صعبة: se + congiuntivo imperfetto، والنتيجة في الصيغة المؤدبة (condizionale): Se avessi tempo, studierei di più = لو كان عندي وقت كنت ذاكرت أكتر.\ncongiuntivo imperfetto: -are تبقى -assi, -assi, -asse, -assimo, -aste, -assero (parlassi). -ere تبقى -essi، و-ire تبقى -issi.\nشواذ: essere = fossi, fossi, fosse, fossimo, foste, fossero. avere = avessi. fare = facessi. dare = dessi. stare = stessi.\nوللحاجة الحقيقية بتقول عادي: Se piove, resto a casa.",
+tb:[["Se avessi soldi, comprerei una casa a Roma.","لو معايا فلوس كنت اشتريت بيت في روما"],["Se fossi in te, andrei.","لو كنت مكانك كنت رحت"],["Se parlassi bene italiano, lavorerei in Italia.","لو بتكلم إيطالي كويس كنت اشتغلت في إيطاليا"],["Vorrei che tu venissi con me.","كان نفسي تيجي معايا"],["Se piove, resto a casa.","لو مطرت، هقعد في البيت"]],
+dr:[["Se ___ (avere) tempo, verrei.","avessi","لو عندي وقت كنت جيت"],["Se ___ (essere) ricco, viaggerei sempre.","fossi","لو كنت غني كنت سافرت على طول"],["Se tu ___ (parlare) più piano, capirei.","parlassi","لو اتكلمت أبطأ كنت فهمت"],["Se fossi in te, ___ (chiamare) papà.","chiamerei","لو مكانك كنت كلمت بابا"],["Se noi ___ (fare) presto, arriveremmo in tempo.","facessimo","لو خلصنا بسرعة كنا وصلنا في الميعاد"],["Pensavo che lui ___ (essere) italiano.","fosse","كنت فاكره إيطالي"]]},
+{id:"impersonale",lv:"B2",t:"Il si impersonale e il passivo",ar:"«بيتعمل» و«الناس بـ…» (si)",ex:"si + فعل بصيغة «هو» = الناس بتعمل كذا، أو بيتعمل كذا. Qui si parla italiano = هنا بيتكلموا إيطالي. Come si dice? = بتتقال إزاي؟\nلو بعده حاجة جمع، الفعل بيبقى جمع: Si vendono biglietti = بيتباع تذاكر.\nالمبني للمجهول: essere أو venire + participio. Il passaporto è rilasciato dalla Questura = الباسبور بيطلع من الكويستورا. Il modulo viene firmato = الاستمارة بتتمضي.",
+tb:[["In Italia si mangia bene.","في إيطاليا الأكل حلو"],["Come si scrive il tuo nome?","اسمك بيتكتب إزاي؟"],["Qui si vendono i biglietti.","هنا بيتباع تذاكر"],["Non si può fumare.","ممنوع التدخين"],["Il passaporto viene rilasciato dalla Questura.","الباسبور بيطلع من الكويستورا"]],
+dr:[["Come ___ dice «thank you» in italiano?","si","«thank you» بتتقال إزاي بالإيطالي؟"],["Qui non si ___ (potere) parcheggiare.","può","هنا ممنوع تركن"],["In questo negozio si ___ (vendere) scarpe.","vendono","المحل ده بيبيع جزم"],["La lettera è ___ (scrivere) in italiano.","scritta","الجواب مكتوب بالإيطالي"],["Il modulo ___ firmato dal cittadino.","viene","الاستمارة بيمضيها المواطن"],["A che ora si ___ (mangiare) in Italia?","mangia","الناس بتاكل الساعة كام في إيطاليا؟"]]},
+{id:"remoto",lv:"B2",t:"Il passato remoto",ar:"الماضي البعيد (عشان تقرا وتفهم)",ex:"زمن ماضي بيتكتب في الكتب والحكايات والتاريخ، وفي جنوب إيطاليا بيتقال في الكلام كمان. مش لازم تستخدمه، بس لازم تفهمه لما تقراه أو تسمعه.\n-are: -ai, -asti, -ò, -ammo, -aste, -arono (parlò = اتكلم). -ire: -ii, -isti, -ì, -immo, -iste, -irono (partì = مشي).\nشواذ مهمين: essere = fu (كان)، avere = ebbe، fare = fece، dire = disse، vedere = vide، venire = venne، nascere = nacque.",
+tb:[["Dante nacque a Firenze nel 1265.","دانتي اتولد في فلورنسا سنة ١٢٦٥"],["Il re parlò al popolo.","الملك كلّم الشعب"],["Fu una giornata lunghissima.","كان يوم طويل جداً"],["Mio nonno venne in Italia nel 1970.","جدي جه إيطاليا سنة ١٩٧٠"],["Disse di sì e partì.","قال أيوه ومشي"]],
+dr:[["Garibaldi ___ (nascere) a Nizza.","nacque","جاريبالدي اتولد في نيس"],["Quel giorno ___ (essere) bellissimo.","fu","اليوم ده كان حلو جداً"],["Lui ___ (dire) la verità.","disse","هو قال الحقيقة"],["I miei nonni ___ (arrivare) in treno.","arrivarono","جدودي وصلوا بالقطر"],["Lei ___ (fare) una domanda.","fece","هي سألت سؤال"],["Io ___ (parlare) con il direttore.","parlai","أنا كلمت المدير"]]}
+];
+
+const PHASES=[[1,2,"النطق والنجاة","التحية، جمل النجاة، الأرقام، أهم الأفعال"],[3,5,"الحياة اليومية","الوقت، الطريق، الأكل، المواصلات، المحلات"],[6,9,"A2: الورق والكلام","الكويستورا، البيانات، الماضي والمستقبل، ٢٠ دقيقة كلام كل يوم"],[10,17,"B1: كلام حر","رأيك، مشاعرك، القصص، الضماير، المؤدب، الأمر، congiuntivo"],[18,25,"B2: زي الإيطاليين","نقاش، رسمي، عامية، «لو كنت»، مسلسلات بترجمة إيطالي"]];
+const KEYS=[["c + e / i","تش","cena = تشينا"],["ch","ك","chiave = كيياڤي"],["g + e / i","ج (زي جاكيت)","giorno = جورنو"],["g / gh","گ (جيم مصري)","grazie = گراتسيي"],["gn","نْي","bagno = بانْيو"],["gli","لْي","famiglia = فاميليا"],["sc + e / i","ش","scendo = شيندو"],["z","تس أو دز","grazie, mezzo"],["h","مبتتنطقش","ho = أو"],["حرف مكرر","اضغط عليه وطوّله","anno ≠ ano"],["e في الآخر","زي «ي» قصيرة","bene = بيني"],["r","راء ملفوفة زي العربي","Roma"]];
+const SC=[
+{id:"questura",ar:"الكويستورا: تجديد الباسبور",en:"At a Questura passport office in Italy. The learner wants to renew his expiring Italian passport. Ask for the appointment, documents, personal data, photos, payment receipt, fingerprints, and say when it will be ready.",role:"the clerk at the passport window",f:1},
+{id:"comune",ar:"البلدية: عنوانك (نفس العنوان أو جديد)",en:"At the Comune anagrafe. He is already a resident of this town. He wants either to confirm his address or to register a change to a new address, and to get a residence certificate before renewing his passport. Ask for name, date of birth, codice fiscale, current and new address, floor, who lives there, ID.",role:"the anagrafe clerk",f:1},
+{id:"vigili",ar:"البوليس البلدي (لو غيرت العنوان)",en:"A municipal police officer (vigile) knocks to verify his new address after a change of address. Ask if he is the person, if he lives here, since when, with whom, to see an ID, check the name on the doorbell.",role:"the vigile (municipal police officer)",f:1},
+{id:"bar",ar:"البار: قهوة وفطار",en:"In an Italian bar in the morning. Take his order, mention prices, ask if he pays by card, small talk.",role:"the barista",f:1},
+{id:"strada",ar:"بتسأل على الطريق",en:"On a street in an Italian city. He is lost and asks for directions to the station, the Questura or a pharmacy. Give simple directions with destra, sinistra, dritto.",role:"a kind passer-by",f:1},
+{id:"treno",ar:"شباك القطر",en:"At a train station ticket office. Sell him a ticket, ask one-way or return, say platform, time, price, and remind him to validate it.",role:"the ticket clerk",f:1},
+{id:"hotel",ar:"استقبال الفندق",en:"Hotel reception check-in. Booking name, nights, ID, breakfast, Wi-Fi, check-out time, a small problem in the room.",role:"the receptionist",f:1},
+{id:"farmacia",ar:"الصيدلية",en:"At a pharmacy. He feels unwell; ask about symptoms and suggest something simple.",role:"the pharmacist",f:1},
+{id:"papa",ar:"دردشة مع أبوك",en:"A relaxed phone chat with his father, who speaks Italian. Talk about the trip, family, food, football, work, what he did today. Be warm and encouraging.",role:"his father (papà)",f:0},
+{id:"amico",ar:"صاحب جديد في إيطاليا",en:"Meeting a young Italian at a café. Get to know each other: name, where from, born in Italy, grew up abroad, now in London, work, hobbies, plans in Italy.",role:"a friendly Italian of his age",f:0},
+{id:"giovani",ar:"شباب في بار (عامية)",en:"Hanging out with young Italians at a bar on a Friday night. Use lots of everyday slang and colloquial expressions (figata, boh, dai, ci sta, vabbè, magari, che casino), joke and tease him in a friendly way.",role:"a group of young Italian friends",f:0},
+{id:"telefono",ar:"مكالمة رسمية: تغيير ميعاد",en:"A phone call to a public office to reschedule an appointment and ask for information. Very formal Italian: Lei, condizionale (potrebbe, sarebbe), formal phone phrases.",role:"an office employee on the phone",f:1},
+{id:"opinione",ar:"نقاش: قول رأيك",en:"A friendly debate: ask his opinion (life in London vs Italy, food, football, technology, family), politely disagree, make him justify with perché, secondo me, penso che + congiuntivo.",role:"an opinionated Italian friend",f:0},
+{id:"libero",ar:"كلام حر عن يومك",en:"Free conversation about his day, his plans, his opinions. Ask follow-up questions.",role:"an Italian friend",f:0}];
+const MONO=[["Come ti chiami e di dove sei?","اسمك إيه وإنت منين؟"],["Cosa hai fatto ieri?","عملت إيه امبارح؟"],["Cosa mangi di solito a colazione?","بتفطر إيه عادة؟"],["Perché vai in Italia?","رايح إيطاليا ليه؟"],["Com'è la vita a Londra?","الحياة في لندن عاملة إزاي؟"],["Descrivi la tua famiglia.","احكي عن عيلتك"],["Cosa fai nel tempo libero?","بتعمل إيه في وقت فراغك؟"],["Com'è la tua città?","مدينتك عاملة إزاي؟"],["Cosa farai domani?","هتعمل إيه بكرة؟"],["Qual è il tuo piatto preferito?","أكلتك المفضلة إيه؟"],["Racconta il tuo lavoro.","احكي عن شغلك"]];
+const RESCUE=["Può ripetere, per favore?","Più piano, per favore.","Come si dice…?","Non ho capito.","Aspetta, fammi pensare.","Cioè…","E tu?"];
+const I=[0,1,2,4,7,15,30,60,120];
+
+const ALL=[];U.forEach(u=>u.p.forEach((p,i)=>ALL.push({id:u.id+"-"+i,u,it:p[0],pr:p[1],ar:p[2],en:p[3]||""})));
+const BY=Object.fromEntries(ALL.map(c=>[c.id,c]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const today=()=>ds(new Date());
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const ar=n=>Number(n).toLocaleString("ar-EG");
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SPK='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const MICI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+
+/* ---------- state ---------- */
+const K="italiano-ogni-giorno.v1";
+function fresh(){const t=today();return{v:1,voice:"auto",rate:0.9,ts:0,start:t,trip:addD(t,150),per:15,cards:{},days:{},pact:"",exams:[],best:{},gram:{},stories:0}}
+function load(){try{const j=JSON.parse(localStorage.getItem(K));if(j&&j.v)return Object.assign(fresh(),j)}catch(e){}return fresh()}
+let S=load(),doc=null,saveT=null;if(!S.per||S.per<10)S.per=15;
+function save(){S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,1200)}
+let stDoc=null;
+async function push(){if(!doc)return;try{await doc.set({json:JSON.stringify(S),ts:S.ts})}catch(e){}pushStatus()}
+async function pushStatus(){if(!stDoc)return;try{const st=steps(),d=D();await stDoc.set({date:today(),done:!!d.ok,okAt:d.okAt||0,left:st.filter(x=>!x.ok).map(x=>x.t),stepsDone:st.filter(x=>x.ok).length,stepsTotal:st.length,streak:streak(),daysToTrip:diff(today(),S.trip),week:week(),updated:Date.now()})}catch(e){}}
+const D=()=>S.days[today()]||(S.days[today()]={r:0,n:0,num:0,t:0});
+const week=()=>Math.max(1,Math.floor(diff(S.start,today())/7)+1);
+const talkGoal=()=>week()<=2?600:1200;
+const due=()=>ALL.filter(c=>S.cards[c.id]&&S.cards[c.id][1]<=today());
+const fresh5=k=>ALL.filter(c=>!S.cards[c.id]).slice(0,k);
+const known=()=>Object.keys(S.cards).length;
+function steps(){const d=D(),dl=due().length,nl=fresh5(1).length;return[
+{k:"ripasso",t:"راجع الجمل القديمة",s:dl?`فاضل ${ar(dl)} كارت`:"مفيش مراجعة متأخرة",v:dl?Math.min(1,d.r/(d.r+dl)):1,ok:dl===0,go:"ابدأ المراجعة"},
+{k:"nuove",t:`اتعلم ${ar(S.per)} جمل جديدة`,s:`${ar(Math.min(d.n,S.per))} من ${ar(S.per)}`,v:nl?Math.min(1,d.n/S.per):1,ok:d.n>=S.per||!nl,go:"اتعلم"},
+{k:"numeri",t:"١٠ أرقام بالسمع",s:`${ar(Math.min(d.num,10))} من ١٠`,v:Math.min(1,d.num/10),ok:d.num>=10,go:"اسمع"},
+{k:"parla",t:`اتكلم ${ar(talkGoal()/60)} دقايق (محادثة صوت)`,s:`${fmt(d.t)} من ${fmt(talkGoal())}`,v:Math.min(1,d.t/talkGoal()),ok:d.t>=talkGoal(),go:"اتكلم"},
+{k:(d.gr||0)<1?"grammatica":"storie",t:"قاعدة + قصة",s:`تمرين قواعد ${(d.gr||0)>=1?"✓":"—"} · قصة ${(d.st||0)>=1||!sample?"✓":"—"}`,v:(((d.gr||0)>=1?1:0)+((d.st||0)>=1||!sample?1:0))/2,ok:(d.gr||0)>=1&&((d.st||0)>=1||!sample),go:(d.gr||0)<1?"قواعد":"قصة"}].concat(weekDue()||weekToday()?[{k:"esami",t:"امتحان الأسبوع",s:weekToday()?"خلصته":"مستحق النهاردة، ٢٠ سؤال",v:weekToday()?1:0,ok:weekToday(),go:"امتحن"}]:[])}
+function weekDue(){const w=(S.exams||[]).filter(e=>e.k==="week");if(known()<10)return false;return w.length?diff(w[w.length-1].d,today())>=7:diff(S.start,today())>=6}
+function weekToday(){return (S.exams||[]).some(e=>e.k==="week"&&e.d===today())}
+function checkDay(){const st=steps();if(st.every(s=>s.ok)&&!D().ok){D().ok=1;D().okAt=Date.now();save();return true}return false}
+function streak(){let n=0,d=today();if(!(S.days[d]&&S.days[d].ok))d=addD(d,-1);while(S.days[d]&&S.days[d].ok){n++;d=addD(d,-1)}return n}
+const fmt=s=>Math.floor(s/60)+":"+pad(s%60);
+
+/* ---------- audio ---------- */
+let tts=null,dict=null,sample=null;
+let itV=[];
+const vq=v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?3:0)+(/google/i.test(v.name)?2:0)+(/alice|federica|elsa|isabella|diego|luca|paola/i.test(v.name)?1:0)+(v.localService?0:1);
+function loadV(){try{itV=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang)).sort((a,b)=>vq(b)-vq(a));fillVoices()}catch(e){}}
+try{loadV();speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}
+function fillVoices(){const el=$("#voice");if(!el)return;const cur=S.voice||"auto";
+  const o=[["auto","تلقائي (أحسن صوت متاح)"]].concat(tts?[["c:rounded","صوت Claude 1"],["c:airy","صوت Claude 2"],["c:glassy","صوت Claude 3"],["c:buttery","صوت Claude 4"]]:[]).concat(itV.map(v=>["w:"+v.name,v.name+(vq(v)>=3?" ★":"")]));
+  el.innerHTML=o.map(x=>`<option value="${esc(x[0])}"${x[0]===cur?" selected":""}>${esc(x[1])}</option>`).join("");
+  $("#rate").value=String(S.rate||0.9);
+  const good=itV.some(v=>vq(v)>=2);
+  $("#vNote").textContent=itV.length?(good?"":"الأصوات الإيطالية اللي على جهازك عادية. لو عايز صوت أحسن، نزّل صوت إيطالي «Enhanced» أو «Premium» من إعدادات الجهاز (تحت).")+"":"مفيش صوت إيطالي متسطب على جهازك"+(tts?"، فهستخدم صوت Claude.":". نزّل صوت إيطالي من إعدادات الجهاز (الطريقة تحت في تبويب «الطريقة»).");
+}
+function webSay(t,r,name){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=r;const v=(name&&itV.find(v=>v.name===name))||itV[0];if(v)u.voice=v;s.speak(u)}catch(e){}}
+function say(t,slow){const clean=t.replace(/\.\.\.|…|\([^)]*\)/g,"").trim();const base=+(S.rate||0.9),r=slow?Math.max(.6,base-.2):base,pref=S.voice||"auto";
+  try{tts&&tts.stop&&tts.stop()}catch(e){}
+  if(pref.startsWith("w:")){webSay(clean,r,pref.slice(2));return}
+  const cv=pref.startsWith("c:")?pref.slice(2):null;
+  if(tts&&(cv||!itV.some(v=>vq(v)>=2))){tts.speak(clean,Object.assign({language:"it",rate:r},cv?{voice:cv}:{})).catch(()=>webSay(clean,r));return}
+  webSay(clean,r)}
+let micCb=null,micEnd=null,micBuf="",listening=false;
+let itOK=true,micAuto=false,micT=null;
+function micNote(t){document.querySelectorAll(".micnote").forEach(x=>x.textContent=t)}
+function mic(cb,end,auto){if(!dict)return;if(dict.active()){clearTimeout(micT);dict.stop().catch(()=>{});return}micBuf="";micCb=cb;micEnd=end;micAuto=auto!==false;micNote("");
+  dict.start(itOK?{language:"it"}:undefined).catch(e=>{const c=e&&e.code;if(c==="not_granted"){document.body.classList.remove("mic");micNote("الميكروفون مقفول للموقع ده. تقدر تفتحه من قايمة Permissions بتاعة الصفحة.")}else if(c==="unavailable"&&itOK){itOK=false;micNote("التعرّف على الكلام الإيطالي مش متاح لحسابك، فهسمعك بلغة جهازك. دوس تاني. النتيجة هتبقى أقل دقة.")}else if(c==="rate_limited")micNote("الميكروفون مشغول. استنى ثواني وجرب تاني.");else if(c&&c!=="stopped"&&c!=="dismissed")micNote("حصلت مشكلة في الميكروفون. جرب تاني.")})}
+function micKick(){if(!micAuto||!dict)return;clearTimeout(micT);micT=setTimeout(()=>{if(dict.active())dict.stop().catch(()=>{})},1600)}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function sim(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return Math.max(0,1-p[n]/Math.max(m,n))}
+function judgeOld(heard,target){const s=Math.round(sim(heard,target)*100);const msg=s>=85?"ممتاز!":s>=60?"قريب، اسمع تاني وكرر":"حاول تاني ببطء";return `<div>سمعتك بتقول: <b lang="it">${esc(heard)}</b></div><div class="score" style="color:${s>=85?"var(--ok)":s>=60?"var(--blue)":"var(--red)"}">${s}٪ — ${msg}</div>`}
+
+/* ---------- top / nav ---------- */
+function top(){
+  const left=diff(today(),S.trip);
+  $("#sDays").textContent=left>=0?ar(left):"وصلت";
+  $("#sStreak").textContent=ar(streak());$("#sKnown").textContent=ar(known());$("#sWeek").textContent=ar(Math.min(25,week()));
+  $("#duePill").textContent=ar(due().length);
+}
+const VIEWS=["oggi","ripasso","nuove","parla","pronuncia","numeri","lezioni","grammatica","storie","esami","metodo"];
+let tab="oggi";
+function route(){const h=location.hash.slice(1);tab=VIEWS.includes(h)?h:"oggi";VIEWS.forEach(v=>{$("#v-"+v).classList.toggle("on",v===tab)});document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  ({oggi:renderToday,ripasso:startRev,nuove:startLearn,parla:renderTalk,numeri:renderNum,lezioni:renderUnits,esami:renderExams,grammatica:renderGram,pronuncia:renderPron,storie:renderStories,metodo:()=>{}})[tab]();top()}
+addEventListener("hashchange",()=>{route();scrollTo({top:$("nav").offsetTop,behavior:"auto"})});
+
+/* ---------- today ---------- */
+function renderToday(){
+  const y=addD(today(),-1),st=steps(),done=st.every(s=>s.ok);
+  let b="";
+  if(done)b=`<div class="banner good">برافو! يوم النهاردة اتحسب. Bravissimo! لو عندك وقت زيادة: اسمع ١٥ دقيقة من حاجة إيطالي.</div>`;
+  else if(S.start<y&&!(S.days[y]&&S.days[y].ok))b=`<div class="banner warn">امبارح ضاع. عادي، بيحصل. بس النهاردة مش هينفع يضيع كمان. ابدأ بالخطوة الأولى بس، والباقي هييجي لوحده.</div>`;
+  if(!done&&new Date().getHours()>=20)b+=`<div class="banner" style="background:var(--red);color:#fff">الساعة ${new Date().getHours()} بالليل ولسه مخلصتش. فاضل ${ar(st.filter(s=>!s.ok).length)} خطوات. ابدأ دلوقتي، حتى لو بأصغر خطوة.</div>`;
+  if(S.pact)b+=`<div class="banner" style="border:2px dashed var(--line)">«${esc(S.pact)}»</div>`;
+  $("#banner").innerHTML=b;
+  $("#mission").innerHTML=st.map((s,i)=>`<div class="step${s.ok?" done":""}"><div class="n">${s.ok?"✓":ar(i+1)}</div><div><h3>${s.t}</h3><div class="small mut">${s.s}</div><div class="bar"><i style="width:${Math.round(s.v*100)}%"></i></div></div><button class="${s.ok?"":"pri"}" data-go="${s.k}">${s.ok?"تاني":s.go}</button></div>`).join("");
+  const w=week();
+  $("#phases").innerHTML=PHASES.map(p=>`<div class="phase${w>=p[0]&&w<=p[1]?" cur":w>p[1]?" past":""}"><div class="small"><b>أسبوع ${ar(p[0])}–${ar(p[1])}</b></div><div class="track"><b>${p[2]}</b> · ${p[3]}</div></div>`).join("");
+  const gi=G.find(g=>((S.gram||{})[g.id]||0)<80)||G[G.length-1],gb=(S.gram||{})[gi.id];
+  $("#gSug").innerHTML=`<b>القاعدة اللي عليك دلوقتي:</b> <a href="#grammatica" data-gopen="${gi.id}">${esc(gi.ar)}</a>${gb!==undefined?` — آخر درجة ${ar(gb)}٪`:" — لسه مخلصتهاش"}`;
+  fillVoices();$("#trip").value=S.trip;$("#per").value=String(S.per);$("#pact").value=S.pact;
+}
+$("#mission").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)location.hash=b.dataset.go});
+$("#trip").addEventListener("change",e=>{if(e.target.value){S.trip=e.target.value;save();top()}});
+$("#voice").addEventListener("change",e=>{S.voice=e.target.value;save();say("Ciao! Come stai? Benvenuto in Italia.")});
+$("#rate").addEventListener("change",e=>{S.rate=+e.target.value;save()});
+$("#vTest").addEventListener("click",()=>say("Buongiorno! Devo rinnovare il passaporto. Quanto costa?"));
+$("#per").addEventListener("change",e=>{S.per=+e.target.value;save();renderToday()});
+$("#pact").addEventListener("change",e=>{S.pact=e.target.value.trim();save();renderToday()});
+
+$("#exBtn").addEventListener("click",()=>{const t=$("#exTxt");t.style.display="";t.readOnly=true;t.value="IOG1."+btoa(unescape(encodeURIComponent(JSON.stringify(S))));t.select();
+  const ok=()=>{$("#exMsg").textContent="اتنسخ ✓ ابعته لنفسك، وفي المكان التاني دوس «حط كود تقدّم» والزقه."};(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(ok).catch(()=>{try{document.execCommand("copy")?ok():$("#exMsg").textContent="حدد الكود وانسخه بإيدك."}catch(e){$("#exMsg").textContent="حدد الكود وانسخه بإيدك."}})});
+$("#imBtn").addEventListener("click",()=>{const t=$("#exTxt");if(t.style.display==="none"||t.readOnly){t.style.display="";t.readOnly=false;t.value="";t.placeholder="الزق الكود هنا ودوس «حط كود تقدّم» تاني";t.focus();$("#exMsg").textContent="";return}
+  try{const v=t.value.trim();if(!v.startsWith("IOG1."))throw 0;const r=JSON.parse(decodeURIComponent(escape(atob(v.slice(5)))));if(!r||!r.v||!r.cards)throw 0;
+    if(!confirm("ده هيبدّل تقدّمك هنا بالتقدّم اللي في الكود. موافق؟"))return;S=Object.assign(fresh(),r);save();$("#exMsg").textContent="تم ✓ تقدّمك اتنقل.";t.style.display="none";route()}
+  catch(e){$("#exMsg").textContent="الكود ده مش صح. اتأكد إنك نسخته كله."}});
+/* ---------- review ---------- */
+let RQ=[],rFlip=false,rPrac="",rRes="";
+function learnedToday(){const t=today(),tm=addD(t,1),ids=new Set(D().nl||[]);ALL.forEach(c=>{const x=S.cards[c.id];if(x&&x[0]===1&&x[1]===tm)ids.add(c.id)});return [...ids].filter(id=>BY[id])}
+function pracSets(){const all=ALL.filter(c=>S.cards[c.id]).map(c=>c.id),pr=S.pron||{};
+  return {today:learnedToday(),weak:all.filter(id=>S.cards[id][0]<=1||(pr[id]!==undefined&&pr[id]<85)),all}}
+const PRN={today:"جمل النهاردة",weak:"الجمل الضعيفة",all:"كل اللي اتعلمته"};
+function pracBtns(){const ps=pracSets();return Object.keys(PRN).map(k=>`<button data-prac="${k}" ${ps[k].length?"":"disabled"}>${PRN[k]} (${ar(ps[k].length)})</button>`).join("")}
+function startPrac(k){RQ=shuffle(pracSets()[k].slice());rPrac=RQ.length?k:"";rFlip=false;rRes="";location.hash!=="#ripasso"?location.hash="ripasso":drawRev()}
+function startRev(){if(rPrac&&RQ.length){drawRev();return}rPrac="";RQ=shuffle(due().map(c=>c.id));rFlip=false;rRes="";drawRev()}
+function drawRev(){
+  const el=$("#rev");$("#revTop").innerHTML=known()?`<span class="small mut">راجع في أي وقت:</span>${pracBtns()}${rPrac?'<button data-stop="1">رجوع للمراجعة العادية</button>':""}`:"";
+  if(!RQ.length){const was=rPrac;rPrac="";const done=checkDay();el.innerHTML=`<div class="card empty"><h3>${was?"خلصت جولة «"+PRN[was]+"»":"خلصت المراجعة"}</h3><p>${known()?(was?"عايز تلف تاني؟ كل ما تراجع أكتر، الجملة بتثبت أكتر.":"الكروت اللي عليها الدور خلصت. بس تقدر تراجع تاني دلوقتي من الزراير دي:"):"لسه مفيش كروت. ابدأ بالجمل الجديدة."}</p>${known()?`<div class="row">${pracBtns()}</div>`:""}<div class="row"><a href="#nuove"><button class="pri">الجمل الجديدة</button></a></div>${done?"<p><b>يوم النهاردة اتحسب!</b></p>":""}</div>`;top();return}
+  const c=BY[RQ[0]];
+  el.innerHTML=`<div class="card"><div class="meta">${rPrac?`<b>مراجعة حرة: ${PRN[rPrac]}</b> · `:""}${esc(c.u.ar)} · فاضل ${ar(RQ.length)}</div>
+  <div class="ar big" style="font-size:clamp(26px,4vw,36px)">${esc(c.ar)}</div><div class="en">${esc(c.en)}</div>
+  ${rFlip?`<div class="big" lang="it">${esc(c.it)}</div><div class="pr">${esc(c.pr)}</div>
+  <div class="row"><button class="ico" id="rPlay">${SPK}اسمع</button><button id="rSlow">ببطء</button></div>${dict?`<div class="row" style="margin-top:14px"><button class="bigmic" id="rMic" aria-label="قول الجملة">${MICI}</button></div><div class="small mut" style="margin-top:6px">${rFlip?"دوس المايك وقولها تاني عشان تتأكد من نطقك.":"دوس المايك وقولها بالإيطالي من دماغك. هيقف لوحده لما تسكت، ويقولك صح ولا لأ."}</div>`:""}${!dict||dict.web?KB():""}<div class="micnote"></div><div class="heard" id="rHeard">${rRes}</div>
+  <div class="row"><button id="r0" style="border-color:var(--red);color:var(--red)">نسيتها</button><button id="r1">افتكرتها بصعوبة</button><button class="pri" id="r2">سهلة</button></div>`
+  :`<p class="mut">قولها بالإيطالي بصوت عالي…</p>${dict?`<div class="row" style="margin-top:14px"><button class="bigmic" id="rMic" aria-label="قول الجملة">${MICI}</button></div><div class="small mut" style="margin-top:6px">${rFlip?"دوس المايك وقولها تاني عشان تتأكد من نطقك.":"دوس المايك وقولها بالإيطالي من دماغك. هيقف لوحده لما تسكت، ويقولك صح ولا لأ."}</div>`:""}${!dict||dict.web?KB():""}<div class="micnote"></div><div class="heard" id="rHeard">${rRes}</div><div class="row"><button class="pri" id="rFlip">اقلب الكارت</button></div>`}</div>`;
+  if(rFlip)say(c.it);
+}
+$("#revTop").addEventListener("click",e=>{if(e.target.closest("[data-stop]")){rPrac="";RQ=[];startRev()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-prac]");if(b&&!b.disabled)startPrac(b.dataset.prac)});
+$("#rev").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||!RQ.length||b.dataset.prac)return;const c=BY[RQ[0]];
+  if(b.id==="rFlip"){rFlip=true;drawRev();return}
+  if(b.id==="rPlay"||b.id==="rSlow"){say(c.it,b.id==="rSlow");return}
+  if(b.id==="rMic"){act();mic(t=>{const h=$("#rHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;rRes=pRes(c,t);save();rFlip=true;drawRev()});return}
+  if(rPrac&&/^r[012]$/.test(b.id)){const t=today(),cur=S.cards[c.id]||[1,t];
+    if(b.id==="r0"){RQ.push(RQ.shift());if(cur[1]>addD(t,1))S.cards[c.id]=[1,addD(t,1)]}else{RQ.shift();if(b.id==="r1"&&cur[1]>addD(t,2))S.cards[c.id]=[Math.max(1,cur[0]-1),addD(t,2)]}
+    if(b.id!=="r0")RQ=RQ.filter((x,i)=>i===RQ.indexOf(x));
+    rFlip=false;rRes="";save();drawRev();top();return}
+  if(/^r[012]$/.test(b.id)){const cur=S.cards[c.id]||[1,today()],bx=cur[0],t=today();
+    if(b.id==="r0"){S.cards[c.id]=[0,t];RQ.push(RQ.shift());D().f=(D().f||0)+1}else D().g=(D().g||0)+1;
+    if(b.id==="r0"){}
+    else if(b.id==="r1"){S.cards[c.id]=[Math.max(1,bx),addD(t,Math.max(1,Math.ceil(I[Math.max(1,bx)]/2)))];RQ.shift()}
+    else{const nb=Math.min(bx+1,I.length-1);S.cards[c.id]=[nb,addD(t,I[nb])];RQ.shift()}
+    if(b.id!=="r0")RQ=RQ.filter((x,i)=>i===RQ.indexOf(x));
+    D().r++;rFlip=false;rRes="";save();drawRev();top()}
+});
+
+function pRes(c,t){const rows=align(c.it,t),sc=pScore(rows),tips=tipsFor(rows);S.pron=S.pron||{};S.pron[c.id]=sc;D().pr=(D().pr||0)+1;
+  return `<div lang="it" style="font-size:22px">${wordsH(rows)}</div><div>سمعتك بتقول: <b lang="it">${esc(t)}</b></div><div class="score" style="font-size:26px;color:${sc>=85?"var(--ok)":sc>=60?"var(--blue)":"var(--red)"}">${sc>=85?"✓ صح! ":""}${ar(sc)}٪ — ${sc>=85?"Perfetto! نطقك مظبوط":sc>=60?"قريب، صلّح الكلمات الملونة ودوس المايك تاني":"لأ، اسمعها ببطء وقولها كلمة كلمة"}</div>${sc<85&&tips.length?`<div class="tips">${tips.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`:""}`}
+function KB(){return `<div class="kbbox"><div class="small" style="margin-top:12px"><b>اتكلم بمايك الكيبورد:</b> دوس في الخانة، وبعدين دوس 🎤 في الكيبورد وقول الجملة.</div><div class="inrow" style="grid-template-columns:minmax(0,1fr) auto"><input class="kbIn" lang="it" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="🎤 Parla qui…"><button class="pri" data-kb="1">صحّح نطقي</button></div><details class="small mut" style="margin-top:6px"><summary>الكيبورد بيكتب إنجليزي؟</summary>لازم تضيف كيبورد إيطالي مرة واحدة: Settings ← General ← Keyboard ← Keyboards ← Add New Keyboard ← Italiano. وبعدين وإنت بتتكلم، دوس على 🌐 أو دوس مطوّل على 🎤 واختار Italiano. على أندرويد: Gboard ← Languages ← Add Italiano.</details></div>`}
+function kbGo(inp){const v=(inp&&inp.value||"").trim();if(!v)return;act();
+  if(tab==="nuove"){const c=BY[LQ[0]];if(!c)return;lRes=pRes(c,v);if(S.pron[c.id]>=85)lGood=true;save();drawLearn()}
+  else if(tab==="ripasso"){const c=BY[RQ[0]];if(!c)return;rRes=pRes(c,v);save();rFlip=true;drawRev()}
+  else if(tab==="pronuncia"){const c=BY[P.q[P.i]];if(!c)return;P.heard=v;S.pron=S.pron||{};S.pron[c.id]=pScore(align(c.it,v));D().pr=(D().pr||0)+1;save();drawPron()}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-kb]");if(b){e.stopPropagation();kbGo(b.closest(".kbbox").querySelector(".kbIn"))}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("kbIn")){e.preventDefault();kbGo(e.target)}});
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("kbIn"))act()});
+function webDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;
+  let r=null,on=false,hp=null,hf=null,hs=null,err=null;
+  return {web:true,start(o){return new Promise(res=>{try{r=new R();r.lang="it-IT";r.interimResults=true;r.continuous=false;
+      r.onresult=e=>{let f="",q="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)f+=t;else q+=t}if(f&&hf)hf({text:f});else if(q&&hp)hp({text:q})};
+      r.onerror=e=>{err=e.error;if(err==="not-allowed"||err==="service-not-allowed"||err==="audio-capture"){dict=null;document.body.classList.remove("mic");setTimeout(()=>{redrawMic();micNote("المتصفح مش مدّي الموقع إذن المايك هنا. استخدم مايك الكيبورد اللي تحت.")},0)}};
+      r.onstart=()=>{on=true;hs&&hs({state:"listening"})};
+      r.onend=()=>{on=false;hs&&hs({state:"idle",reason:err||"stopped"});err=null};
+      r.start()}catch(e){dict=null;document.body.classList.remove("mic");redrawMic()}res()})},
+    stop(){try{r&&r.stop()}catch(e){}return Promise.resolve()},active(){return on},onPartial(h){hp=h},onFinal(h){hf=h},onState(h){hs=h}}}
+function redrawMic(){if(tab==="nuove"&&LQ.length)drawLearn();else if(tab==="ripasso"&&RQ.length)drawRev();else if(tab==="pronuncia")drawPron()}
+/* ---------- learn ---------- */
+let LQ=[],lPlays=0,lRes="",lGood=false;
+function startLearn(){const left=Math.max(0,S.per-D().n);LQ=fresh5(left).map(c=>c.id);lPlays=0;lRes="";lGood=false;drawLearn()}
+function drawLearn(){
+  const el=$("#learn");
+  if(!LQ.length){const done=checkDay();const more=fresh5(1).length;el.innerHTML=`<div class="card empty"><h3>${more?"كده كفاية النهاردة":"خلصت كل الجمل!"}</h3><p>${more?"الجمل الجديدة اللي اتعلمتها هترجع لك في المراجعة بكرة. المخ بيثبّت وإنت نايم.":"كمّل مراجعة ومحادثة كل يوم."}</p>${learnedToday().length?`<div class="row"><button class="pri" data-prac="today">اختبر نفسك في جمل النهاردة دلوقتي (${ar(learnedToday().length)})</button></div>`:""}<div class="row"><a href="#numeri"><button>الخطوة اللي بعدها: الأرقام</button></a>${more?'<button id="lMore">عايز ٣ كمان</button>':""}</div>${done?"<p><b>يوم النهاردة اتحسب!</b></p>":""}</div>`;top();return}
+  const c=BY[LQ[0]];
+  el.innerHTML=`<div class="card"><div class="meta">${esc(c.u.ar)} · <span lang="it">${esc(c.u.t)}</span></div>
+  <div class="big" lang="it">${esc(c.it)}</div><div class="pr">${esc(c.pr)}</div><div class="ar" style="margin-top:8px">${esc(c.ar)}</div><div class="en">${esc(c.en)}</div>
+  <div class="row"><button class="pri ico" id="lPlay">${SPK}اسمع وكرر (${ar(lPlays)}/٣)</button><button id="lSlow">ببطء</button></div>
+  ${dict?`<div class="row" style="margin-top:14px"><button class="bigmic" id="lMic" aria-label="قول الجملة">${MICI}</button></div><div class="small mut" style="margin-top:6px">دوس المايك وقول الجملة. هيقف لوحده لما تسكت، ويقولك صح ولا لأ.</div>`:""}${!dict||dict.web?KB():""}
+  <div class="micnote"></div><div class="heard" id="lHeard">${lRes}</div>
+  <div class="row"><button class="blu" id="lOk" ${lPlays<3&&!lGood?"disabled":""}>حفظتها، اللي بعدها</button></div>
+  ${lPlays<3&&!lGood?'<p class="small mut">اسمعها ٣ مرات وكررها، أو قولها صح في المايك، عشان يفتح الزرار.</p>':""}</div>`;
+}
+$("#learn").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.prac)return;
+  if(b.id==="lMore"){LQ=fresh5(3).map(c=>c.id);lPlays=0;lRes="";lGood=false;drawLearn();return}
+  const c=BY[LQ[0]];if(!c)return;
+  if(b.id==="lPlay"||b.id==="lSlow"){say(c.it,b.id==="lSlow");lPlays++;drawLearn();return}
+  if(b.id==="lMic"){act();mic(t=>{const h=$("#lHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;lRes=pRes(c,t);if(S.pron[c.id]>=85)lGood=true;
+    save();act();drawLearn()});return}
+  if(b.id==="lOk"){S.cards[c.id]=[1,addD(today(),1)];D().n++;(D().nl=D().nl||[]).push(c.id);LQ.shift();lPlays=0;lRes="";lGood=false;save();drawLearn();top()}
+});
+
+/* ---------- numbers ---------- */
+const UN=["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici","sedici","diciassette","diciotto","diciannove"];
+const TE=["","","venti","trenta","quaranta","cinquanta","sessanta","settanta","ottanta","novanta"];
+function it(n){if(n<20)return UN[n];if(n<100){let t=TE[Math.floor(n/10)];const u=n%10;if(u===1||u===8)t=t.slice(0,-1);return t+(u?(u===3?"tré":UN[u]):"")}
+  if(n<1000){const h=Math.floor(n/100),r=n%100;let s=h===1?"cento":UN[h]+"cento";if(!r)return s;let rs=it(r);if(r===3)rs="tré";if(/^o/.test(rs)&&r>=80&&r<90)s=s.slice(0,-1);if(r===8)s=s.slice(0,-1);return s+rs}
+  const th=Math.floor(n/1000),r=n%1000;let s=th===1?"mille":it(th)+"mila";if(!r)return s;let rs=it(r);if(r===3)rs="tré";return s+rs}
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const MODES=[["n","أرقام ٠–١٠٠"],["p","أسعار"],["t","الساعة"],["y","سنين"],["f","أرقام تليفون"]];
+let nMode="p",Q=null,nTries=0;
+function gen(m){m=m||nMode;
+  if(m==="n"){const n=R(0,100);return{t:it(n),a:String(n),v:n}}
+  if(m==="p"){const e=R(1,99),c=[0,0,10,20,30,40,50,50,60,70,80,90,99,25,75][R(0,14)];return{t:it(e)+(e===1?" euro":" euro")+(c?" e "+it(c):""),a:e+(c?","+pad(c):""),v:e+c/100}}
+  if(m==="t"){const h=R(1,12),m=[0,5,10,15,20,25,30,40,45,50][R(0,9)];const pre=h===1?"è l'una":"sono le "+it(h);return{t:pre+(m?" e "+(m===15?"un quarto":m===30?"mezza":it(m)):""),a:h+":"+pad(m),v:h*100+m,time:1}}
+  if(m==="y"){const n=R(1950,2030);return{t:it(n),a:String(n),v:n}}
+  const d="3"+Array.from({length:9},()=>R(0,9)).join("");return{t:d.split("").map(x=>UN[+x]).join(", "),a:d,v:d,ph:1}}
+function readNum(s,q){q=q||Q;s=s.trim();if(!q)return null;if(q.ph)return s.replace(/\D/g,"");if(q.time){const m=s.match(/(\d{1,2})\D*(\d{2})?/);if(!m)return null;return(+m[1])*100+(m[2]?+m[2]:0)}const x=parseFloat(s.replace(/\s/g,"").replace(",","."));return isNaN(x)?null:x}
+function renderNum(){
+  $("#modes").innerHTML=MODES.map(m=>`<button data-m="${m[0]}" aria-pressed="${m[0]===nMode}">${m[1]}</button>`).join("");
+  if(!Q)nextQ();else $("#nCount").textContent=`النهاردة: ${ar(D().num)} من ١٠`;
+}
+function nextQ(){Q=gen();nTries=0;$("#nIn").value="";$("#nRes").innerHTML="";$("#nCount").textContent=`النهاردة: ${ar(D().num)} من ١٠`}
+function scoreNum(){D().num++;save();checkDay();$("#nCount").textContent=`النهاردة: ${ar(D().num)} من ١٠`;top()}
+$("#modes").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;nMode=b.dataset.m;renderNum();nextQ()});
+$("#nPlay").addEventListener("click",()=>{Q&&say(Q.t)});
+$("#nSlow").addEventListener("click",()=>{Q&&say(Q.t,true)});
+function check(){const v=readNum($("#nIn").value);if(v===null||v===""){$("#nRes").textContent="اكتب الرقم اللي سمعته الأول.";return}
+  const ok=Q.ph?v===Q.v:Math.abs(v-Q.v)<.001;nTries++;
+  if(ok){$("#nRes").innerHTML=`<div class="score" style="color:var(--ok)">صح! <span lang="it">${esc(Q.t)}</span> = ${esc(Q.a)}</div>`;scoreNum();setTimeout(()=>{nextQ();say(Q.t)},1400)}
+  else $("#nRes").innerHTML=`<div class="score" style="color:var(--red)">لأ، اسمع تاني${nTries>1?" ببطء":""}.</div>`}
+$("#nCheck").addEventListener("click",check);
+$("#nIn").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("#nShow").addEventListener("click",()=>{$("#nRes").innerHTML=`<div><b lang="it">${esc(Q.t)}</b> = <b>${esc(Q.a)}</b></div><div class="small mut">اسمعها تاني وإنت شايف الرقم.</div>`;say(Q.t,true);scoreNum()});
+$("#nNext").addEventListener("click",()=>{nextQ();say(Q.t)});
+
+/* ---------- lessons ---------- */
+let unitsDrawn=false;
+function renderUnits(){
+  $("#units").innerHTML=U.map((u,ui)=>{const k=u.p.filter((_,i)=>S.cards[u.id+"-"+i]).length;return `<details class="unit"${ui===0&&!unitsDrawn?" open":""}><summary><span><b>${esc(u.ar)}</b><br><span lang="it" class="small">${esc(u.t)}</span></span><span class="prog">${ar(k)}/${ar(u.p.length)}</span></summary><div class="tip">${esc(u.tip)}</div>${u.p.map((p,i)=>`<div class="ph${S.cards[u.id+"-"+i]?" known":""}"><button data-say="${u.id}-${i}" aria-label="اسمع">${SPK}</button><div><div class="i" lang="it">${esc(p[0])}</div><div class="p">${esc(p[1])}</div></div><div class="a">${esc(p[2])}<div class="en">${esc(p[3]||"")}</div></div></div>`).join("")}</details>`}).join("");
+  unitsDrawn=true;
+}
+$("#units").addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(BY[b.dataset.say].it)});
+addEventListener("claude:export",e=>e.detail.setRows("#units",ALL.map(c=>({"الدرس":c.u.ar,"Italiano":c.it,"النطق":c.pr,"المعنى":c.ar,"English":c.en,"اتعلمتها":S.cards[c.id]?"نعم":"لا"}))));
+
+/* ---------- talk ---------- */
+const chat={sc:null,msgs:[],busy:false,exam:false};
+function lvl(){const w=week();return w<=3?"absolute beginner (A0-A1): very short, slow, only high-frequency words, present tense":w<=9?"A1-A2: short simple sentences, present, passato prossimo, futuro":w<=17?"B1: natural everyday Italian, all common tenses, some idioms and slang":"B2: natural native speed, idioms, congiuntivo, hypotheticals, challenge him"}
+function prompt(sc){return `You are an Italian conversation partner for a learner who speaks Egyptian Arabic. He was born in Italy, grew up abroad and lives in London; he also speaks good English. He is already officially resident in Italy at his family's address (he may keep it or update it to a new address). He is preparing to go alone and renew his passport there, handling everything himself.
+Scenario: ${sc.en}
+You play: ${sc.role}. Address him with ${sc.f?"Lei (formal)":"tu (informal)"}.
+His level: ${lvl()}.
+Rules: speak only Italian in "it". Keep each turn to 1-2 short sentences and end with one question so he keeps talking. Stay in the scene. When an Italian word resembles an English one, you may point it out in "fix" to help him remember. If he writes Arabic or English, show him how to say it in Italian in "fix", then continue in Italian.
+Reply with ONLY one JSON object, no other text:
+{"it": "your line in Italian", "ar": "its translation in Egyptian Arabic", "en": "its translation in English", "fix": "if his LAST message had a real mistake: a short explanation in Egyptian Arabic plus the corrected Italian sentence; ignore accents and capitals; empty string if it was fine or if this is your first line", "try": "one short Italian sentence he could answer with next"}
+Start the scene now with your first line.`}
+function promptExam(sc){return `You are an examiner testing spoken Italian through a role-play. The candidate speaks Egyptian Arabic and English; he was born in Italy and lives in London.
+Scenario: ${sc.en}
+You play: ${sc.role}. Address him with ${sc.f?"Lei":"tu"}.
+Rules: speak only natural Italian, 1-2 short sentences, then one question. Adjust difficulty to how well he answers. Never translate, never correct, never give hints.
+Reply with ONLY one JSON object: {"it": "your line"}
+Start the scene now.`}
+async function grade(){
+  if(!sample)return;chat.busy=true;drawChat();
+  const sc=SC.find(s=>s.id===chat.sc);
+  const tr=chat.msgs.map(m=>(m.role==="user"?"CANDIDATE: "+m.content:"EXAMINER: "+((m.v&&m.v.it)||""))).join("\n");
+  const q=`Assess this candidate's spoken Italian (typed or dictated, so ignore accents, capitals and punctuation) in a role-play: ${sc.en}
+Transcript:
+${tr}
+Grade only the CANDIDATE lines: task completion, vocabulary, grammar, comprehension of the examiner. Be honest and strict, using CEFR.
+Reply with ONLY one JSON object:
+{"level":"A0|A1|A2|B1|B2","score":0-100,"good":"what he did well, in Egyptian Arabic, 1-2 sentences","improve":"the most important thing to work on next, in Egyptian Arabic, 1-2 sentences","errors":[{"wrong":"his sentence","right":"corrected Italian","why":"short reason in Egyptian Arabic"}]}`;
+  try{const r=await sample(q,{cache:false});const v=parseJ(r.text||"");const sc2=Math.max(0,Math.min(100,parseInt(v.score)||0));
+    chat.msgs.push({role:"grade",v});(S.exams=S.exams||[]).push({d:today(),k:"oral",t:"شفهي: "+sc.ar,s:sc2,lvl:String(v.level||"").slice(0,3)});save();}
+  catch(e){$("#talkNote").textContent="معرفتش أصحح الامتحان دلوقتي. جرب تاني بعد شوية."}
+  chat.busy=false;chat.exam=false;drawChat();
+}
+function parseJ(t){try{const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a>=0&&b>a)return JSON.parse(t.slice(a,b+1))}catch(e){}return{it:t,ar:"",fix:"",try:""}}
+function drawChat(){
+  const el=$("#chat");
+  if(!chat.sc){el.innerHTML=`<div class="empty mut">${sample?"اختار موقف من فوق عشان تبدأ.":"المدرس الذكي مش متاح هنا. استخدم «كلم نفسك» على الجنب، والوقت هيتحسب برضه طول ما إنت شغال في الصفحة دي."}</div>`;return}
+  const head=chat.exam?`<div class="fix"><b>امتحان شفهي</b>: رد ${ar(chat.msgs.filter(m=>m.role==="user").length)} من ٦. من غير مساعدة.</div>`:"";
+  el.innerHTML=head+chat.msgs.map((m,i)=>m.role==="grade"?gradeHtml(m.v):m.role==="user"?`<div class="msg me" lang="it">${esc(m.content)}</div>`:(()=>{const v=m.v||{};return `${v.fix?`<div class="fix"><b>تصحيح:</b> ${esc(v.fix)}</div>`:""}<div class="msg ai"><div class="it" lang="it">${esc(v.it||"")} <button data-sp="${i}" aria-label="اسمع" style="min-height:32px;padding:0 6px;border:0;vertical-align:middle">${SPK}</button></div>${v.ar||v.en?`<div class="tr hide" title="اضغط عشان تشوف الترجمة">${esc(v.ar||"")}${v.en?`<div class="en">${esc(v.en)}</div>`:""}</div>`:""}</div>${v.try&&i===chat.msgs.length-1?`<div class="try">ممكن تقول: <button data-try="${i}" lang="it">${esc(v.try)}</button></div>`:""}`})()).join("")+(chat.busy?`<div class="msg ai mut">…</div>`:"");
+  el.scrollTop=el.scrollHeight;
+}
+async function turn(){
+  if(!sample||chat.busy)return;chat.busy=true;drawChat();
+  const sc=SC.find(s=>s.id===chat.sc);
+  const input=[{role:"user",content:chat.exam?promptExam(sc):prompt(sc)}].concat(chat.msgs.filter(m=>m.role!=="grade").map(m=>({role:m.role,content:m.content})));
+  try{const r=await sample(input,{cache:false});const v=parseJ(r.text||"");chat.msgs.push({role:"assistant",content:JSON.stringify(v),v});if($("#autoSay")?.checked!==false)say(v.it||"")}
+  catch(e){$("#talkNote").textContent=e&&e.code==="rate_limited"?"المدرس محتاج استراحة دقيقة. جرب تاني بعد شوية، أو استخدم «كلم نفسك».":"حصلت مشكلة في الاتصال. جرب تاني.";if(e&&e.code==="not_granted"){sample=null}}
+  chat.busy=false;act();drawChat();
+}
+function gradeHtml(v){const er=Array.isArray(v.errors)?v.errors:[];return `<div class="msg grade"><h3 style="margin:0">نتيجة الامتحان: مستوى ${esc(v.level||"؟")} · ${esc(String(parseInt(v.score)||0))}٪</h3><p style="margin:6px 0"><b>كويس في:</b> ${esc(v.good||"")}</p><p style="margin:6px 0"><b>ذاكر:</b> ${esc(v.improve||"")}</p>${er.map(x=>`<div class="small" style="border-top:1px solid var(--line);padding-top:6px;margin-top:6px"><s lang="it">${esc(x.wrong||"")}</s> ← <b lang="it">${esc(x.right||"")}</b><br>${esc(x.why||"")}</div>`).join("")}</div>`}
+function sendMsg(){const t=$("#say").value.trim();if(!t||!chat.sc||chat.busy)return;if(chat.msgs.some(m=>m.role==="grade"))return;chat.msgs.push({role:"user",content:t});$("#say").value="";act();drawChat();if(chat.exam&&chat.msgs.filter(m=>m.role==="user").length>=6)grade();else turn()}
+function vLevel(){const w=week();return w<=4?"A1 (absolute beginner): very short, very simple sentences, speak slowly":w<=9?"A2: simple everyday sentences, speak slowly and clearly":w<=17?"B1: natural but clear Italian":"B2: natural Italian at normal speed, including idioms"}
+function vText(){const sc=SC.find(x=>x.id===$("#vScen").value)||SC[0];
+  return `Let's practice spoken Italian by voice. Roleplay: you are ${sc.role||"an Italian"}. Situation: ${sc.en}
+
+Rules:
+- Speak ONLY Italian. My level: ${vLevel()}.
+- Ask one thing at a time, then wait for my answer.
+- About me: Egyptian, born in Italy, grew up abroad, live in London, going to Italy alone to renew my Italian passport. I speak Egyptian Arabic and English.
+- If I make a mistake, repeat the correct sentence once in Italian ("Si dice: ..."), then continue.
+- If I say "aiuto", or speak Arabic or English, explain very briefly in Egyptian Arabic what you said and how I can answer, then continue in Italian.
+- Keep it going about 10 minutes; don't end the conversation yourself.
+- When I say "basta": stop, and in Egyptian Arabic list my 3 main mistakes and 5 useful Italian phrases from today to memorize.
+
+Start now with your first line.`}
+function renderVoice(){const v=$("#vScen");if(!v.options.length)v.innerHTML=SC.map(x=>`<option value="${x.id}">${esc(x.ar)}</option>`).join("");$("#vPrompt").value=vText();
+  const d=D();$("#vMsg").textContent=d.vc?`اتحسبلك ${ar(d.vc)} محادثة صوت النهاردة.`:""}
+$("#vScen").addEventListener("change",()=>{$("#vPrompt").value=vText()});
+$("#vCopy").addEventListener("click",()=>{const t=$("#vPrompt");const ok=()=>{$("#vMsg").textContent="اتنسخت ✓ افتح Gemini والزقها في شات جديد، وبعدين دوس Live."};
+  (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(ok).catch(()=>{t.focus();t.select();t.setSelectionRange(0,99999);try{document.execCommand("copy")?ok():$("#vMsg").textContent="حدد النص اللي فوق وانسخه بإيدك."}catch(e){$("#vMsg").textContent="حدد النص اللي فوق وانسخه بإيدك."}})});
+$("#vDone").addEventListener("click",()=>{if(!confirm("اتكلمت فعلاً ١٠ دقايق بصوتك؟"))return;const d=D();d.t=Math.max(d.t,(d.t||0)+600);d.vc=(d.vc||0)+1;save();checkDay();renderVoice();tick(true);top()});
+function renderTalk(){renderVoice();
+  $("#scen").innerHTML=SC.map(s=>`<button data-sc="${s.id}" aria-pressed="${s.id===chat.sc}">${esc(s.ar)}</button>`).join("");
+  $("#scen").style.display=sample?"":"none";
+  $("#rescue").innerHTML=RESCUE.map(r=>`<button style="margin:0 0 8px 8px;font-size:15px" data-r lang="it">${esc(r)}</button>`).join("");
+  $("#mono").innerHTML=MONO.map(m=>`<li style="margin-bottom:8px"><span lang="it"><b>${esc(m[0])}</b></span><br><span class="small mut">${esc(m[1])}</span></li>`).join("");
+  $("#tGoal").textContent=`الهدف: ${ar(talkGoal()/60)} دقايق. الوقت بيتحسب بس وإنت فعلاً شغال في الصفحة دي.`;
+  $("#talkNote").textContent=dict?"زرار الميكروفون بيحول كلامك لنص. لو كتب كلامك غلط، صلّحه قبل ما تبعت.":"";
+  drawChat();tick(true);
+}
+$("#scen").addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(!b||chat.busy)return;chat.sc=b.dataset.sc;chat.exam=false;chat.msgs=[];$("#talkNote").textContent="";renderTalk();turn()});
+$("#chat").addEventListener("click",e=>{const t=e.target.closest(".tr");if(t){t.classList.remove("hide");return}
+  const s=e.target.closest("[data-sp]");if(s){say(chat.msgs[+s.dataset.sp].v.it);return}
+  const y=e.target.closest("[data-try]");if(y){$("#say").value=chat.msgs[+y.dataset.try].v.try;$("#say").focus()}});
+$("#rescue").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){say(b.textContent);if(chat.sc){$("#say").value=b.textContent;$("#say").focus()}}});
+$("#send").addEventListener("click",sendMsg);
+$("#say").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendMsg()}});
+$("#sayMic").addEventListener("click",()=>mic(t=>{$("#say").value=t;act()},null,false));
+
+/* talk timer */
+let last=0,tickN=0;const act=()=>{last=Date.now()};
+["keydown","pointerdown"].forEach(x=>addEventListener(x,act,true));
+function tick(drawOnly){
+  if(!drawOnly&&(tab==="parla"||tab==="pronuncia")&&!document.hidden&&Date.now()-last<60000){D().t++;if(++tickN%10===0){save();checkDay()}}
+  if(tab==="parla"){const t=D().t,g=talkGoal();$("#tTimer").textContent=fmt(t);$("#tBar").style.width=Math.min(100,t/g*100)+"%"}
+}
+setInterval(tick,1000);
+addEventListener("visibilitychange",()=>{if(document.hidden)save()});
+
+/* ---------- exams ---------- */
+let X=null;
+const QT=["listen","ar2it","order","type"];
+function mkQ(c,type){
+  const oth=shuffle(ALL.filter(o=>o.id!==c.id&&o.u===c.u)).concat(shuffle(ALL.filter(o=>o.u!==c.u)));
+  const w=c.it.split(/\s+/);
+  if(type==="order"&&(w.length<3||w.length>9))type="ar2it";
+  if(type==="listen"||type==="ar2it"){const o=[];for(const x of oth){if(o.length>=3)break;if(type==="listen"?x.ar!==c.ar:x.it!==c.it)o.push(x.id)}return{type,c,opts:shuffle([c.id,...o])}}
+  if(type==="order")return{type,c,tiles:shuffle(w.map(x=>x)),pk:[]};
+  return{type:"type",c}}
+function startExam(kind,arg){
+  let qs,title;
+  if(kind==="unit"){const u=U.find(u=>u.id===arg);title="امتحان: "+u.ar;qs=shuffle(ALL.filter(c=>c.u===u)).slice(0,10).map((c,i)=>mkQ(c,QT[i%4]))}
+  else{title="امتحان الأسبوع";qs=shuffle(ALL.filter(c=>S.cards[c.id])).slice(0,15).map((c,i)=>mkQ(c,QT[i%4]));for(let i=0;i<5;i++)qs.push({type:"num",q:gen(MODES[i%5][0])});const gd=shuffle(G.filter(g=>(S.gram||{})[g.id]!==undefined).flatMap(g=>g.dr)).slice(0,3);gd.forEach(d=>qs.push({type:"gram",g:d}))}
+  X={kind,arg,title,qs:shuffle(qs),i:0,ok:0,wrong:[],ans:null};
+  if(location.hash!=="#esami")location.hash="esami";else drawExam();
+  scrollTo({top:$("nav").offsetTop})}
+function optsH(q,lab,it,done){return `<div class="opts">${q.opts.map(o=>`<button data-x="opt" data-o="${o}"${it?' lang="it"':""} class="${done?(o===q.c.id?"right":q.sel===o?"wrongo":""):""}"${done?" disabled":""}>${esc(lab(o))}</button>`).join("")}</div>`}
+function drawExam(auto){
+  $("#exHome").style.display="none";const el=$("#exam");el.style.display="";
+  if(X.i>=X.qs.length)return endExam();
+  const q=X.qs[X.i],n=X.qs.length,done=X.ans!==null,sub=done?"":`<div class="row"><button class="blu" data-x="sub">تأكيد</button></div>`;
+  let b="";
+  if(q.type==="listen")b=`<p>اسمع واختار المعنى</p><div class="row"><button class="pri ico" data-x="play">${SPK}اسمع</button><button data-x="slow">ببطء</button></div>`+optsH(q,o=>BY[o].ar+"  ·  "+BY[o].en,0,done);
+  else if(q.type==="ar2it")b=`<p class="mut">إزاي تقول بالإيطالي:</p><div class="ar" style="font-size:26px">${esc(q.c.ar)}</div><div class="en">${esc(q.c.en)}</div>`+optsH(q,o=>BY[o].it,1,done);
+  else if(q.type==="order")b=`<p class="mut">رتّب الكلمات:</p><div class="ar" style="font-size:24px">${esc(q.c.ar)}</div><div class="en">${esc(q.c.en)}</div><div class="tiles ans" dir="ltr">${q.pk.map((k,j)=>`<button data-x="un" data-k="${j}" lang="it"${done?" disabled":""}>${esc(q.tiles[k])}</button>`).join("")}</div><div class="tiles" dir="ltr">${q.tiles.map((t,k)=>q.pk.includes(k)?"":`<button data-x="tile" data-k="${k}" lang="it">${esc(t)}</button>`).join("")}</div>`+sub;
+  else if(q.type==="type")b=`<p class="mut">اكتبها بالإيطالي:</p><div class="ar" style="font-size:26px">${esc(q.c.ar)}</div><div class="en">${esc(q.c.en)}</div><input id="exIn" dir="ltr" lang="it" autocomplete="off" style="margin-top:12px" value="${esc(q.v||"")}"${done?" disabled":""}>`+sub;
+  else if(q.type==="gram")b=`<p class="mut">املا الفراغ (قواعد):</p><div lang="it" style="font-size:22px">${esc(q.g[0])}</div><div class="small mut">${esc(q.g[2])}</div><input id="exIn" dir="ltr" lang="it" autocomplete="off" style="margin-top:12px" value="${esc(q.v||"")}"${done?" disabled":""}>`+sub;
+  else b=`<p>اسمع واكتب الرقم</p><div class="row"><button class="pri ico" data-x="play">${SPK}اسمع</button><button data-x="slow">ببطء</button></div><input id="exIn" class="numans" inputmode="decimal" value="${esc(q.v||"")}"${done?" disabled":""}>`+sub;
+  const fb=done?`<div class="heard"><div class="score" style="color:${X.ans?"var(--ok)":"var(--red)"}">${X.ans?"صح!":"غلط."}</div>${q.c?`<div><b lang="it">${esc(q.c.it)}</b> — ${esc(q.c.ar)} <span class="en">(${esc(q.c.en)})</span></div>`:q.g?`<div><b lang="it">${esc(q.g[0].replace("___",q.g[1]))}</b></div>`:`<div><b lang="it">${esc(q.q.t)}</b> = ${esc(q.q.a)}</div>`}</div><div class="row"><button class="pri" data-x="next">${X.i+1<n?"السؤال اللي بعده":"النتيجة"}</button></div>`:"";
+  el.innerHTML=`<div class="card"><div class="meta">${esc(X.title)} · سؤال ${ar(X.i+1)} من ${ar(n)}</div><div class="bar" style="margin-bottom:14px"><i style="width:${X.i/n*100}%"></i></div>${b}${fb}<div class="row"><button data-x="quit" style="border-width:1px;font-size:14px;min-height:44px">اخرج من الامتحان</button></div></div>`;
+  if(auto&&!done&&(q.type==="listen"||q.type==="num"))say(q.c?q.c.it:q.q.t);
+  if(!done){const i=$("#exIn");if(i)i.focus()}
+}
+function answer(ok){const q=X.qs[X.i];X.ans=ok;if(ok)X.ok++;else X.wrong.push(q);if(q.c)say(q.c.it);drawExam()}
+function submit(){const q=X.qs[X.i];if(X.ans!==null)return;
+  if(q.type==="order"){if(q.pk.length<q.tiles.length)return;answer(norm(q.pk.map(k=>q.tiles[k]).join(" "))===norm(q.c.it));return}
+  const v=($("#exIn")||{}).value||"";if(!v.trim())return;q.v=v;
+  if(q.type==="type"){answer(sim(v,q.c.it)>=.8);return}
+  if(q.type==="gram"){answer(norm(v)===norm(q.g[1]));return}
+  const x=readNum(v,q.q);answer(x!==null&&(q.q.ph?x===q.q.v:Math.abs(x-q.q.v)<.001))}
+$("#exam").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b&&b.dataset.x==="home"){X=null;renderExams();return}if(!b||!X)return;const q=X.qs[X.i],x=b.dataset.x;
+  if(x==="play"||x==="slow"){say(q.c?q.c.it:q.q?q.q.t:"",x==="slow");return}
+  if(x==="opt"){if(X.ans!==null)return;q.sel=b.dataset.o;answer(q.sel===q.c.id);return}
+  if(x==="tile"){q.pk.push(+b.dataset.k);drawExam();return}
+  if(x==="un"){q.pk.splice(+b.dataset.k,1);drawExam();return}
+  if(x==="sub"){submit();return}
+  if(x==="next"){X.i++;X.ans=null;drawExam(true);return}
+  if(x==="quit"){X=null;renderExams();return}
+  if(x==="home"){X=null;renderExams();return}});
+$("#exam").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="exIn"){e.preventDefault();if(X&&X.ans===null)submit();else if(X){X.i++;X.ans=null;drawExam(true)}}});
+function endExam(){
+  const n=X.qs.length,pct=Math.round(X.ok/n*100);
+  (S.exams=S.exams||[]).push({d:today(),k:X.kind==="unit"?X.arg:"week",t:X.title,s:pct});
+  if(X.kind==="unit"){S.best=S.best||{};S.best[X.arg]=Math.max(S.best[X.arg]||0,pct)}
+  X.wrong.forEach(q=>{if(q.c&&S.cards[q.c.id])S.cards[q.c.id]=[0,today()]});
+  save();checkDay();top();
+  const pass=pct>=80;
+  $("#exam").innerHTML=`<div class="card"><div class="meta">${esc(X.title)}</div><div class="big" style="color:${pass?"var(--ok)":"var(--red)"}">${ar(pct)}٪</div><h3>${pass?"ناجح! Bravo!":"محتاج تذاكر تاني"}</h3><p>${ar(X.ok)} صح من ${ar(n)}.${X.wrong.some(q=>q.c&&S.cards[q.c.id])?" الجمل اللي غلطت فيها اتضافت لمراجعة النهاردة.":""}</p>
+  ${X.wrong.length?`<div style="text-align:start">${X.wrong.map(q=>`<div class="ph" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="i" lang="it">${esc(q.c?q.c.it:q.g?q.g[0].replace("___",q.g[1]):q.q.t)}</div><div class="a">${esc(q.c?q.c.ar:q.g?q.g[2]:q.q.a)}</div></div>`).join("")}</div>`:""}
+  <div class="row"><button class="pri" data-x="home">ارجع للامتحانات</button>${X.wrong.length?'<a href="#ripasso"><button>راجع الغلطات</button></a>':""}</div></div>`;
+  X=null;
+}
+function renderExams(){
+  if(X&&X.qs.length){drawExam(true);return}
+  $("#exam").style.display="none";$("#exam").innerHTML="";$("#exHome").style.display="";
+  const ex=S.exams||[],best=S.best||{};
+  let g=0,f=0;for(let i=0;i<14;i++){const d=S.days[addD(today(),-i)];if(d){g+=d.g||0;f+=d.f||0}}
+  const oral=ex.filter(e=>e.k==="oral").pop(),passed=U.filter(u=>(best[u.id]||0)>=80).length;
+  $("#kpis").innerHTML=[[ar(known()),"جملة اتعلمتها من "+ar(ALL.length)],[g+f?ar(Math.round(g/(g+f)*100))+"٪":"—","بتفتكرها في المراجعة (آخر ١٤ يوم)"],[oral?esc(oral.lvl||"—"):"—","مستواك في آخر امتحان شفهي"],[ar(passed)+"/"+ar(U.length),"دروس نجحت فيها"],[ar(G.filter(g=>((S.gram||{})[g.id]||0)>=80).length)+"/"+ar(G.length),"قواعد نجحت فيها"],[ar(S.stories||0),"قصة قريتها"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  const w=ex.filter(e=>e.k==="week").pop();
+  $("#wkTxt").textContent=known()<10?"محتاج تتعلم ١٠ جمل على الأقل الأول. فاضلك "+ar(10-known())+".":weekToday()?"خلصت امتحان الأسبوع النهاردة. تقدر تعيده لو عايز.":weekDue()?"امتحان الأسبوع مستحق النهاردة: ١٥ سؤال من الجمل اللي اتعلمتها + ٥ أرقام بالسمع.":"آخر امتحان أسبوع: "+(w?ar(w.s)+"٪":"—")+". الجاي بعد "+ar(Math.max(1,7-(w?diff(w.d,today()):diff(S.start,today()))))+" يوم، بس تقدر تمتحن دلوقتي.";
+  $("#wkGo").disabled=known()<10;
+  $("#oral").innerHTML=sample?SC.map(s=>`<button data-oral="${s.id}">${esc(s.ar)}</button>`).join(""):'<p class="small mut">الممتحن الذكي مش متاح هنا.</p>';
+  const last=ex.slice(-12).reverse();
+  $("#hist").innerHTML=last.length?last.map(e=>`<div class="hrow"><div><b>${esc(e.t)}</b><br><span class="mut">${esc(e.d)}</span></div><div class="bar"><i class="${e.s>=80?"ok":""}" style="width:${e.s}%"></i></div><div><b>${ar(e.s)}٪</b></div></div>`).join(""):'<p class="mut">لسه مفيش امتحانات. ابدأ بامتحان أول درس.</p>';
+  $("#uex").innerHTML=U.map(u=>{const b=best[u.id];return `<div class="urow"><div><b>${esc(u.ar)}</b></div><div class="s${b>=80?" pass":""}">${b===undefined?"—":ar(b)+"٪"}</div><button data-ux="${u.id}">${b===undefined?"امتحن":"تاني"}</button></div>`}).join("");
+}
+$("#wkGo").addEventListener("click",()=>startExam("week"));
+$("#uex").addEventListener("click",e=>{const b=e.target.closest("[data-ux]");if(b)startExam("unit",b.dataset.ux)});
+$("#oral").addEventListener("click",e=>{const b=e.target.closest("[data-oral]");if(!b||chat.busy)return;chat.sc=b.dataset.oral;chat.exam=true;chat.msgs=[];location.hash="parla";turn()});
+
+/* ---------- grammar ---------- */
+let gOpen=null;
+function gFull(d){const a=d[1].split("/")[0].trim();return d[0].replace(/_{2,}/,a).replace(/(['’])\s+/g,"$1")}
+function renderGram(){
+  const el=$("#gram"),gb=S.gram||{};
+  if(!gOpen){el.innerHTML=`<div class="glist">${G.map(g=>`<button class="gl" data-g="${g.id}"><span class="lv">${g.lv}</span><span><b>${esc(g.ar)}</b><br><span lang="it" class="small">${esc(g.t)}</span></span><span class="s${(gb[g.id]||0)>=80?" pass":""}">${gb[g.id]===undefined?"":ar(gb[g.id])+"٪"}</span></button>`).join("")}</div>`;return}
+  const g=G.find(x=>x.id===gOpen);
+  el.innerHTML=`<button data-gx="back">كل القواعد</button><h2 style="margin-top:18px">${esc(g.ar)}</h2><p class="mut" style="margin-top:0"><span lang="it">${esc(g.t)}</span> · ${g.lv}</p><div class="prose">${g.ex.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+  <h3>أمثلة</h3><div style="border:2px solid var(--line);border-radius:16px;overflow:hidden">${g.tb.map((r,i)=>`<div class="ph"${i===0?' style="border-top:0"':""}><button data-gs="${i}" aria-label="اسمع">${SPK}</button><div class="i" lang="it">${esc(r[0])}</div><div class="a">${esc(r[1])}</div></div>`).join("")}</div>
+  <h3 style="margin-top:28px">تمرين: املا الفراغ</h3>${g.dr.map((d,i)=>`<div class="drill"><div class="drow"><button class="ico" data-gds="${i}" aria-label="اسمع الجملة كاملة">${SPK}</button><div lang="it" class="i">${esc(d[0])}</div></div><div class="small mut">${esc(d[2])}</div><input id="gd${i}" dir="ltr" lang="it" autocomplete="off" aria-label="الإجابة"><div class="gres" id="gr${i}"></div></div>`).join("")}
+  <div class="row" style="justify-content:flex-start"><button class="pri" data-gx="check">صحّح</button><button data-gx="back">كل القواعد</button></div><div id="gScore" class="heard"></div>`;
+}
+$("#gram").addEventListener("click",e=>{
+  const gl=e.target.closest("[data-g]");if(gl){gOpen=gl.dataset.g;renderGram();scrollTo({top:$("nav").offsetTop});return}
+  const b=e.target.closest("[data-gx],[data-gs],[data-gds]");if(!b)return;
+  if(b.dataset.gx==="back"){gOpen=null;renderGram();return}
+  const g=G.find(x=>x.id===gOpen);if(!g)return;
+  if(b.dataset.gs!==undefined){say(g.tb[+b.dataset.gs][0]);return}
+  if(b.dataset.gds!==undefined){say(gFull(g.dr[+b.dataset.gds]));return}
+  if(b.dataset.gx==="check"){let ok=0;g.dr.forEach((d,i)=>{const v=$("#gd"+i).value,r=norm(v)===norm(d[1]);if(r)ok++;$("#gr"+i).innerHTML=(r?'<span style="color:var(--ok)">صح</span>':`<span style="color:var(--red)">الصح: <b lang="it">${esc(d[1])}</b></span>`)+` · <span lang="it">${esc(gFull(d))}</span>`});
+    const pct=Math.round(ok/g.dr.length*100);S.gram=S.gram||{};S.gram[g.id]=Math.max(S.gram[g.id]||0,pct);D().gr=(D().gr||0)+1;checkDay();(S.exams=S.exams||[]).push({d:today(),k:"gram",t:"قواعد: "+g.ar,s:pct});save();
+    $("#gScore").innerHTML=`<div class="score" style="color:${pct>=80?"var(--ok)":"var(--red)"};font-size:22px">${ar(pct)}٪ — ${pct>=80?"ناجح! كمّل الدرس اللي بعده.":"اقرا الشرح تاني وجرّب. لازم ٨٠٪."}</div>`}
+});
+$("#gram").addEventListener("keydown",e=>{if(e.key==="Enter"&&/^gd\d/.test(e.target.id)){const n=$("#gd"+(+e.target.id.slice(2)+1));if(n)n.focus();else{const c=$('[data-gx="check"]');c&&c.click()}}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-gopen]");if(a)gOpen=a.dataset.gopen});
+
+/* ---------- stories ---------- */
+const SB=[
+{ar:"صباح في البار",title:"Un caffè al bar",sentences:[
+["Sono le otto di mattina.","الساعة تمانية الصبح.","It's eight in the morning."],
+["Marco entra in un piccolo bar vicino alla stazione.","ماركو بيدخل بار صغير جنب المحطة.","Marco goes into a small bar near the station."],
+["«Buongiorno! Un caffè e un cornetto, per favore.»","«صباح الخير! قهوة وكرواسون لو سمحت.»","\"Good morning! A coffee and a croissant, please.\""],
+["Il barista sorride e prepara il caffè.","البارِستا بيضحك ويعمل القهوة.","The barista smiles and makes the coffee."],
+["«Il cornetto lo vuole vuoto o alla crema?»","«الكرواسون عايزه سادة ولا بالكريمة؟»","\"Do you want the croissant plain or with cream?\""],
+["«Alla crema, grazie.»","«بالكريمة، شكراً.»","\"With cream, thanks.\""],
+["Marco beve il caffè in piedi, al banco, come gli italiani.","ماركو بيشرب القهوة واقف عند البنك، زي الإيطاليين.","Marco drinks his coffee standing at the counter, like Italians do."],
+["«Quanto pago?» «Due euro e cinquanta.»","«أدفع كام؟» «اتنين يورو وخمسين.»","\"How much do I pay?\" \"Two euros fifty.\""],
+["Marco paga con la carta e saluta: «Buona giornata!»","ماركو بيدفع بالكارت ويسلّم: «يوم سعيد!»","Marco pays by card and says: \"Have a nice day!\""]],
+words:[["il cornetto","الكرواسون الإيطالي","croissant"],["al banco","عند البنك (واقف)","at the counter"],["vuoto","فاضي / سادة","plain, empty"],["Quanto pago?","أدفع كام؟","How much do I pay?"],["Buona giornata!","يومك سعيد","Have a nice day!"]],
+questions:[["Dove è il bar?",["Vicino alla stazione","In centro","All'aeroporto","Vicino al mare"],0],["Come vuole il cornetto Marco?",["Vuoto","Alla crema","Al cioccolato","Non lo vuole"],1],["Quanto paga?",["1,50 €","2,00 €","2,50 €","3,50 €"],2]]},
+
+{ar:"في الكويستورا",title:"Il passaporto",sentences:[
+["Oggi Ahmed va in Questura per rinnovare il passaporto.","النهاردة أحمد رايح الكويستورا يجدد الباسبور.","Today Ahmed goes to the Questura to renew his passport."],
+["Ha un appuntamento alle dieci.","عنده ميعاد الساعة عشرة.","He has an appointment at ten."],
+["Arriva un po' prima e prende il numero.","بيوصل بدري شوية وياخد رقم.","He arrives a bit early and takes a number."],
+["Dopo venti minuti, l'impiegata lo chiama.","بعد عشرين دقيقة، الموظفة بتناديه.","After twenty minutes, the clerk calls him."],
+["«Buongiorno. Ha portato le foto e la ricevuta del pagamento?»","«صباح الخير. جبت الصور وإيصال الدفع؟»","\"Good morning. Did you bring the photos and the payment receipt?\""],
+["«Sì, ecco. E questo è il vecchio passaporto.»","«أيوه، اتفضلي. وده الباسبور القديم.»","\"Yes, here. And this is the old passport.\""],
+["L'impiegata controlla i dati: nome, data di nascita, indirizzo.","الموظفة بتراجع البيانات: الاسم، تاريخ الميلاد، العنوان.","The clerk checks the details: name, date of birth, address."],
+["Poi prende le impronte digitali.","وبعدين بتاخد البصمات.","Then she takes his fingerprints."],
+["«Il nuovo passaporto sarà pronto tra circa un mese.»","«الباسبور الجديد هيبقى جاهز بعد حوالي شهر.»","\"The new passport will be ready in about a month.\""],
+["Ahmed è contento: è stato più facile del previsto!","أحمد مبسوط: كانت أسهل مما كان متوقع!","Ahmed is happy: it was easier than expected!"]],
+words:[["rinnovare","يجدد","to renew"],["l'appuntamento","الميعاد","appointment"],["la ricevuta","الإيصال","receipt"],["le impronte digitali","البصمات","fingerprints"],["pronto","جاهز","ready"]],
+questions:[["A che ora è l'appuntamento?",["Alle nove","Alle dieci","Alle undici","Alle due"],1],["Che cosa prende l'impiegata alla fine?",["Le impronte digitali","Il caffè","I soldi","Il telefono"],0],["Quando sarà pronto il passaporto?",["Domani","Tra una settimana","Tra circa un mese","Tra un anno"],2]]},
+
+{ar:"مكالمة مع بابا",title:"Ciao papà!",sentences:[
+["«Pronto, papà? Sono io!»","«ألو، بابا؟ أنا!»","\"Hello, dad? It's me!\""],
+["«Ciao, tesoro! Come stai?»","«أهلاً يا حبيبي! عامل إيه؟»","\"Hi, sweetheart! How are you?\""],
+["«Bene, grazie. Sto studiando l'italiano ogni giorno.»","«كويس، شكراً. بذاكر إيطالي كل يوم.»","\"Fine, thanks. I'm studying Italian every day.\""],
+["«Davvero? Bravo! Parli già molto bene.»","«بجد؟ برافو! بتتكلم كويس جداً من دلوقتي.»","\"Really? Well done! You already speak very well.\""],
+["«Ancora no, ma piano piano miglioro.»","«لسه، بس شوية شوية بتحسن.»","\"Not yet, but little by little I'm improving.\""],
+["«Quando parti per l'Italia?»","«هتسافر إيطاليا إمتى؟»","\"When are you leaving for Italy?\""],
+["«Tra quattro mesi. Devo rinnovare il passaporto.»","«بعد أربع شهور. لازم أجدد الباسبور.»","\"In four months. I have to renew my passport.\""],
+["«Se hai bisogno, chiamami. Ti aiuto io.»","«لو احتجت حاجة كلمني. أنا هساعدك.»","\"If you need anything, call me. I'll help you.\""],
+["«Grazie, papà. Ti voglio bene.»","«شكراً يا بابا. بحبك.»","\"Thanks, dad. I love you.\""],
+["«Anch'io. Un abbraccio forte!»","«وأنا كمان. حضن جامد!»","\"Me too. A big hug!\""]],
+words:[["Pronto?","ألو؟ (في التليفون)","Hello? (phone)"],["piano piano","شوية شوية","little by little"],["migliorare","يتحسن","to improve"],["avere bisogno","يحتاج","to need"],["Ti voglio bene","بحبك (للعيلة والصحاب)","I love you (family/friends)"]],
+questions:[["Che cosa studia il figlio?",["L'inglese","L'italiano","La matematica","Lo spagnolo"],1],["Quando parte per l'Italia?",["Domani","Tra due settimane","Tra quattro mesi","Tra un anno"],2],["Che cosa dice il papà?",["Non ti aiuto","Chiamami se hai bisogno","Non venire","Studia l'inglese"],1]]},
+
+{ar:"تايه في الشارع",title:"Mi sono perso",sentences:[
+["Sami è a Bologna per la prima volta.","سامي في بولونيا لأول مرة.","Sami is in Bologna for the first time."],
+["Cerca la stazione, ma non la trova.","بيدوّر على المحطة، بس مش لاقيها.","He's looking for the station but can't find it."],
+["Ferma una signora: «Scusi, dov'è la stazione?»","بيوقف ست: «لو سمحتي، المحطة فين؟»","He stops a lady: \"Excuse me, where is the station?\""],
+["«È vicina. Vada sempre dritto per duecento metri.»","«قريبة. امشي على طول ميتين متر.»","\"It's close. Go straight on for two hundred metres.\""],
+["«Poi al semaforo giri a destra.»","«وبعدين عند الإشارة لف يمين.»","\"Then at the traffic light turn right.\""],
+["«La stazione è lì, di fronte al parco.»","«المحطة هناك، قدام الجنينة.»","\"The station is there, opposite the park.\""],
+["«Scusi, può ripetere più piano?»","«معلش، ممكن تعيدي أبطأ؟»","\"Sorry, can you repeat more slowly?\""],
+["La signora ripete con pazienza e indica la strada con la mano.","الست بتعيد بصبر وتشاور على الطريق بإيدها.","The lady repeats patiently and points the way with her hand."],
+["«Grazie mille, è stata gentilissima!»","«شكراً جداً، حضرتك لطيفة جداً!»","\"Thanks a lot, you've been very kind!\""],
+["Dopo cinque minuti, Sami arriva alla stazione.","بعد خمس دقايق، سامي بيوصل المحطة.","Five minutes later, Sami arrives at the station."]],
+words:[["dritto","على طول","straight on"],["il semaforo","الإشارة","traffic light"],["girare a destra","يلف يمين","to turn right"],["di fronte a","قدام","opposite"],["Può ripetere?","ممكن تعيد؟","Can you repeat?"]],
+questions:[["In che città è Sami?",["Roma","Milano","Bologna","Napoli"],2],["Dove deve girare?",["Al semaforo, a destra","Al parco, a sinistra","Alla chiesa","Non deve girare"],0],["Dov'è la stazione?",["Dietro la chiesa","Di fronte al parco","Vicino al mare","In periferia"],1]]},
+
+{ar:"ماتش كورة مع الصحاب",title:"La partita",sentences:[
+["Sabato sera c'è la partita: Roma contro Milan.","السبت بالليل فيه ماتش: روما ضد ميلان.","Saturday night there's the match: Roma vs Milan."],
+["Luca e i suoi amici la guardano in un bar pieno di gente.","لوكا وصحابه بيتفرجوا عليه في بار زحمة.","Luca and his friends watch it in a crowded bar."],
+["Dopo dieci minuti, il Milan segna. «Ma dai! Non ci credo!»","بعد عشر دقايق، ميلان بيجيب جون. «لأ يا عم! مش مصدق!»","After ten minutes, Milan scores. \"Come on! I can't believe it!\""],
+["«Tranquillo, la partita è lunga», dice Paolo.","«اهدى، الماتش لسه طويل»، بيقول باولو.","\"Relax, the match is long,\" says Paolo."],
+["Nel secondo tempo la Roma pareggia. Il bar esplode!","في الشوط التاني روما بتعادل. البار بيولّع!","In the second half Roma equalises. The bar explodes!"],
+["«Che gol! Che figata!»","«إيه الجون ده! حاجة جامدة!»","\"What a goal! So cool!\""],
+["All'ultimo minuto l'arbitro fischia un rigore per la Roma.","في آخر دقيقة الحكم بيصفّر بلانتي لروما.","In the last minute the referee gives Roma a penalty."],
+["Nessuno respira… gol!","محدش بيتنفس… جون!","Nobody breathes… goal!"],
+["Luca abbraccia tutti, anche gente che non conosce.","لوكا بيحضن الكل، حتى ناس ميعرفهمش.","Luca hugs everyone, even people he doesn't know."],
+["«Due a uno! Stasera offro io!»","«اتنين واحد! الليلة الحساب عليا!»","\"Two-one! Tonight it's on me!\""]],
+words:[["segnare","يجيب جون","to score"],["pareggiare","يعادل","to equalise"],["il rigore","البلانتي","penalty"],["Che figata!","حاجة جامدة! (عامية)","So cool! (slang)"],["Offro io","الحساب عليا","It's on me"]],
+questions:[["Chi gioca?",["Roma e Milan","Juve e Napoli","Inter e Lazio","Roma e Lazio"],0],["Come finisce la partita?",["1-1","2-1 per la Roma","2-1 per il Milan","0-0"],1],["Che cosa dice Luca alla fine?",["Vado a casa","Stasera offro io","Che noia","Non mi piace il calcio"],1]]},
+
+{ar:"في الصيدلية",title:"In farmacia",sentences:[
+["Sara si sveglia con mal di gola e un po' di febbre.","سارة بتصحى وزورها واجعها وعندها سخونية خفيفة.","Sara wakes up with a sore throat and a bit of a fever."],
+["Va in farmacia sotto casa.","بتروح الصيدلية اللي تحت البيت.","She goes to the pharmacy downstairs."],
+["«Buongiorno, ho mal di gola da ieri.»","«صباح الخير، زوري واجعني من امبارح.»","\"Good morning, I've had a sore throat since yesterday.\""],
+["«Ha anche la febbre?» chiede il farmacista.","«عندك سخونية كمان؟» بيسأل الصيدلي.","\"Do you also have a fever?\" asks the pharmacist."],
+["«Sì, trentasette e mezzo.»","«أيوه، سبعة وتلاتين ونص.»","\"Yes, thirty-seven and a half.\""],
+["«Allora le do queste pastiglie per la gola e un antipiretico.»","«طيب هديكي البستيلية دي للزور وخافض للحرارة.»","\"Then I'll give you these throat lozenges and a fever reducer.\""],
+["«Ne prenda una ogni otto ore, dopo i pasti.»","«خدي واحدة كل تمن ساعات، بعد الأكل.»","\"Take one every eight hours, after meals.\""],
+["«E se non passa?»","«ولو مخفّش؟»","\"And if it doesn't go away?\""],
+["«Se tra tre giorni sta ancora male, vada dal medico.»","«لو بعد تلات أيام لسه تعبانة، روحي للدكتور.»","\"If you still feel bad in three days, go to the doctor.\""],
+["Sara ringrazia, paga e torna a letto con un tè caldo.","سارة بتشكره، وتدفع، وترجع السرير مع شاي سخن.","Sara thanks him, pays, and goes back to bed with a hot tea."]],
+words:[["il mal di gola","وجع الزور","sore throat"],["la febbre","السخونية","fever"],["ogni otto ore","كل ٨ ساعات","every eight hours"],["dopo i pasti","بعد الأكل","after meals"],["stare male","يبقى تعبان","to feel bad"]],
+questions:[["Che problema ha Sara?",["Mal di testa","Mal di gola","Mal di pancia","Mal di denti"],1],["Ogni quante ore deve prendere la medicina?",["Ogni due ore","Ogni otto ore","Una volta al giorno","Ogni ora"],1],["Che cosa fa Sara alla fine?",["Va al lavoro","Torna a letto","Va al cinema","Va dal medico subito"],1]]},
+
+{ar:"سهرة شباب (عامية)",title:"Sabato sera",sentences:[
+["«Oh, che fai stasera?» scrive Giulia nel gruppo.","«إيه، هتعمل إيه الليلة؟» جوليا بتكتب في الجروب.","\"Hey, what are you doing tonight?\" Giulia writes in the group."],
+["«Boh, niente. Usciamo?» risponde Matteo.","«مش عارف، ولا حاجة. نخرج؟» بيرد ماتيو.","\"Dunno, nothing. Shall we go out?\" Matteo replies."],
+["«Dai, ci vediamo alle nove in piazza!»","«يلا، نتقابل الساعة تسعة في الميدان!»","\"Come on, let's meet at nine in the square!\""],
+["Alle nove e mezza arrivano tutti, come sempre in ritardo.","الساعة تسعة ونص الكل بيوصل، متأخرين زي العادة.","At half past nine everyone arrives, late as usual."],
+["Prendono uno spritz e chiacchierano per ore.","بياخدوا سبريتز ويرغوا لساعات.","They have a spritz and chat for hours."],
+["«Raga, ho una fame pazzesca. Pizza?»","«يا جماعة، أنا جعان موت. بيتزا؟»","\"Guys, I'm starving. Pizza?\""],
+["«Ci sta!» dicono tutti insieme.","«ماشي، تمام!» بيقولوا كلهم مع بعض.","\"Sounds good!\" they all say together."],
+["La pizzeria è piena, ma trovano un tavolo fuori.","البيتزيريا زحمة، بس بيلاقوا ترابيزة برا.","The pizzeria is full, but they find a table outside."],
+["Alla fine Matteo dice: «Vabbè, è tardi, io vado.»","في الآخر ماتيو بيقول: «ماشي، الوقت اتأخر، أنا ماشي.»","In the end Matteo says: \"OK, it's late, I'm off.\""],
+["«Ma che dici? La serata è appena cominciata!»","«بتقول إيه؟ السهرة لسه بادئة!»","\"What are you saying? The night has just started!\""]],
+words:[["Boh","مش عارف (عامية)","Dunno"],["Dai!","يلا! / بقى!","Come on!"],["Raga","يا جماعة (من ragazzi)","Guys"],["Ci sta!","ماشي / فكرة حلوة","Sounds good!"],["Vabbè","ماشي / خلاص","OK, whatever"]],
+questions:[["Dove si incontrano?",["In piazza","Al cinema","A casa di Giulia","Alla stazione"],0],["A che ora arrivano?",["Alle nove","Alle nove e mezza","Alle dieci","A mezzanotte"],1],["Che cosa mangiano?",["Sushi","Pasta","Pizza","Gelato"],2]]},
+
+{ar:"البلدية: تغيير العنوان",title:"All'anagrafe",sentences:[
+["Ahmed vuole cambiare indirizzo, quindi va all'anagrafe del Comune.","أحمد عايز يغيّر عنوانه، فبيروح مكتب السجل المدني في البلدية.","Ahmed wants to change his address, so he goes to the registry office."],
+["«Buongiorno, vorrei fare il cambio di residenza.»","«صباح الخير، عايز أعمل تغيير إقامة.»","\"Good morning, I'd like to change my residence.\""],
+["«Certo. Ha un documento d'identità?»","«أكيد. معاك بطاقة شخصية؟»","\"Of course. Do you have an ID?\""],
+["«Sì, ecco la carta d'identità e il codice fiscale.»","«أيوه، اتفضل البطاقة والكود الضريبي.»","\"Yes, here's my ID card and tax code.\""],
+["«Qual è il nuovo indirizzo?»","«إيه العنوان الجديد؟»","\"What's the new address?\""],
+["«Via Garibaldi, numero dodici, terzo piano.»","«شارع جاريبالدي، رقم ١٢، الدور التالت.»","\"Via Garibaldi, number twelve, third floor.\""],
+["L'impiegato compila il modulo e chiede una firma.","الموظف بيملا الاستمارة ويطلب إمضاء.","The clerk fills in the form and asks for a signature."],
+["«Nei prossimi giorni passerà un vigile per controllare.»","«في الأيام الجاية هييجي عسكري بلدية يتأكد.»","\"In the next few days an officer will come to check.\""],
+["«Deve essere a casa?» «Sì, o qualcuno che la conosce.»","«لازم أكون في البيت؟» «أيوه، أو حد يعرفك.»","\"Do I have to be home?\" \"Yes, or someone who knows you.\""],
+["Ahmed scrive il suo nome sul campanello appena torna a casa.","أحمد بيكتب اسمه على الجرس أول ما يرجع البيت.","Ahmed writes his name on the doorbell as soon as he gets home."]],
+words:[["il cambio di residenza","تغيير الإقامة","change of residence"],["il codice fiscale","الكود الضريبي","tax code"],["compilare il modulo","يملا الاستمارة","to fill in the form"],["la firma","الإمضاء","signature"],["il campanello","الجرس","doorbell"]],
+questions:[["Dove va Ahmed?",["In Questura","All'anagrafe","In banca","In farmacia"],1],["A che piano abita?",["Primo","Secondo","Terzo","Quinto"],2],["Chi passerà a casa?",["Un vigile","Il postino","Il papà","Un amico"],0]]},
+
+{ar:"غلطة مضحكة",title:"Un piccolo equivoco",sentences:[
+["Il primo giorno in Italia, Omar entra in una pasticceria.","أول يوم في إيطاليا، عمر بيدخل محل حلويات.","On his first day in Italy, Omar goes into a pastry shop."],
+["Vuole dire «Sono pieno», cioè che ha mangiato troppo.","عايز يقول إنه شبعان، يعني أكل كتير.","He wants to say he's full, meaning he's eaten too much."],
+["Ma la commessa gli offre un altro dolce e lui, confuso, dice: «No, grazie, sono pronto!»","بس البياعة بتعزم عليه بحلويات تانية، وهو متلخبط بيقول: «لأ شكراً، أنا جاهز!»","But the shop assistant offers him another cake and, confused, he says: \"No thanks, I'm ready!\""],
+["La commessa lo guarda strano: «Pronto per cosa?»","البياعة بتبصله باستغراب: «جاهز لإيه؟»","She looks at him strangely: \"Ready for what?\""],
+["Omar ride e prova di nuovo: «No, no… sono… pieno!»","عمر بيضحك ويحاول تاني: «لأ لأ… أنا… شبعان!»","Omar laughs and tries again: \"No, no… I'm… full!\""],
+["«Ah, ho capito! Allora gliene incarto uno per dopo?»","«آه، فهمت! طب ألفّلك واحدة لبعدين؟»","\"Ah, I get it! Shall I wrap one up for later then?\""],
+["Omar non sa dire di no ed esce con un vassoio di dolci.","عمر مش عارف يقول لأ، ويخرج بصينية حلويات.","Omar can't say no and leaves with a tray of cakes."],
+["La sera li porta alla famiglia che lo ospita.","بالليل بياخدها للعيلة اللي مستضيفاه.","In the evening he brings them to his host family."],
+["Tutti ridono quando racconta la storia.","الكل بيضحك لما بيحكي الحكاية.","Everyone laughs when he tells the story."],
+["«Vedi? Sbagliando si impara!» dice la nonna.","«شفت؟ من الغلط بنتعلم!» بتقول الجدة.","\"See? You learn by making mistakes!\" says the grandmother."]],
+words:[["sono pieno","أنا شبعان","I'm full"],["sono pronto","أنا جاهز","I'm ready"],["la commessa","البياعة","shop assistant"],["incartare","يلف (في ورق)","to wrap"],["Sbagliando si impara","من الغلط بنتعلم","You learn from mistakes"]],
+questions:[["Dove entra Omar?",["In una pasticceria","In banca","In un museo","In hotel"],0],["Che cosa dice per sbaglio?",["Sono stanco","Sono pronto","Sono pieno","Sono italiano"],1],["Che cosa dice la nonna?",["Che vergogna","Sbagliando si impara","Non mangiare dolci","Parla inglese"],1]]},
+
+{ar:"إيميل رسمي (B1)",title:"Una email formale",sentences:[
+["Gentile Ufficio Passaporti,","مكتب الباسبورات المحترم،","Dear Passport Office,"],
+["vi scrivo in merito al mio appuntamento previsto per lunedì 14 alle ore 10.","بكتبلكم بخصوص ميعادي المحدد يوم الاتنين ١٤ الساعة ١٠.","I'm writing regarding my appointment scheduled for Monday the 14th at 10."],
+["Purtroppo, a causa di un ritardo del mio volo, non potrò essere presente.","للأسف، بسبب تأخير الطيارة، مش هقدر أحضر.","Unfortunately, due to a flight delay, I won't be able to attend."],
+["Vorrei quindi sapere se sarebbe possibile spostare l'appuntamento.","فحابب أعرف لو ممكن أغيّر الميعاد.","So I'd like to know if it would be possible to move the appointment."],
+["Sarei disponibile in qualsiasi giorno della settimana successiva.","أنا متاح أي يوم في الأسبوع اللي بعده.","I'd be available any day the following week."],
+["Vi allego una copia del mio vecchio passaporto e della ricevuta di pagamento.","مرفقلكم نسخة من الباسبور القديم وإيصال الدفع.","I attach a copy of my old passport and the payment receipt."],
+["Resto in attesa di una vostra gentile risposta.","في انتظار ردكم.","I look forward to your kind reply."],
+["Ringrazio anticipatamente per la disponibilità.","شكراً مقدماً على تعاونكم.","Thank you in advance for your help."],
+["Cordiali saluti,","مع خالص التحية،","Kind regards,"],
+["Ahmed","أحمد","Ahmed"]],
+words:[["in merito a","بخصوص","regarding"],["purtroppo","للأسف","unfortunately"],["spostare","يغيّر ميعاد / ينقل","to move, reschedule"],["allegare","يرفق","to attach"],["Cordiali saluti","مع خالص التحية","Kind regards"]],
+questions:[["Perché scrive Ahmed?",["Per spostare l'appuntamento","Per comprare un biglietto","Per prenotare un hotel","Per lamentarsi del cibo"],0],["Perché non può andare?",["È malato","Il volo è in ritardo","Ha perso il passaporto","Non ha soldi"],1],["Che cosa allega?",["Una foto della famiglia","Il vecchio passaporto e la ricevuta","Un biglietto del treno","Niente"],1]]}
+];
+function sbOpen(i){const x=SB[i];story={title:x.title,sentences:x.sentences.map(r=>({it:r[0],ar:r[1],en:r[2]})),words:x.words.map(r=>({it:r[0],ar:r[1],en:r[2]})),questions:x.questions.map(r=>({q:r[0],opts:r[1],a:r[2]})),ans:{},sb:i};S.stories=(S.stories||0)+1;D().st=(D().st||0)+1;save();checkDay();drawStory();top()}
+
+const TOP=[["يوم عادي في مدينة إيطالية","a normal day in an Italian city","neutral"],["في الكويستورا","a man renewing his passport at the Questura","formal"],["مكالمة مع بابا","a phone call between a son in London and his Italian-speaking father","informal"],["ماتش كورة مع الصحاب","watching a football match with friends at a bar","slang"],["سهرة شباب (عامية)","young friends going out on a Saturday night, full of everyday slang","slang"],["إيميل رسمي لمكتب","a formal email to an office asking to change an appointment, written as a short letter","formal"],["أكل وعزومة عند عيلة إيطالية","a Sunday lunch with an Italian family","informal"],["حكاية مضحكة","a funny misunderstanding of a foreigner in Italy","informal"],["خبر بسيط","a short simple news story about a city event","neutral"]];
+let story=null,stBusy=false;
+function stLevel(){const w=week();return w<=3?"A1 (very simple, present tense, short sentences)":w<=9?"A2 (simple, present, passato prossimo and imperfetto)":w<=17?"B1 (natural, mixed tenses, some idioms)":"B2 (rich, natural, idioms, congiuntivo and hypotheticals)"}
+async function genStory(i){
+  if(!sample||stBusy)return;stBusy=true;story=null;$("#stNote").textContent="";drawStory();
+  const t=TOP[i];
+  const q=`Write a short Italian text for a learner whose native language is Egyptian Arabic (he also speaks English). Topic: ${t[1]}. Register: ${t[2]==="slang"?"colloquial, with common Italian slang and spoken expressions":t[2]==="formal"?"formal (Lei, condizionale)":t[2]}. Level: ${stLevel()}. 8 to 12 sentences, natural and interesting, not a list.
+Reply with ONLY one JSON object:
+{"title":"Italian title","sentences":[{"it":"one Italian sentence","ar":"its meaning in Egyptian Arabic","en":"its meaning in English"}],"words":[{"it":"useful word or expression from the text","ar":"meaning in Egyptian Arabic","en":"meaning in English"}],"questions":[{"q":"comprehension question in Italian","opts":["four short Italian options"],"a":0}]}
+Give 5 words and 3 questions; "a" is the index of the right option.`;
+  try{const r=await sample(q,{cache:false});const v=parseJ(r.text||"");if(!Array.isArray(v.sentences)||!v.sentences.length)throw 0;story=v;story.ans={};S.stories=(S.stories||0)+1;D().st=(D().st||0)+1;save();checkDay()}
+  catch(e){$("#stNote").textContent=e&&e.code==="rate_limited"?"استنى دقيقة وجرب تاني.":"معرفتش أكتب القصة. جرب تاني."}
+  stBusy=false;drawStory();
+}
+function drawStory(){
+  const el=$("#story");
+  if(stBusy){el.innerHTML='<div class="card empty mut">بكتب لك القصة على قد مستواك…</div>';return}
+  if(!story){el.innerHTML=`<div class="card empty mut">${sample?"اختار موضوع من فوق وهكتب لك قصة جديدة كل مرة.":"اختار قصة من القصص الجاهزة اللي فوق."}</div>`;return}
+  const ss=story.sentences,ws=Array.isArray(story.words)?story.words:[],qs=Array.isArray(story.questions)?story.questions:[];
+  el.innerHTML=`<div class="card" style="text-align:start;max-width:860px"><h3 lang="it" style="font-size:26px">${esc(story.title||"")}</h3>
+  <div class="row" style="justify-content:flex-start;margin-top:4px"><button class="pri ico" data-st="all">${SPK}اسمع القصة كلها</button><button data-st="slow">ببطء</button><button data-st="tr">ورّيني الترجمة كلها</button></div>
+  <div class="story" dir="ltr">${ss.map((s,i)=>`<span class="sent" data-si="${i}" lang="it" tabindex="0" role="button">${esc(s.it||"")}</span> `).join("")}</div>
+  <div id="stTr" class="ar" style="min-height:2em;color:var(--blue)">دوس على أي جملة عشان تسمعها وتشوف معناها.</div>
+  ${ws.length?`<h3 style="margin-top:20px">كلمات من القصة</h3>${ws.map((w,i)=>`<div class="ph" style="grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);padding-inline:0"><button data-sw="${i}" aria-label="اسمع">${SPK}</button><div class="i" lang="it">${esc(w.it||"")}</div><div class="a">${esc(w.ar||"")}<div class="en">${esc(w.en||"")}</div></div></div>`).join("")}`:""}
+  ${qs.length?`<h3 style="margin-top:20px">فهمت؟</h3>${qs.map((q,i)=>{const a=story.ans[i];return `<div style="margin-bottom:14px"><div lang="it" style="font-size:19px">${esc(q.q||"")}</div><div class="opts">${(q.opts||[]).map((o,j)=>`<button data-sq="${i}" data-so="${j}" lang="it" class="${a!==undefined?(j===+q.a?"right":a===j?"wrongo":""):""}"${a!==undefined?" disabled":""}>${esc(o)}</button>`).join("")}</div></div>`}).join("")}`:""}
+  <div class="row" style="justify-content:flex-start"><button data-st="new">قصة تانية</button></div></div>`;
+}
+let stLast=0;
+function renderStories(){$("#stTopics").innerHTML=(sample?`<div class="small mut" style="width:100%">قصة جديدة يكتبها المدرس:</div>`+TOP.map((t,i)=>`<button data-tp="${i}">${esc(t[0])}</button>`).join(""):"")+`<div class="small mut" style="width:100%;margin-top:8px">قصص جاهزة (تشتغل من غير نت ذكي):</div>`+SB.map((t,i)=>`<button data-sb="${i}">📖 ${esc(t.ar)}</button>`).join("");drawStory()}
+$("#stTopics").addEventListener("click",e=>{const k=e.target.closest("[data-sb]");if(k){sbOpen(+k.dataset.sb);return}const b=e.target.closest("[data-tp]");if(b){stLast=+b.dataset.tp;genStory(stLast)}});
+function sentClick(sp){const s=story.sentences[+sp.dataset.si];document.querySelectorAll(".sent.on").forEach(x=>x.classList.remove("on"));sp.classList.add("on");$("#stTr").innerHTML=`${esc(s.ar||"")}<div class="en">${esc(s.en||"")}</div>`;say(s.it||"")}
+$("#story").addEventListener("click",e=>{if(!story)return;
+  const sp=e.target.closest("[data-si]");if(sp){sentClick(sp);return}
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.st==="all"||b.dataset.st==="slow"){say(story.sentences.map(s=>s.it).join(" ").slice(0,1900),b.dataset.st==="slow");return}
+  if(b.dataset.st==="tr"){$("#stTr").innerHTML=`${esc(story.sentences.map(s=>s.ar).join(" "))}<div class="en">${esc(story.sentences.map(s=>s.en||"").join(" "))}</div>`;return}
+  if(b.dataset.st==="new"){genStory(stLast);return}
+  if(b.dataset.sw!==undefined){say(story.words[+b.dataset.sw].it||"");return}
+  if(b.dataset.sq!==undefined){story.ans[+b.dataset.sq]=+b.dataset.so;drawStory()}});
+$("#story").addEventListener("keydown",e=>{const sp=e.target.closest("[data-si]");if(sp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sentClick(sp)}});
+
+/* ---------- pronunciation ---------- */
+const P={src:"known",q:[],i:0,heard:"",scored:false};
+const cleanT=t=>t.replace(/\([^)]*\)/g," ").replace(/\.\.\.|…/g," ").replace(/\s+/g," ").trim();
+const toks=t=>cleanT(t).replace(/'/g,"' ").split(/\s+/).filter(w=>norm(w));
+const numw=h=>h.replace(/\d+/g,m=>+m<10000?it(+m):m);
+function align(tgt,heard){
+  const T=toks(tgt).map(w=>({w,n:norm(w)})),H=norm(numw(heard)).split(" ").filter(Boolean);let p=0;
+  return T.map(t=>{let best=0,bj=-1,bl=1;for(let j=p;j<Math.min(H.length,p+4);j++){const v=sim(t.n,H[j]);if(v>best){best=v;bj=j;bl=1}if(j+1<H.length){const v2=sim(t.n,H[j]+H[j+1]);if(v2>best+.05){best=v2;bj=j;bl=2}}}
+    if(best>=.6&&bj>=0)p=bj+bl;return{w:t.w.replace(/[.,!?;:«»"]/g,""),n:t.n,h:best>=.4&&bj>=0?H.slice(bj,bj+bl).join(""):"",v:bj>=0?best:0}})}
+const pScore=rows=>rows.length?Math.round(rows.reduce((a,r)=>a+(r.v>=.4?r.v:0),0)/rows.length*100):0;
+function tipsFor(rows){
+  const out=new Set(),same=(f,a,b)=>f(a)===f(b);
+  rows.forEach(r=>{if(r.v>=.85)return;const t=r.n,h=r.h;
+    if(h){
+      if(/p/.test(t)&&same(x=>x.replace(/p/g,"b"),t,h))out.add(`«${r.w}»: حرف P مش B. اقفل شفايفك وطلّع هوا من غير ما أحبالك الصوتية تهتز.`);
+      if(/v/.test(t)&&(same(x=>x.replace(/v/g,"f"),t,h)||same(x=>x.replace(/v/g,"b"),t,h)))out.add(`«${r.w}»: حرف V زي «ڤ»: سنانك اللي فوق على شفتك التحتانية، وفيه صوت.`);
+      if(same(x=>x.replace(/e/g,"i"),t,h)&&t!==h)out.add(`«${r.w}»: E الإيطالي «إي» قصيرة، وI «ي» واضحة. متخلطش بينهم.`);
+      if(same(x=>x.replace(/o/g,"u"),t,h)&&t!==h)out.add(`«${r.w}»: O الإيطالي مفتوحة زي «أو»، وU زي «و» مضمومة.`);
+      if(/(.)\1/.test(t)&&same(x=>x.replace(/(.)\1/g,"$1"),t,h))out.add(`«${r.w}»: الحرف المتكرر (${t.match(/(.)\1/)[0]}) لازم تضغط عليه وتطوّله شوية.`);
+      if(h.length>=2&&t.startsWith(h)&&t.length-h.length<=2)out.add(`«${r.w}»: متاكلش آخر الكلمة. الإيطالي بينطق الحرف الأخير واضح.`);
+    }
+    if(/c[ei]/.test(t))out.add(`«${r.w}»: C قبل E أو I بتتنطق «تش» (ciao = تشاو).`);
+    if(/ch/.test(t))out.add(`«${r.w}»: CH بتتنطق «ك» (che = كي).`);
+    if(/g[ei]/.test(t)&&!/gh/.test(t))out.add(`«${r.w}»: G قبل E أو I بتتنطق «ج» زي جاكيت (giorno = جورنو).`);
+    if(/gn/.test(t))out.add(`«${r.w}»: GN بتتنطق «نْي» (bagno = بانْيو).`);
+    if(/gli/.test(t))out.add(`«${r.w}»: GLI بتتنطق «لْيي» بلسانك لازق في سقف بقك.`);
+    if(/sc[ei]/.test(t))out.add(`«${r.w}»: SC قبل E أو I بتتنطق «ش» (scendo = شيندو).`);
+  });
+  const l=[...out].slice(0,3);
+  if(!l.length&&rows.some(r=>r.v<.85))l.push("دوس على الكلمة اللي مش خضرا واسمعها ببطء، وكررها ٣ مرات قبل ما تجرب تاني.");
+  return l}
+function wordsH(rows){return rows.map((r,k)=>`<span class="pw ${r.v>=.85?"ok":r.v>=.6?"near":"bad"}" data-pw="${esc(r.w)}" role="button" tabindex="0">${esc(r.w)}</span>`).join(" ")}
+function judge(heard,target){const rows=align(target,heard),sc=pScore(rows);
+  return `<div lang="it" style="font-size:20px">${wordsH(rows)}</div><div>سمعتك بتقول: <b lang="it">${esc(heard)}</b></div><div class="score" style="color:${sc>=85?"var(--ok)":sc>=60?"var(--blue)":"var(--red)"}">${ar(sc)}٪ — ${sc>=85?"ممتاز!":sc>=60?"قريب، اسمع تاني وكرر":"حاول تاني ببطء"}</div>`}
+function pPool(){
+  if(P.src==="known"){const k=ALL.filter(c=>S.cards[c.id]);return k.length?k:ALL.filter(c=>c.u===U[0])}
+  if(P.src==="weak"){const pr=S.pron||{};const k=ALL.filter(c=>pr[c.id]!==undefined&&pr[c.id]<85).sort((a,b)=>pr[a.id]-pr[b.id]);return k.length?k:[]}
+  return ALL.filter(c=>c.u.id===P.src)}
+function pStart(){const pool=pPool();P.q=(U.some(u=>u.id===P.src)||P.src==="weak"?pool.slice():shuffle(pool.slice())).map(c=>c.id);P.i=0;P.heard="";P.scored=false}
+function renderPron(){
+  $("#pSrc").innerHTML=[["known","الجمل اللي اتعلمتها"],["weak","الجمل اللي نطقها محتاج شغل"]].concat(U.map(u=>[u.id,"درس: "+u.ar])).map(o=>`<option value="${o[0]}"${o[0]===P.src?" selected":""}>${esc(o[1])}</option>`).join("");
+  if(!P.q.length)pStart();drawPron()}
+function drawPron(){
+  const el=$("#pron");
+  if(!P.q.length){el.innerHTML=`<div class="card empty"><h3>مفيش جمل هنا لسه</h3><p>${P.src==="weak"?"لسه مفيش جمل غلطت في نطقها. اتمرن على الجمل اللي اتعلمتها الأول.":"اختار درس من القايمة."}</p></div>`;return}
+  const c=BY[P.q[P.i]],rows=P.heard?align(c.it,P.heard):null,sc=rows?pScore(rows):0,tips=rows?tipsFor(rows):[];
+  el.innerHTML=`<div class="card"><div class="meta">${esc(c.u.ar)} · ${ar(P.i+1)} من ${ar(P.q.length)}${(S.pron||{})[c.id]!==undefined?` · آخر مرة ${ar(S.pron[c.id])}٪`:""}</div>
+  <div class="big" lang="it" style="font-size:clamp(26px,4.4vw,40px)">${rows?wordsH(rows):toks(c.it).map(w=>`<span class="pw no" data-pw="${esc(w)}" role="button" tabindex="0">${esc(w)}</span>`).join(" ")}</div>
+  <div class="pr">${esc(c.pr)}</div><div class="ar" style="margin-top:6px">${esc(c.ar)}</div><div class="en">${esc(c.en)}</div>
+  <div class="row"><button class="ico" data-p="play">${SPK}اسمع</button><button data-p="slow">ببطء</button></div>
+  ${dict?`<div class="row"><button class="bigmic" data-p="mic" aria-label="قول الجملة">${MICI}</button></div><div class="small mut" style="margin-top:6px">دوس وقول الجملة. هيقف لوحده لما تسكت.</div>`:""}${!dict||dict.web?KB():""}
+  <div class="micnote"></div>
+  <div class="heard" id="pHeard">${P.heard?`سمعتك بتقول: <b lang="it">${esc(P.heard)}</b>`:""}</div>
+  ${rows?`<div class="score" style="font-size:28px;color:${sc>=85?"var(--ok)":sc>=60?"var(--blue)":"var(--red)"}">${ar(sc)}٪ — ${sc>=85?"ممتاز! Perfetto!":sc>=60?"قريب، صلّح الكلمات الملونة":"تاني ببطء، كلمة كلمة"}</div>${tips.length?`<div class="tips">${tips.map(t=>`<div>${esc(t)}</div>`).join("")}</div>`:""}<div class="row"><button data-p="again">تاني</button><button class="pri" data-p="next">اللي بعدها</button></div>`:`<div class="row"><button data-p="next">عدّيها</button></div>`}</div>`;
+}
+$("#pSrc").addEventListener("change",e=>{P.src=e.target.value;pStart();drawPron()});
+$("#pron").addEventListener("click",e=>{
+  const w=e.target.closest("[data-pw]");if(w){say(w.dataset.pw,true);return}
+  const b=e.target.closest("[data-p]");if(!b||!P.q.length)return;const c=BY[P.q[P.i]],x=b.dataset.p;act();
+  if(x==="play"||x==="slow"){say(c.it,x==="slow");return}
+  if(x==="mic"){mic(t=>{const h=$("#pHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;P.heard=t;const sc=pScore(align(c.it,t));S.pron=S.pron||{};S.pron[c.id]=sc;D().pr=(D().pr||0)+1;save();act();drawPron()});return}
+  if(x==="again"){P.heard="";drawPron();return}
+  if(x==="next"){P.i++;P.heard="";if(P.i>=P.q.length)pStart();drawPron();return}});
+$("#pron").addEventListener("keydown",e=>{const w=e.target.closest("[data-pw]");if(w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();say(w.dataset.pw,true)}});
+
+document.addEventListener("click",e=>{const w=e.target.closest("#learn [data-pw],#rev [data-pw]");if(w)say(w.dataset.pw,true)});
+/* ---------- capabilities ---------- */
+const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+use("tts").then(t=>{tts=t;fillVoices()});
+use("dictation").then(d=>d||webDict()).then(d=>{if(!d){if(tab==="pronuncia")renderPron();return}dict=d;document.body.classList.add("mic");redrawMic();
+  d.onPartial(({text})=>{micCb&&micCb((micBuf+" "+text).trim());if(text)micKick()});
+  d.onFinal(({text})=>{micBuf=(micBuf+" "+text).trim();micCb&&micCb(micBuf);micKick()});
+  d.onState(({state,reason})=>{listening=state!=="idle";if(state==="idle"&&reason==="unavailable"&&itOK){itOK=false;micNote("التعرّف على الكلام الإيطالي مش متاح لحسابك، فهسمعك بلغة جهازك. دوس تاني.")}document.body.classList.toggle("listening",listening);if(state==="idle"&&micEnd){const f=micEnd;micEnd=null;f(micBuf)}});
+  if(tab==="parla")renderTalk();if(tab==="pronuncia")renderPron()});
+use("sample").then(s=>{sample=s;if(tab==="parla")renderTalk();if(tab==="storie")renderStories();if(tab==="esami"&&!X)renderExams()});
+Promise.all([use("db"),use("user")]).then(async([db,us])=>{
+  if(!db||!us)return;
+  try{const id=await us.id();doc=db.doc("data/users/"+id+"/progress");stDoc=db.doc("status/"+id);const snap=await doc.get();
+    if(snap.exists){const r=JSON.parse(snap.data().json);if(r&&r.v&&(r.ts||0)>(S.ts||0)){S=Object.assign(fresh(),r);if(!S.per||S.per<10)S.per=15;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}route()}else if((S.ts||0)>(r.ts||0))push()}
+    else if(!(snap.metadata&&snap.metadata.fromCache)&&S.ts)push();
+    pushStatus();$("#syncNote").textContent="التقدم بيتحفظ في حسابك، فتقدر تكمل من الموبايل أو الكمبيوتر.";
+  }catch(e){doc=null}
+});
+
+$("#keys").innerHTML=KEYS.map(k=>`<div class="key"><b lang="it">${esc(k[0])}</b> = <b>${esc(k[1])}</b><div class="small mut" lang="it">${esc(k[2])}</div></div>`).join("");
+
+/* boot */
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>({sc:chat.sc,msgs:chat.msgs,exam:chat.exam}));
+const boot=d=>{if(d&&d.msgs){chat.sc=d.sc;chat.msgs=d.msgs;chat.exam=!!d.exam}route()};
+if(H&&H.ready)H.ready(boot);else boot(H&&H.data||{});
+}
+</script>
+</body>
+</html>
