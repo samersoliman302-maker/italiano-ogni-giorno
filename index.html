@@ -1029,6 +1029,7 @@ function renderToday(){
   else if(S.start<y&&!(S.days[y]&&S.days[y].ok))b=`<div class="banner warn">امبارح ضاع. عادي، بيحصل. بس النهاردة مش هينفع يضيع كمان. ابدأ بالخطوة الأولى بس، والباقي هييجي لوحده.</div>`;
   if(!done&&new Date().getHours()>=20)b+=`<div class="banner" style="background:var(--red);color:#fff">الساعة ${new Date().getHours()} بالليل ولسه مخلصتش. فاضل ${ar(st.filter(s=>!s.ok).length)} خطوات. ابدأ دلوقتي، حتى لو بأصغر خطوة.</div>`;
   if(S.pact)b+=`<div class="banner" style="border:2px dashed var(--line)">«${esc(S.pact)}»</div>`;
+  if(window.claude)b+=`<div class="banner" style="border:2px solid var(--line)"><b>عايز تذاكر من لينك GitHub كمان؟</b> <a id="toGH" href="${GH}" target="_blank" rel="noopener"><button class="pri">📲 انقل تقدّمي للينك GitHub</button></a><div class="small mut">هيفتح لينك GitHub ومعاه تقدّمك ومعلوماتك. افتحه من المتصفح اللي هتذاكر منه.</div></div>`;
   $("#banner").innerHTML=b;
   $("#mission").innerHTML=st.map((s,i)=>`<div class="step${s.ok?" done":""}"><div class="n">${s.ok?"✓":ar(i+1)}</div><div><h3>${s.t}</h3><div class="small mut">${s.s}</div><div class="bar"><i style="width:${Math.round(s.v*100)}%"></i></div></div><button class="${s.ok?"":"pri"}" data-go="${s.k}">${s.ok?"تاني":s.go}</button></div>`).join("");
   const w=week();
@@ -1046,7 +1047,7 @@ $("#per").addEventListener("change",e=>{S.per=+e.target.value;save();renderToday
 $("#me").addEventListener("change",e=>{S.me=e.target.value.trim();save()});
 $("#pact").addEventListener("change",e=>{S.pact=e.target.value.trim();save();renderToday()});
 
-$("#exBtn").addEventListener("click",()=>{const t=$("#exTxt");t.style.display="";t.readOnly=true;t.value="IOG1."+btoa(unescape(encodeURIComponent(JSON.stringify(S))));t.select();
+$("#exBtn").addEventListener("click",()=>{const t=$("#exTxt");t.style.display="";t.readOnly=true;t.value=expCode();t.select();
   const ok=()=>{$("#exMsg").textContent="اتنسخ ✓ ابعته لنفسك، وفي المكان التاني دوس «حط كود تقدّم» والزقه."};(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(ok).catch(()=>{try{document.execCommand("copy")?ok():$("#exMsg").textContent="حدد الكود وانسخه بإيدك."}catch(e){$("#exMsg").textContent="حدد الكود وانسخه بإيدك."}})});
 $("#imBtn").addEventListener("click",()=>{const t=$("#exTxt");if(t.style.display==="none"||t.readOnly){t.style.display="";t.readOnly=false;t.value="";t.placeholder="الزق الكود هنا ودوس «حط كود تقدّم» تاني";t.focus();$("#exMsg").textContent="";return}
   try{const v=t.value.trim();if(!v.startsWith("IOG1."))throw 0;const r=JSON.parse(decodeURIComponent(escape(atob(v.slice(5)))));if(!r||!r.v||!r.cards)throw 0;
@@ -1232,6 +1233,9 @@ async function turn(){
 }
 function gradeHtml(v){const er=Array.isArray(v.errors)?v.errors:[];return `<div class="msg grade"><h3 style="margin:0">نتيجة الامتحان: مستوى ${esc(v.level||"؟")} · ${esc(String(parseInt(v.score)||0))}٪</h3><p style="margin:6px 0"><b>كويس في:</b> ${esc(v.good||"")}</p><p style="margin:6px 0"><b>ذاكر:</b> ${esc(v.improve||"")}</p>${er.map(x=>`<div class="small" style="border-top:1px solid var(--line);padding-top:6px;margin-top:6px"><s lang="it">${esc(x.wrong||"")}</s> ← <b lang="it">${esc(x.right||"")}</b><br>${esc(x.why||"")}</div>`).join("")}</div>`}
 function sendMsg(){const t=$("#say").value.trim();if(!t||!chat.sc||chat.busy)return;if(chat.msgs.some(m=>m.role==="grade"))return;chat.msgs.push({role:"user",content:t});$("#say").value="";act();drawChat();if(chat.exam&&chat.msgs.filter(m=>m.role==="user").length>=6)grade();else turn()}
+const GH="https://samersoliman302-maker.github.io/italiano-ogni-giorno/";
+function expCode(){return "IOG1."+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+document.addEventListener("click",e=>{const a=e.target.closest("#toGH");if(a)a.href=GH+"#imp="+encodeURIComponent(expCode())},true);
 function ME(){return (S.me||"").trim().slice(0,400)}
 function vLevel(){const w=week();return w<=4?"A1 (absolute beginner): very short, very simple sentences, speak slowly":w<=9?"A2: simple everyday sentences, speak slowly and clearly":w<=17?"B1: natural but clear Italian":"B2: natural Italian at normal speed, including idioms"}
 function vText(){const sc=SC.find(x=>x.id===$("#vScen").value)||SC[0];
@@ -1662,6 +1666,11 @@ $("#keys").innerHTML=KEYS.map(k=>`<div class="key"><b lang="it">${esc(k[0])}</b>
 /* boot */
 const H=window.claude&&window.claude.hot;
 if(H&&H.snapshot)H.snapshot(()=>({sc:chat.sc,msgs:chat.msgs,exam:chat.exam}));
+(function hashImport(){const h=location.hash;if(!h.startsWith("#imp="))return;
+  try{const v=decodeURIComponent(h.slice(5));const r=JSON.parse(decodeURIComponent(escape(atob(v.slice(5)))));if(!v.startsWith("IOG1.")||!r||!r.v||!r.cards)throw 0;
+    if((Object.keys(S.cards).length===0&&!S.pact)||confirm("ده هيبدّل التقدّم اللي على المتصفح ده بتقدّمك اللي جاي من لينك Claude. موافق؟")){S=Object.assign(fresh(),r);if(!S.per||S.per<10)S.per=15;save();setTimeout(()=>alert("تم ✓ تقدّمك ومعلوماتك اتنقلوا هنا."),300)}}
+  catch(e){setTimeout(()=>alert("اللينك ده ناقص. ارجع للينك Claude ودوس «انقل تقدّمي» تاني."),300)}
+  history.replaceState(null,"",location.pathname+location.search+"#oggi")})();
 const boot=d=>{if(d&&d.msgs){chat.sc=d.sc;chat.msgs=d.msgs;chat.exam=!!d.exam}route()};
 if(H&&H.ready)H.ready(boot);else boot(H&&H.data||{});
 }
