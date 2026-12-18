@@ -263,6 +263,8 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}
     </div>
     <div>
       <h2>إعداداتك</h2>
+      <div class="field"><label for="me">عن نفسك (للمدرس والمحادثة الصوت، اكتبها بالإنجليزي أو العربي)</label>
+      <textarea id="me" rows="2" placeholder="مثلاً: I was born in Italy, I live abroad, I am going to Italy to renew my passport."></textarea><div class="small mut">بتتحفظ على جهازك بس.</div></div>
       <div class="field"><label>انقل تقدّمك لجهاز أو لينك تاني</label>
       <div class="row" style="justify-content:flex-start;margin:0"><button id="exBtn">انسخ كود تقدّمي</button><button id="imBtn">حط كود تقدّم</button></div>
       <textarea id="exTxt" rows="2" dir="ltr" style="display:none;font-size:12px;margin-top:6px"></textarea><p class="small mut" id="exMsg" style="margin:4px 0 0"></p></div>
@@ -925,10 +927,10 @@ const SC=[
 {id:"hotel",ar:"استقبال الفندق",en:"Hotel reception check-in. Booking name, nights, ID, breakfast, Wi-Fi, check-out time, a small problem in the room.",role:"the receptionist",f:1},
 {id:"farmacia",ar:"الصيدلية",en:"At a pharmacy. He feels unwell; ask about symptoms and suggest something simple.",role:"the pharmacist",f:1},
 {id:"papa",ar:"دردشة مع أبوك",en:"A relaxed phone chat with his father, who speaks Italian. Talk about the trip, family, food, football, work, what he did today. Be warm and encouraging.",role:"his father (papà)",f:0},
-{id:"amico",ar:"صاحب جديد في إيطاليا",en:"Meeting a young Italian at a café. Get to know each other: name, where from, born in Italy, grew up abroad, now in London, work, hobbies, plans in Italy.",role:"a friendly Italian of his age",f:0},
+{id:"amico",ar:"صاحب جديد في إيطاليا",en:"Meeting a young Italian at a café. Get to know each other: name, where from, where he is from, where he lives, work, hobbies, plans in Italy.",role:"a friendly Italian of his age",f:0},
 {id:"giovani",ar:"شباب في بار (عامية)",en:"Hanging out with young Italians at a bar on a Friday night. Use lots of everyday slang and colloquial expressions (figata, boh, dai, ci sta, vabbè, magari, che casino), joke and tease him in a friendly way.",role:"a group of young Italian friends",f:0},
 {id:"telefono",ar:"مكالمة رسمية: تغيير ميعاد",en:"A phone call to a public office to reschedule an appointment and ask for information. Very formal Italian: Lei, condizionale (potrebbe, sarebbe), formal phone phrases.",role:"an office employee on the phone",f:1},
-{id:"opinione",ar:"نقاش: قول رأيك",en:"A friendly debate: ask his opinion (life in London vs Italy, food, football, technology, family), politely disagree, make him justify with perché, secondo me, penso che + congiuntivo.",role:"an opinionated Italian friend",f:0},
+{id:"opinione",ar:"نقاش: قول رأيك",en:"A friendly debate: ask his opinion (life abroad vs Italy, food, football, technology, family), politely disagree, make him justify with perché, secondo me, penso che + congiuntivo.",role:"an opinionated Italian friend",f:0},
 {id:"libero",ar:"كلام حر عن يومك",en:"Free conversation about his day, his plans, his opinions. Ask follow-up questions.",role:"an Italian friend",f:0}];
 const MONO=[["Come ti chiami e di dove sei?","اسمك إيه وإنت منين؟"],["Cosa hai fatto ieri?","عملت إيه امبارح؟"],["Cosa mangi di solito a colazione?","بتفطر إيه عادة؟"],["Perché vai in Italia?","رايح إيطاليا ليه؟"],["Com'è la vita a Londra?","الحياة في لندن عاملة إزاي؟"],["Descrivi la tua famiglia.","احكي عن عيلتك"],["Cosa fai nel tempo libero?","بتعمل إيه في وقت فراغك؟"],["Com'è la tua città?","مدينتك عاملة إزاي؟"],["Cosa farai domani?","هتعمل إيه بكرة؟"],["Qual è il tuo piatto preferito?","أكلتك المفضلة إيه؟"],["Racconta il tuo lavoro.","احكي عن شغلك"]];
 const RESCUE=["Può ripetere, per favore?","Più piano, per favore.","Come si dice…?","Non ho capito.","Aspetta, fammi pensare.","Cioè…","E tu?"];
@@ -1033,7 +1035,7 @@ function renderToday(){
   $("#phases").innerHTML=PHASES.map(p=>`<div class="phase${w>=p[0]&&w<=p[1]?" cur":w>p[1]?" past":""}"><div class="small"><b>أسبوع ${ar(p[0])}–${ar(p[1])}</b></div><div class="track"><b>${p[2]}</b> · ${p[3]}</div></div>`).join("");
   const gi=G.find(g=>((S.gram||{})[g.id]||0)<80)||G[G.length-1],gb=(S.gram||{})[gi.id];
   $("#gSug").innerHTML=`<b>القاعدة اللي عليك دلوقتي:</b> <a href="#grammatica" data-gopen="${gi.id}">${esc(gi.ar)}</a>${gb!==undefined?` — آخر درجة ${ar(gb)}٪`:" — لسه مخلصتهاش"}`;
-  fillVoices();$("#trip").value=S.trip;$("#per").value=String(S.per);$("#pact").value=S.pact;
+  fillVoices();$("#trip").value=S.trip;$("#per").value=String(S.per);$("#pact").value=S.pact;$("#me").value=S.me||"";
 }
 $("#mission").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)location.hash=b.dataset.go});
 $("#trip").addEventListener("change",e=>{if(e.target.value){S.trip=e.target.value;save();top()}});
@@ -1041,6 +1043,7 @@ $("#voice").addEventListener("change",e=>{S.voice=e.target.value;save();say("Cia
 $("#rate").addEventListener("change",e=>{S.rate=+e.target.value;save()});
 $("#vTest").addEventListener("click",()=>say("Buongiorno! Devo rinnovare il passaporto. Quanto costa?"));
 $("#per").addEventListener("change",e=>{S.per=+e.target.value;save();renderToday()});
+$("#me").addEventListener("change",e=>{S.me=e.target.value.trim();save()});
 $("#pact").addEventListener("change",e=>{S.pact=e.target.value.trim();save();renderToday()});
 
 $("#exBtn").addEventListener("click",()=>{const t=$("#exTxt");t.style.display="";t.readOnly=true;t.value="IOG1."+btoa(unescape(encodeURIComponent(JSON.stringify(S))));t.select();
@@ -1182,7 +1185,7 @@ addEventListener("claude:export",e=>e.detail.setRows("#units",ALL.map(c=>({"ال
 /* ---------- talk ---------- */
 const chat={sc:null,msgs:[],busy:false,exam:false};
 function lvl(){const w=week();return w<=3?"absolute beginner (A0-A1): very short, slow, only high-frequency words, present tense":w<=9?"A1-A2: short simple sentences, present, passato prossimo, futuro":w<=17?"B1: natural everyday Italian, all common tenses, some idioms and slang":"B2: natural native speed, idioms, congiuntivo, hypotheticals, challenge him"}
-function prompt(sc){return `You are an Italian conversation partner for a learner who speaks Egyptian Arabic. He was born in Italy, grew up abroad and lives in London; he also speaks good English. He is already officially resident in Italy at his family's address (he may keep it or update it to a new address). He is preparing to go alone and renew his passport there, handling everything himself.
+function prompt(sc){return `You are an Italian conversation partner for a learner who speaks Egyptian Arabic. He also speaks good English.${ME()?" About him: "+ME():""} He is preparing to go alone and renew his passport there, handling everything himself.
 Scenario: ${sc.en}
 You play: ${sc.role}. Address him with ${sc.f?"Lei (formal)":"tu (informal)"}.
 His level: ${lvl()}.
@@ -1190,7 +1193,7 @@ Rules: speak only Italian in "it". Keep each turn to 1-2 short sentences and end
 Reply with ONLY one JSON object, no other text:
 {"it": "your line in Italian", "ar": "its translation in Egyptian Arabic", "en": "its translation in English", "fix": "if his LAST message had a real mistake: a short explanation in Egyptian Arabic plus the corrected Italian sentence; ignore accents and capitals; empty string if it was fine or if this is your first line", "try": "one short Italian sentence he could answer with next"}
 Start the scene now with your first line.`}
-function promptExam(sc){return `You are an examiner testing spoken Italian through a role-play. The candidate speaks Egyptian Arabic and English; he was born in Italy and lives in London.
+function promptExam(sc){return `You are an examiner testing spoken Italian through a role-play. The candidate speaks Egyptian Arabic and English; ${ME()?"about him: "+ME():""}
 Scenario: ${sc.en}
 You play: ${sc.role}. Address him with ${sc.f?"Lei":"tu"}.
 Rules: speak only natural Italian, 1-2 short sentences, then one question. Adjust difficulty to how well he answers. Never translate, never correct, never give hints.
@@ -1229,6 +1232,7 @@ async function turn(){
 }
 function gradeHtml(v){const er=Array.isArray(v.errors)?v.errors:[];return `<div class="msg grade"><h3 style="margin:0">نتيجة الامتحان: مستوى ${esc(v.level||"؟")} · ${esc(String(parseInt(v.score)||0))}٪</h3><p style="margin:6px 0"><b>كويس في:</b> ${esc(v.good||"")}</p><p style="margin:6px 0"><b>ذاكر:</b> ${esc(v.improve||"")}</p>${er.map(x=>`<div class="small" style="border-top:1px solid var(--line);padding-top:6px;margin-top:6px"><s lang="it">${esc(x.wrong||"")}</s> ← <b lang="it">${esc(x.right||"")}</b><br>${esc(x.why||"")}</div>`).join("")}</div>`}
 function sendMsg(){const t=$("#say").value.trim();if(!t||!chat.sc||chat.busy)return;if(chat.msgs.some(m=>m.role==="grade"))return;chat.msgs.push({role:"user",content:t});$("#say").value="";act();drawChat();if(chat.exam&&chat.msgs.filter(m=>m.role==="user").length>=6)grade();else turn()}
+function ME(){return (S.me||"").trim().slice(0,400)}
 function vLevel(){const w=week();return w<=4?"A1 (absolute beginner): very short, very simple sentences, speak slowly":w<=9?"A2: simple everyday sentences, speak slowly and clearly":w<=17?"B1: natural but clear Italian":"B2: natural Italian at normal speed, including idioms"}
 function vText(){const sc=SC.find(x=>x.id===$("#vScen").value)||SC[0];
   return `Let's practice spoken Italian by voice. Roleplay: you are ${sc.role||"an Italian"}. Situation: ${sc.en}
@@ -1236,7 +1240,7 @@ function vText(){const sc=SC.find(x=>x.id===$("#vScen").value)||SC[0];
 Rules:
 - Speak ONLY Italian. My level: ${vLevel()}.
 - Ask one thing at a time, then wait for my answer.
-- About me: Egyptian, born in Italy, grew up abroad, live in London, going to Italy alone to renew my Italian passport. I speak Egyptian Arabic and English.
+${ME()?"- About me: "+ME()+"\n":""}- I speak Egyptian Arabic and English.
 - If I make a mistake, repeat the correct sentence once in Italian ("Si dice: ..."), then continue.
 - If I say "aiuto", or speak Arabic or English, explain very briefly in Egyptian Arabic what you said and how I can answer, then continue in Italian.
 - Keep it going about 10 minutes; don't end the conversation yourself.
@@ -1528,7 +1532,7 @@ questions:[["Perché scrive Ahmed?",["Per spostare l'appuntamento","Per comprare
 ];
 function sbOpen(i){const x=SB[i];story={title:x.title,sentences:x.sentences.map(r=>({it:r[0],ar:r[1],en:r[2]})),words:x.words.map(r=>({it:r[0],ar:r[1],en:r[2]})),questions:x.questions.map(r=>({q:r[0],opts:r[1],a:r[2]})),ans:{},sb:i};S.stories=(S.stories||0)+1;D().st=(D().st||0)+1;save();checkDay();drawStory();top()}
 
-const TOP=[["يوم عادي في مدينة إيطالية","a normal day in an Italian city","neutral"],["في الكويستورا","a man renewing his passport at the Questura","formal"],["مكالمة مع بابا","a phone call between a son in London and his Italian-speaking father","informal"],["ماتش كورة مع الصحاب","watching a football match with friends at a bar","slang"],["سهرة شباب (عامية)","young friends going out on a Saturday night, full of everyday slang","slang"],["إيميل رسمي لمكتب","a formal email to an office asking to change an appointment, written as a short letter","formal"],["أكل وعزومة عند عيلة إيطالية","a Sunday lunch with an Italian family","informal"],["حكاية مضحكة","a funny misunderstanding of a foreigner in Italy","informal"],["خبر بسيط","a short simple news story about a city event","neutral"]];
+const TOP=[["يوم عادي في مدينة إيطالية","a normal day in an Italian city","neutral"],["في الكويستورا","a man renewing his passport at the Questura","formal"],["مكالمة مع بابا","a phone call between a son living abroad and his Italian-speaking father","informal"],["ماتش كورة مع الصحاب","watching a football match with friends at a bar","slang"],["سهرة شباب (عامية)","young friends going out on a Saturday night, full of everyday slang","slang"],["إيميل رسمي لمكتب","a formal email to an office asking to change an appointment, written as a short letter","formal"],["أكل وعزومة عند عيلة إيطالية","a Sunday lunch with an Italian family","informal"],["حكاية مضحكة","a funny misunderstanding of a foreigner in Italy","informal"],["خبر بسيط","a short simple news story about a city event","neutral"]];
 let story=null,stBusy=false;
 function stLevel(){const w=week();return w<=3?"A1 (very simple, present tense, short sentences)":w<=9?"A2 (simple, present, passato prossimo and imperfetto)":w<=17?"B1 (natural, mixed tenses, some idioms)":"B2 (rich, natural, idioms, congiuntivo and hypotheticals)"}
 async function genStory(i){
