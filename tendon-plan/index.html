@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خطة تقوية الأوتار والهامسترينج</title>
+<meta name="claude:search" content="Arabic home-workout planner for rehabilitating a hamstring tendon injury and strengthening tendons across the body. Browse staged exercises (isometric, isotonic, energy-storage), read how-to steps, rate each exercise easy/right/hard, log pain and keep notes. Looks like a clean dark-green fitness tracker with tabs and cards.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0f1713;--card:#17231d;--line:#27382f;--tx:#e9f2ec;--mut:#9bb3a5;--ac:#4ade80;--warn:#fbbf24;--bad:#f87171;--ok:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:22px 16px 10px;max-width:860px;margin:auto}
+h1{margin:0 0 4px;font-size:1.5rem}
+header p{margin:0;color:var(--mut);font-size:.95rem}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;max-width:860px;margin:auto}
+nav button{flex:0 0 auto;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:#06210f;border-color:var(--ac);font-weight:700}
+main{max-width:860px;margin:auto;padding:14px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h2,.card h3{margin:0 0 6px}
+.tag{display:inline-block;font-size:.75rem;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-inline-end:5px}
+.tag.s1{color:#7dd3fc;border-color:#7dd3fc}.tag.s2{color:var(--ac);border-color:var(--ac)}.tag.s3{color:var(--warn);border-color:var(--warn)}.tag.s4{color:#f0abfc;border-color:#f0abfc}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+select,textarea,input[type=range]{font:inherit}
+select,textarea{background:#0f1713;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+textarea{width:100%;min-height:62px;resize:vertical}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.ex-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ex-head h3{font-size:1.08rem}
+.en{color:var(--mut);font-size:.82rem;direction:ltr;text-align:right}
+.dose{background:#0f1713;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:.92rem}
+ol,ul{padding-inline-start:22px;margin:6px 0}
+.diff{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.diff button{background:#0f1713;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.diff button.on[data-d=easy]{background:#14532d;border-color:var(--ok)}
+.diff button.on[data-d=right]{background:#1e3a8a;border-color:#60a5fa}
+.diff button.on[data-d=hard]{background:#78350f;border-color:var(--warn)}
+.diff button.on[data-d=pain]{background:#7f1d1d;border-color:var(--bad)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ac);color:#06210f;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line);font-weight:400}
+.zone{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.zone div{border-radius:10px;padding:10px;font-size:.9rem}
+.z1{background:#14532d}.z2{background:#78350f}.z3{background:#7f1d1d}
+.note{border-inline-start:4px solid var(--warn);background:#1f1a0b;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:.93rem}
+.stage-line{display:flex;gap:10px;margin:10px 0}
+.stage-line .n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+.small{font-size:.85rem;color:var(--mut)}
+@media(max-width:520px){.zone{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🦵 خطة تقوية الأوتار والهامسترينج</h1>
+  <p>تأهيل وتر الهامسترينج أولاً، وبعدها أوتار الجسم كله — في البيت الأول ثم الجيم.</p>
+</header>
+<nav id="tabs">
+  <button data-t="plan" class="on">الخطة</button>
+  <button data-t="ex">التمارين</button>
+  <button data-t="pain">مقياس الألم</button>
+  <button data-t="log">سجلي وملاحظاتي</button>
+  <button data-t="src">المصادر</button>
+</nav>
+<main id="view"></main>
+
+<script>
+const EX=[
+// ---- HAMSTRING ----
+{id:'h1',area:'ham',st:1,pl:'home',gear:'بدون أدوات',ar:'ثبات جسر الرجل الواحدة',en:'Single-leg bridge hold',dose:'5 مرات × ثبات 45 ثانية، من 2 لـ 3 مرات في اليوم',
+ how:['نام على ضهرك، ركبتينك مثنيتين وقدميك على الأرض.','ارفع الحوض لحد ما الجسم من الكتف للركبة خط مستقيم.','ارفع رجل في الهوا وثبّت على الرجل التانية 45 ثانية.','نزّل وارتاح دقيقتين وكرر.'],
+ tip:'ضغط متوسط (حوالي 70% من قوتك). المفروض الألم يقل بعد التمرين مش يزيد.'},
+{id:'h2',area:'ham',st:1,pl:'home',gear:'بدون أدوات',ar:'ثبات الجسر بالرجل الممدودة (Long lever)',en:'Long-lever bridge hold',dose:'5 × 45 ثانية، عدة مرات في اليوم',
+ how:['زي الجسر العادي بس ابعد قدميك عن الجسم والرجلين شبه ممدودة.','ارفع الحوض وثبّت 45 ثانية، كعبك بيضغط في الأرض.'],
+ tip:'كل ما بعدت القدم زاد الحمل. ابدأ بمسافة قريبة وبعّد مع الوقت.'},
+{id:'h3',area:'ham',st:1,pl:'home',gear:'بدون أدوات',ar:'سحب الكعب للأرض بالرجل المستقيمة',en:'Isometric straight-leg pulldown',dose:'5 × 45 ثانية',
+ how:['اقعد على كرسي أو نام، رجل مستقيمة والكعب على الأرض.','اضغط الكعب في الأرض كأنك بتسحبه ناحية جسمك من غير ما تتحرك.','ثبّت الضغط 45 ثانية.'],
+ tip:'الحوض ثابت وماتنحنيش للأمام (عشان ماتزودش ثني الورك).'},
+{id:'h4',area:'ham',st:2,pl:'home',gear:'فوطة/سلايدر',ar:'ثني الرجل بالسحب (Slider leg curl)',en:'Supine slider leg curl',dose:'3–4 مجموعات × 8–15 عدة، 3 ثواني للنزول و3 للصعود، يوم آه ويوم لأ',
+ how:['نام على ضهرك، كعوبك على فوطة على أرض ناعمة.','ارفع الحوض (جسر) وافضل رافعه.','اسحب الكعبين ناحيتك ببطء (3 ثواني) وبعدين ابعدهم (3 ثواني).'],
+ tip:'لو صعب: اعمله برجل واحدة بعد ما تتقن الرجلين.'},
+{id:'h5',area:'ham',st:2,pl:'home',gear:'بدون أدوات',ar:'مد الورك وانت على بطنك',en:'Prone hip extension',dose:'3–4 × 8–15، إيقاع بطيء، يوم آه ويوم لأ',
+ how:['نام على بطنك ورجلك مستقيمة.','ارفع الرجل لفوق ببطء 3 ثواني من غير ما تقوس الضهر.','نزّلها 3 ثواني.'],
+ tip:'الحركة من الورك مش من أسفل الضهر. ممكن تضيف وزن للكاحل.'},
+{id:'h6',area:'ham',st:2,pl:'home',gear:'شنطة/دمبل',ar:'جسر بوزن',en:'Weighted bridge',dose:'3–4 × 8–15',
+ how:['جسر عادي والوزن (شنطة ضهر أو دمبل) على الحوض.','ارفع 3 ثواني وانزل 3 ثواني.'],tip:'ابدأ بوزن خفيف جدا وزوّد على أسابيع.'},
+{id:'h7',area:'ham',st:2,pl:'home',gear:'حد يثبّت رجليك / كنبة',ar:'نوردك (Nordic) بمساعدة',en:'Nordic hamstring exercise',dose:'3–4 × 8–15 (أو أقل لو صعب)',
+ how:['اركع على مرتبة وكعوبك مثبتة تحت كنبة أو حد ماسكها.','انزل بجسمك للأمام ببطء قدر ما تقدر وجسمك مستقيم من الركبة للراس.','اسند نفسك بإيديك واضغط ترجع.'],
+ tip:'تمرين قوي. ماتبدأش بيه غير لما الألم يبقى 0–3 من 10 في التمارين اللي قبله.'},
+{id:'h8',area:'ham',st:3,pl:'home',gear:'دمبل/شنطة',ar:'ديدلفت روماني (RDL)',en:'Romanian deadlift',dose:'3–4 × 8–15، إيقاع بطيء',
+ how:['وقف وركبتينك مفكوكتين شوية والوزن قدام فخدك.','ادفع الحوض لورا والضهر مستقيم والوزن قريب من رجلك.','انزل لحد ما تحس شد في الجزء الخلفي من الفخد (حوالي 70–90° ثني ورك)، وارجع بدفع الحوض لقدام.'],
+ tip:'ابدأ بمدى صغير وزوّده مع الوقت. ماتقوّسش ضهرك.'},
+{id:'h9',area:'ham',st:3,pl:'home',gear:'بدون أدوات',ar:'ضربة الحوض البطيئة (Slow hip thrust)',en:'Slow hip thrust',dose:'3–4 × 8–15',
+ how:['ضهرك على كنبة، قدميك على الأرض.','ادفع الحوض لفوق 3 ثواني وانزل 3 ثواني.'],tip:'زوّد وزن على الحوض تدريجيا.'},
+{id:'h10',area:'ham',st:3,pl:'home',gear:'كرسي/درجة',ar:'صعود درجة للأمام (Step-up)',en:'Forward step-up',dose:'3–4 × 8–15',
+ how:['حط قدمك على كرسي ثابت.','اطلع بقوة رجل واحدة وانزل ببطء.'],tip:'درجة أعلى = ثني ورك أكبر = حمل أكبر.'},
+{id:'h11',area:'ham',st:3,pl:'home',gear:'بدون أدوات',ar:'اللانجز بالمشي',en:'Walking lunges',dose:'3–4 × 8–15 لكل رجل',
+ how:['خطوة كبيرة للأمام وانزل الركبة الخلفية.','ادفع بالرجل الأمامية للوقوف واعمل الخطوة التانية.'],tip:'اللانجز العميق بيزود الضغط على الوتر. ابدأ بنزول قليل.'},
+{id:'h12',area:'ham',st:4,pl:'home',gear:'بدون أدوات',ar:'القفز الطويل المتتالي (Bounding)',en:'Bounding',dose:'جلسة من 3–4 تمارين × 3 مجموعات × 15–20، كل 3 أيام',
+ how:['قفزات كبيرة متتالية من رجل لرجل للأمام.'],tip:'للرياضات اللي فيها جري وقفز فقط. اليوم اللي بعدها اعمل المرحلة 1 لتهدئة الوتر.'},
+{id:'h13',area:'ham',st:4,pl:'gym',gear:'كيتل بيل',ar:'أرجحة الكيتل بيل',en:'Kettlebell swings',dose:'3 × 15–20، كل 3 أيام',
+ how:['وقفة واسعة، الكيتل بين رجليك.','ادفع الحوض لقدام بقوة ليرتفع الكيتل لمستوى الصدر.'],tip:'الحركة من الورك مش من الدراعات.'},
+{id:'h14',area:'ham',st:4,pl:'home',gear:'بدون أدوات',ar:'انقسام القفز بالتبديل',en:'Alternating split squat jumps',dose:'3 × 15–20',
+ how:['وضع لانج وبدّل الرجلين بقفزة خفيفة.'],tip:'اهبط بنعومة.'},
+{id:'h15',area:'ham',st:2,pl:'gym',gear:'جهاز',ar:'ثني الرجل بالجهاز',en:'Leg curl machine',dose:'3–4 × 8–15، 3 ثواني للنزول',
+ how:['اضبط الجهاز واثني الركبة ببطء وارجع ببطء.'],tip:'بديل نوردك أو السلايدر في الجيم.'},
+{id:'h16',area:'ham',st:3,pl:'gym',gear:'بار',ar:'ديدلفت روماني بالبار',en:'Barbell RDL',dose:'3–4 × 8–12',
+ how:['زي الـ RDL بالدمبل لكن بالبار قريب من الرجلين.'],tip:'زوّد الوزن بزيادات صغيرة.'},
+// ---- WHOLE BODY ----
+{id:'a1',area:'ach',st:1,pl:'home',gear:'درجة/سلم',ar:'ثبات رفع الكعب (وتر الأكيليس)',en:'Isometric calf hold',dose:'5 × 45 ثانية، 2–3 مرات يوميا',
+ how:['قف على طرف درجة وارفع الكعبين لنص الطريق.','ثبّت 45 ثانية.'],tip:'تمرين إضافي من عندي بنفس مبدأ البروتوكول (ثبات ثم حركة ثم طاقة).'},
+{id:'a2',area:'ach',st:2,pl:'home',gear:'درجة',ar:'رفع الكعب البطيء',en:'Slow heel raises',dose:'3–4 × 6–15 ببطء (3 ثواني صعود و3 نزول)، 3 مرات في الأسبوع، وزوّد الوزن تدريجيا (أسلوب Heavy Slow Resistance)',
+ how:['اطلع على أطراف أصابعك ببطء وانزل تحت مستوى الدرجة ببطء.','لما يسهل: رجل واحدة ثم وزن.'],tip:'في الجيم: Seated/Standing calf raise machine.'},
+{id:'k1',area:'knee',st:1,pl:'home',gear:'حيطة',ar:'الجلوس على الحيطة (وتر الركبة)',en:'Wall sit',dose:'5 × 45 ثانية، زاوية ركبة 30–60°',
+ how:['ضهرك على الحيطة وانزل لزاوية خفيفة (مش 90).','ثبّت 45 ثانية.'],tip:'نفس فكرة Spanish squat (محتاج استك) بس أسهل في البيت.'},
+{id:'k2',area:'knee',st:2,pl:'home',gear:'كرسي',ar:'سكوات / انقسام السكوات',en:'Squat / split squat',dose:'3–4 مجموعات من 15 عدة لحد 6 عدات بوزن أتقل',
+ how:['انزل ببطء وارجع بقوة وركبتك في اتجاه صوابعك.'],tip:'زوّد مدى النزول تدريجيا. في الجيم: Leg press / Hack squat.'},
+{id:'g1',area:'glut',st:1,pl:'home',gear:'مخدة',ar:'رفع الرجل على الجنب (ثبات)',en:'Isometric side-lying leg lift',dose:'5 × 45 ثانية',
+ how:['نام على جنبك ومخدة بين ركبتيك.','ارفع الرجل العليا شوية وثبّت.'],tip:'لتقوية أوتار الورك الجانبية (gluteal).'},
+{id:'g2',area:'glut',st:2,pl:'home',gear:'استك (اختياري)',ar:'المشي الجانبي',en:'Side stepping',dose:'1–2 × 5–10، 3 مرات في الأسبوع',
+ how:['وقفة نص سكوات واتحرك خطوات جانبية بالاستك حوالين الركبة.'],tip:'تجنب الوقوف "معلّق على ورك واحد" أو تشبيك الرجلين.'},
+{id:'w1',area:'arm',st:1,pl:'home',gear:'ترابيزة',ar:'ثبات رسغ لفوق (كوع التنس)',en:'Isometric wrist extension',dose:'5 × 45 ثانية',
+ how:['الدراع على ترابيزة والكف لتحت، ارفع الرسغ لفوق وقاوم بإيدك التانية وثبّت.'],tip:'تمرين إضافي من عندي لأوتار الدراع.'},
+{id:'w2',area:'arm',st:2,pl:'home',gear:'استك',ar:'دوران الكتف للخارج بالاستك',en:'Band external rotation',dose:'3 × 10–15 ببطء',
+ how:['الكوع ملزوق في جنبك، دور الساعد للخارج ببطء وارجع ببطء.'],tip:'لوتر الكتف (rotator cuff).'},
+{id:'w3',area:'arm',st:2,pl:'home',gear:'بدون أدوات',ar:'ضغط (Push-ups)',en:'Push-ups',dose:'3 × 8–15 ببطء',
+ how:['ابدأ من الركبة لو صعب، انزل 3 ثواني وارفع.'],tip:'في الجيم: Bench press / Dumbbell press.'}
+];
+const AREAS={ham:'هامسترينج',ach:'أكيليس/السمانة',knee:'ركبة',glut:'ورك جانبي',arm:'دراع/كتف'};
+const STG={1:'١ ثبات (isometric)',2:'٢ حركة بطيئة (isotonic)',3:'٣ ثني ورك أكبر',4:'٤ طاقة وقفز'};
+const DL={easy:'سهل 😀',right:'مناسب 👌',hard:'صعب 💪',pain:'بيوجع ⚠️'};
+let S={ex:{},tab:'plan',f:{area:'all',st:'all',pl:'all'},open:null};
+try{const r=localStorage.getItem('tendon-plan-v1');if(r)Object.assign(S.ex,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('tendon-plan-v1',JSON.stringify(S.ex))}catch(e){}};
+const E=id=>S.ex[id]||(S.ex[id]={diff:'',note:'',log:[]});
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function plan(){return `
+<div class="card"><h2>الفكرة باختصار</h2>
+<ul>
+<li><b>الراحة لوحدها مش بتعالج الوتر.</b> الوتر بيتقوى بالحمل التدريجي (تمارين)، مش بالراحة الكاملة.</li>
+<li>التمدد (stretching) ممكن يزعل الوتر عند الإصابة — <b>ماتعملوش إلا لو الدكتورة قالت</b>.</li>
+<li>التقدم على حسب <b>الألم والاستجابة</b> مش على حسب الأيام. المتوقع من 3 لـ 6 شهور للهامسترينج.</li>
+<li>الوتر ممكن ياخد 48–72 ساعة عشان يرد على الحمل، فراقب إحساسك تاني يوم.</li>
+<li>الصبر والانتظام أهم من الشدة.</li>
+</ul></div>
+
+<div class="card"><h2>مراحل الهامسترينج (الجزء العلوي من الفخد)</h2>
+<div class="stage-line"><div class="n">1</div><div><b>ثبات (Isometric)</b> — الهدف: تقليل الألم.<br><span class="small">5 × 45 ثانية، عدة مرات يوميا. ورك قريب من المستقيم. المفروض يريّح الألم فورا.</span></div></div>
+<div class="stage-line"><div class="n">2</div><div><b>حركة بطيئة بثني ورك قليل</b> — الهدف: قوة وحجم عضل.<br><span class="small">تبدأ لما الألم 0–3/10. 3–4 × 8–15 بإيقاع 3 ثواني، يوم آه ويوم لأ. المرحلة 1 في أيام الراحة.</span></div></div>
+<div class="stage-line"><div class="n">3</div><div><b>حركة بثني ورك أكبر (70–90°)</b> — RDL، هيب ثرست، لانج.<br><span class="small">تبدأ لما اللانج ماببقاش بيوجع (0–3/10).</span></div></div>
+<div class="stage-line"><div class="n">4</div><div><b>طاقة وقفز</b> — للجري والرياضات.<br><span class="small">3–4 تمارين × 3 × 15–20 كل 3 أيام، مع يوم ثبات (مرحلة 1) بعدها.</span></div></div>
+<div class="note"><b>تجنب في الأول:</b> الجلوس الطويل على سطح قاسي، والنزول العميق (سكوات/لانج عميق)، والتمدد الزيادة — ده بيضغط على الوتر.</div>
+</div>
+
+<div class="card"><h2>مسارك (من البيت للجيم)</h2>
+<table><tr><th>الفترة</th><th>التركيز</th></tr>
+<tr><td>أسابيع 1–3</td><td>مرحلة 1 يوميا + مرحلة 1 لباقي الأوتار (أكيليس، ركبة، ورك، دراع) 3 مرات أسبوعيا</td></tr>
+<tr><td>لما الألم 0–3</td><td>مرحلة 2: يوم تقوية ويوم ثبات متبادلين</td></tr>
+<tr><td>بعدين</td><td>مرحلة 3 + زيادة الوزن. وقتها ابدأ الجيم (ليج كيرل، RDL بالبار، ليج بريس، كالف ريز).</td></tr>
+<tr><td>أخيرا</td><td>مرحلة 4 لو محتاج جري/قفز</td></tr></table>
+<p class="small">لو ظهر ألم 6+ من 10 أو فضل بعد التمرين لتاني يوم: ارجع خطوة وخفف.</p></div>
+
+<div class="card"><p class="small">⚠️ ده موقع تنظيم وتتبع مبني على بروتوكولات NHS/تأهيل عامة، <b>مش بديل لخطة دكتورتك</b>. اللي اتضاف من أوتار الجسم الإضافية (أكيليس، دراع…) على نفس المبدأ بتصرّف. قول لدكتورتك قبل ما تبدأ المراحل المتقدمة.</p></div>`}
+
+function exList(){
+ const f=S.f,items=EX.filter(x=>(f.area=='all'||x.area==f.area)&&(f.st=='all'||x.st==f.st)&&(f.pl=='all'||x.pl==f.pl));
+ const sel=(k,o)=>`<select data-f="${k}">${Object.entries(o).map(([v,l])=>`<option value="${v}"${f[k]==v?' selected':''}>${l}</option>`).join('')}</select>`;
+ return `<div class="filters">${sel('area',{all:'كل الأوتار',...AREAS})}${sel('st',{all:'كل المراحل',...STG})}${sel('pl',{all:'بيت + جيم',home:'🏠 بيت',gym:'🏋️ جيم'})}</div>
+ <p class="small">${items.length} تمرين — دوس على التمرين للتفاصيل، وقيّم صعوبته.</p>`+
+ items.map(x=>{const e=E(x.id);return `<div class="card" id="c-${x.id}"><details${S.open==x.id?' open':''} data-id="${x.id}"><summary>
+ <div class="ex-head"><div><h3>${x.ar}</h3><div class="en">${x.en}</div></div>
+ <div><span class="tag s${x.st}">مرحلة ${x.st}</span><span class="tag">${x.pl=='home'?'🏠':'🏋️'}</span></div></div>
+ <div class="small">${AREAS[x.area]} · ${x.gear}${e.diff?' · تقييمك: '+DL[e.diff]:''}</div></summary>
+ <div class="dose">📌 ${x.dose}</div>
+ <ol>${x.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+ <div class="small">💡 ${x.tip}</div>
+ <div class="diff">${Object.entries(DL).map(([k,l])=>`<button data-d="${k}" data-id="${x.id}" class="${e.diff==k?'on':''}">${l}</button>`).join('')}</div>
+ <textarea data-note="${x.id}" placeholder="ملاحظاتك على التمرين (إحساس، عدات، وزن…)">${esc(e.note)}</textarea>
+ <div class="row" style="margin-top:8px"><label class="small">الألم الآن: <b id="pv-${x.id}">3</b>/10</label>
+ <input type="range" min="0" max="10" value="3" data-pr="${x.id}">
+ <button class="btn" data-done="${x.id}">✔ خلصته النهارده</button><span class="small">عدد مرات: ${e.log.length}</span></div>
+ </details></div>`}).join('')}
+
+function pain(){return `<div class="card"><h2>هل بحمّل الوتر زيادة؟</h2>
+<div class="zone"><div class="z1"><b>0–3 / 10</b><br>خفيف — كمّل وزوّد تدريجيا</div>
+<div class="z2"><b>4–5 / 10</b><br>ممكن يزعل — ارجع للمستوى المريح</div>
+<div class="z3"><b>6–10 / 10</b><br>شديد — وقف، سيب الأعراض تهدا وابدأ بشدة أقل</div></div>
+<p class="small">الوتر قد يتأخر في الرد 48–72 ساعة. راقب الصبح التالي كمان.</p></div>
+<div class="card"><h3>اختبار حمل يومي للهامسترينج</h3><p>كل يوم في نفس الوقت اعمل نفس التمرين الاختباري (مثلا جسر الرجل الواحدة) وسجّل الألم. المفروض الأعراض تهدا خلال 24 ساعة ومايزيدش الألم أسبوع ورا أسبوع. لو بيزيد: خفف الحمل.</p></div>
+<div class="card"><h3>قواعد للانتقال بين المراحل</h3><ul>
+<li>مرحلة 1 → 2: الألم بيقل بعد الثبات، وأقل من 3/10 مع حركة خفيفة.</li>
+<li>مرحلة 2 → 3: اللانج أو ثني الورك الأكبر ماوجعش (0–3).</li>
+<li>مرحلة 3 → 4: قوة كويسة وماحدش ألم تاني يوم بعد الحمل.</li></ul></div>`}
+
+function logView(){
+ const rows=EX.filter(x=>E(x.id).log.length||E(x.id).note||E(x.id).diff);
+ return `<div class="card"><h2>ملخصك</h2><p class="small">ابعت لي الملخص ده وأنا أظبط الخطة معاك (أزوّد/أخفّف حسب تقييمك).</p>
+ <button class="btn" id="copy">📋 انسخ الملخص</button> <button class="btn ghost" id="reset">مسح كل البيانات</button>
+ <textarea id="sum" readonly style="margin-top:10px;min-height:120px">${esc(summary())}</textarea></div>
+ ${rows.length?'<div class="card"><table><tr><th>التمرين</th><th>التقييم</th><th>مرات</th><th>آخر ألم</th></tr>'+rows.map(x=>{const e=E(x.id),l=e.log[e.log.length-1];return `<tr><td>${x.ar}</td><td>${e.diff?DL[e.diff]:'-'}</td><td>${e.log.length}</td><td>${l?l.p+'/10':'-'}</td></tr>`}).join('')+'</table></div>':'<div class="card small">لسه ماسجلتش حاجة. افتح تمرين وقيّمه.</div>'}`}
+function summary(){const t=EX.filter(x=>{const e=E(x.id);return e.log.length||e.note||e.diff}).map(x=>{const e=E(x.id),l=e.log.map(z=>z.d+' (ألم '+z.p+')').join('، ');return `• ${x.ar}: ${e.diff?DL[e.diff]:'بدون تقييم'}${l?' | '+l:''}${e.note?' | ملاحظة: '+e.note:''}`});return t.length?t.join('\n'):'لا بيانات بعد.'}
+
+
+function src(){return `<div class="card"><h2>المصادر ودرجة الثقة</h2>
+<p class="small">اتجمعت المعلومات من مصادر طبية معتمدة. الأدلة على الهامسترينج تحديدا لسه محدودة، والبروتوكولات معظمها إجماع خبراء.</p>
+<ul>
+<li><b>NHS Leicestershire Partnership</b> — الراحة لوحدها ماتعالجش، التمارين العلاج الأساسي، التمدد قد يزعل الوتر، تعافي بطيء ويحتاج صبر، ومقياس الألم 0–3 / 4–5 / 6–10. <a href="https://www.leicspart.nhs.uk/wp-content/uploads/2022/07/509-Tendinopathy.pdf">اللينك</a></li>
+<li><b>Orthodiv Tendinopathy Clinician Resource</b> — مراحل الهامسترينج (ثبات ← حركة ← ثني ورك أكبر ← طاقة) والجرعات، ومنها مراحل الركبة والورك الجانبي. <a href="https://www.orthodiv.org/wp-content/uploads/2021/10/Tendinopathy-Clinician-Resource-ENGLISH.pdf">اللينك</a></li>
+<li><b>Goom et al., JOSPT 2016</b> — المرجع السريري الأساسي للهامسترينج العلوي (تقييم وعلاج): المراجعة بتقول إنه ماكانش فيه تجارب عشوائية على التأهيل وقتها. <a href="https://research.monash.edu/en/publications/proximal-hamstring-tendinopathy-clinical-aspects-of-assessment-an/">ملخص</a></li>
+<li><b>IJSPT 2025 clinical commentary</b> — برنامج متعدد المراحل ومخصص للشخص، مع التنبيه إن الأدلة المقارنة محدودة. <a href="https://ijspt.scholasticahq.com/article/138308">اللينك</a></li>
+<li><b>Meta-analysis 2020 (BMJ Open Sport &amp; Exercise Med)</b> — التمارين الثابتة (isometric) <u>مش أفضل</u> من الحركية على المدى الطويل، لكنها مفيدة لبعض الناس ومسكّنة للألم مؤقتا، وتدخل ضمن برنامج تحميل تدريجي. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7406028/">اللينك</a></li>
+<li><b>Beyer et al., Am J Sports Med 2015</b> — تمارين التقوية البطيئة الثقيلة (HSR) للأكيليس نتيجتها كويسة زي برنامج Alfredson وأسهل في الالتزام. <a href="https://pubmed.ncbi.nlm.nih.gov/26018970/">اللينك</a></li>
+</ul>
+<div class="note"><b>ملاحظة صراحة:</b> تمارين الدراع (رسغ/كتف) وجزء من تمارين الأكيليس والبيت هي من عندي على نفس مبدأ التحميل التدريجي، مش منقولة حرفيا من ملف. اعرضها على دكتورتك. وكمان صفحة Oxford (الرابط التالت) اتشالت من موقعهم فماقدرتش أقرأها.</div></div>`}
+
+function render(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));
+ $('#view').innerHTML={plan,ex:exList,pain,log:logView,src}[S.tab]();
+ if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>({tab:S.tab,f:S.f}));
+}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.dataset.t){S.tab=t.dataset.t;render();scrollTo(0,0)}
+ else if(t.dataset.d){const x=E(t.dataset.id);x.diff=x.diff==t.dataset.d?'':t.dataset.d;S.open=t.dataset.id;save();render();$('#c-'+t.dataset.id)?.scrollIntoView({block:'nearest'})}
+ else if(t.dataset.done){const id=t.dataset.done,p=+document.querySelector(`[data-pr="${id}"]`).value;E(id).log.push({d:new Date().toLocaleDateString('ar-EG'),p});S.open=id;save();render()}
+ else if(t.id=='copy'){const v=$('#sum');v.select();try{navigator.clipboard.writeText(v.value);t.textContent='✔ اتنسخ'}catch(x){}}
+ else if(t.id=='reset'){if(t.dataset.sure){S.ex={};save();render()}else{t.dataset.sure=1;t.textContent='اضغط تاني للتأكيد'}}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.f){S.f[e.target.dataset.f]=e.target.value;render()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.note){E(t.dataset.note).note=t.value;save()}
+ if(t.dataset.pr)$('#pv-'+t.dataset.pr).textContent=t.value});
+document.addEventListener('toggle',e=>{if(e.target.dataset?.id&&e.target.open)S.open=e.target.dataset.id},true);
+const h=window.claude?.hot;
+if(h?.ready)h.ready(d=>{if(d?.tab)S.tab=d.tab;if(d?.f)S.f=d.f;render()});else render();
+</script>
+</body>
+</html>
