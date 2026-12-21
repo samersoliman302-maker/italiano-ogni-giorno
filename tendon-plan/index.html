@@ -60,6 +60,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
 <nav id="tabs">
   <button data-t="plan" class="on">الخطة</button>
   <button data-t="ex">التمارين</button>
+  <button data-t="sch">جدول 6 أسابيع 📅</button>
   <button data-t="stam">الاستامينا والكورة ⚽</button>
   <button data-t="pain">مقياس الألم</button>
   <button data-t="log">سجلي وملاحظاتي</button>
@@ -228,6 +229,39 @@ const PH=[
 ['4','تحمل + فترات','جري متواصل 30 ثم 60 دقيقة بشدة مريحة، + مرة أسبوعيا فترات: 4 × 4 دقايق جري صعب بينهم 3 دقايق مشي.','تكمل 45–60 دقيقة جري هادي من غير ما تنهار.'],
 ['5','رجوع للكورة','تمرير وركض خفيف ← تغيير اتجاهات ← سبرنت قصير 70% ثم أسرع ← لعب 20 ثم 40 ثم 60 دقيقة ← 90 ثم 120.','هامسترينج مرحلة 4 (قفز وسبرنت) من غير ألم. زوّد الوقت 10–15% أسبوعيا بس.']
 ];
+
+const DAYS=[
+['سبت','هامسترينج مرحلة 2','جسر ممدود/بوزن + سلايدر + مد الورك وانت على بطنك (3 × 8–12 ببطء)، وبعدها مشي سريع 20 د'],
+['أحد','أوتار الجسم: ثبات','وول سيت 5×45ث + ثبات سمانة 5×45ث + ثبات جلوتس جنبي + ثبات كتف ورسغ + مشي سريع 30 د'],
+['اثنين','هامسترينج ثبات + رجلين','جسر برجل واحدة ثبات 5×45ث + سكوات/انقسام بطيء + رفع سمانة بطيء (3 × 8–12)'],
+['تلات','راحة نشطة','مشي مريح 30–40 د. من غير تقوية'],
+['أربع','هامسترينج مرحلة 2/3','أسبوع 1–2: نفس السبت. من أسبوع 3: ضيف RDL خفيف (3 × 8–12) بشرط ألم ≤3'],
+['خميس','أوتار الجسم: حركة','أربية (ضغط مخدة)، قدم/كاحل بالاستك، كتف ورسغ ببطء، 3 × 10–15'],
+['جمعة','راحة','نوم كويس ومشي خفيف لو حابب']
+];
+const WK=[
+'أسبوع 1: خفيف. اتعلم الحركات، شدة 5–6 من 10، ماتبحثش عن الإرهاق.',
+'أسبوع 2: زوّد عدة أو مجموعة، لو الألم ≤3 وماوجعش تاني يوم.',
+'أسبوع 3: ضيف الوزن الخفيف، RDL خفيف، وزوّد الوزن 5–10% بس.',
+'أسبوع 4: الذروة. حمل متوسط (مش أقصى)، ماتجربش حاجة جديدة.',
+'أسبوع 5: ثبّت على نفس الحمل أو خفف 20% شوية. ركز على النوم والأكل.',
+'أسبوع 6 (آخر أسبوع): تخفيف: نص الحجم، خفيف، من غير تعب أو وجع عضلي. في آخر 2–3 أيام: مشي بس واتبع تعليمات الدكتور.'
+];
+function sch(){
+ let ck={};try{ck=JSON.parse(localStorage.getItem('sch-v1')||'{}')}catch(e){}
+ return `<div class="card"><h2>جدول 6 أسابيع (من النهارده)</h2>
+ <p class="small">الهدف: تبني قوة الأوتار وتحافظ على لياقتك بدون جري سريع أو تمدد. ممنوع في الفترة دي: السبرنت، التمدد، الجلوس الطويل على سطح قاسي، والجري لو بيوجع فوق 3/10.</p>
+ <div class="note">قبل أي إجراء طبي: اتبع تعليمات الدكتور حرفيا. لو فيه مواعيد جديدة هنظبط الجدول.</div></div>
+ <div class="card"><h3>الأسبوع النموذجي</h3><table>${DAYS.map(d=>`<tr><td><b>${d[0]}</b></td><td><b>${d[1]}</b><br><span class="small">${d[2]}</span></td></tr>`).join('')}</table>
+ <p class="small">قبل كل جلسة: 5 دقايق مشي + حركات مفاصل خفيفة (من غير تمدد ثابت). بعد التمرين: قيّم الألم، وراقب تاني يوم الصبح.</p></div>
+ ${WK.map((n,i)=>`<div class="card"><h3>${n.split(':')[0]}</h3><p class="small">${n.split(':').slice(1).join(':').trim()}</p>
+ <div class="row">${DAYS.map((d,j)=>{const k='w'+(i+1)+'d'+j;return `<label class="small"><input type="checkbox" data-ck="${k}"${ck[k]?' checked':''}> ${d[0]}</label>`}).join('')}</div></div>`).join('')}
+ <div class="card"><h3>قواعد التعديل</h3><ul>
+ <li>الألم أثناء التمرين ≤ 3/10 وبيهدا خلال 24 ساعة: كمّل وزوّد.</li>
+ <li>4–5/10 أو تاني يوم أسوأ: ارجع للحمل بتاع الأسبوع اللي فات.</li>
+ <li>6+/10: وقف اليوم ده وخفف. لو استمر أكتر من يومين اتصل بالدكتورة.</li>
+ <li>عدّل التقييمات في تبويب "التمارين" وأنا أظبط الجدول عليها.</li></ul></div>`}
+
 function stam(){
  let cur='0';try{cur=localStorage.getItem('stam-phase')||'0'}catch(e){}
  return `<div class="card"><h2>هدفك: تلعب ساعتين كورة من غير ما تنهار</h2>
@@ -283,7 +317,7 @@ function src(){return `<div class="card"><h2>المصادر ودرجة الثق�
 
 function render(){
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));
- $('#view').innerHTML={plan,ex:exList,stam,pain,log:logView,src}[S.tab]();
+ $('#view').innerHTML={plan,ex:exList,sch,stam,pain,log:logView,src}[S.tab]();
  if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>({tab:S.tab,f:S.f}));
 }
 document.addEventListener('click',e=>{
@@ -294,7 +328,8 @@ document.addEventListener('click',e=>{
  else if(t.id=='copy'){const v=$('#sum');v.select();try{navigator.clipboard.writeText(v.value);t.textContent='✔ اتنسخ'}catch(x){}}
  else if(t.id=='reset'){if(t.dataset.sure){S.ex={};save();render()}else{t.dataset.sure=1;t.textContent='اضغط تاني للتأكيد'}}
 });
-document.addEventListener('change',e=>{if(e.target.id=='ph'){try{localStorage.setItem('stam-phase',e.target.value)}catch(x){}render();return}
+document.addEventListener('change',e=>{if(e.target.dataset.ck){let c={};try{c=JSON.parse(localStorage.getItem('sch-v1')||'{}')}catch(x){}c[e.target.dataset.ck]=e.target.checked;try{localStorage.setItem('sch-v1',JSON.stringify(c))}catch(x){}return}
+ if(e.target.id=='ph'){try{localStorage.setItem('stam-phase',e.target.value)}catch(x){}render();return}
  if(e.target.dataset.f){S.f[e.target.dataset.f]=e.target.value;render()}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.note){E(t.dataset.note).note=t.value;save()}
