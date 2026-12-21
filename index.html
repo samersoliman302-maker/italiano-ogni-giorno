@@ -1061,9 +1061,11 @@ $("#imBtn").addEventListener("click",()=>{const t=$("#exTxt");if(t.style.display
   catch(e){$("#exMsg").textContent="الكود ده مش صح. اتأكد إنك نسخته كله."}});
 /* ---------- review ---------- */
 let RQ=[],rFlip=false,rPrac="",rRes="";
+function setPron(id,sc){S.pron=S.pron||{};S.pron[id]=sc;if(sc<85&&S.okw)delete S.okw[id]}
+function markEasy(id,on){S.okw=S.okw||{};if(on)S.okw[id]=1;else delete S.okw[id]}
 function learnedToday(){const t=today(),tm=addD(t,1),ids=new Set(D().nl||[]);ALL.forEach(c=>{const x=S.cards[c.id];if(x&&x[0]===1&&x[1]===tm)ids.add(c.id)});return [...ids].filter(id=>BY[id])}
 function pracSets(){const all=ALL.filter(c=>S.cards[c.id]).map(c=>c.id),pr=S.pron||{};
-  return {today:learnedToday(),weak:all.filter(id=>S.cards[id][0]<=1||(pr[id]!==undefined&&pr[id]<85)),all}}
+  return {today:learnedToday(),weak:all.filter(id=>!(S.okw||{})[id]&&(S.cards[id][0]<=1||(pr[id]!==undefined&&pr[id]<85))),all}}
 const PRN={today:"جمل النهاردة",weak:"الجمل الضعيفة",all:"كل اللي اتعلمته"};
 function pracBtns(){const ps=pracSets();return Object.keys(PRN).map(k=>`<button data-prac="${k}" ${ps[k].length?"":"disabled"}>${PRN[k]} (${ar(ps[k].length)})</button>`).join("")}
 function startPrac(k){RQ=shuffle(pracSets()[k].slice());rPrac=RQ.length?k:"";rFlip=false;rRes="";location.hash!=="#ripasso"?location.hash="ripasso":drawRev()}
@@ -1088,11 +1090,13 @@ $("#rev").addEventListener("click",e=>{
   if(b.id==="rPlay"||b.id==="rSlow"){say(c.it,b.id==="rSlow");return}
   if(b.id==="rMic"){act();mic(t=>{const h=$("#rHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;rRes=pRes(c,t);save();rFlip=true;drawRev()});return}
   if(rPrac&&/^r[012]$/.test(b.id)){const t=today(),cur=S.cards[c.id]||[1,t];
-    if(b.id==="r0"){RQ.push(RQ.shift());if(cur[1]>addD(t,1))S.cards[c.id]=[1,addD(t,1)]}else{RQ.shift();if(b.id==="r1"&&cur[1]>addD(t,2))S.cards[c.id]=[Math.max(1,cur[0]-1),addD(t,2)]}
+    if(b.id==="r0"){RQ.push(RQ.shift());markEasy(c.id,false);if(cur[1]>addD(t,1))S.cards[c.id]=[1,addD(t,1)]}
+    else if(b.id==="r1"){RQ.shift();markEasy(c.id,false);if(cur[1]>addD(t,2))S.cards[c.id]=[Math.max(1,cur[0]-1),addD(t,2)]}
+    else{RQ.shift();markEasy(c.id,true);if(cur[0]<2){const d=addD(t,I[2]);S.cards[c.id]=[2,cur[1]>d?cur[1]:d]}}
     if(b.id!=="r0")RQ=RQ.filter((x,i)=>i===RQ.indexOf(x));
     rFlip=false;rRes="";save();drawRev();top();return}
   if(/^r[012]$/.test(b.id)){const cur=S.cards[c.id]||[1,today()],bx=cur[0],t=today();
-    if(b.id==="r0"){S.cards[c.id]=[0,t];RQ.push(RQ.shift());D().f=(D().f||0)+1}else D().g=(D().g||0)+1;
+    if(b.id==="r0"){S.cards[c.id]=[0,t];RQ.push(RQ.shift());D().f=(D().f||0)+1;markEasy(c.id,false)}else{D().g=(D().g||0)+1;markEasy(c.id,b.id==="r2")}
     if(b.id==="r0"){}
     else if(b.id==="r1"){S.cards[c.id]=[Math.max(1,bx),addD(t,Math.max(1,Math.ceil(I[Math.max(1,bx)]/2)))];RQ.shift()}
     else{const nb=Math.min(bx+1,I.length-1);S.cards[c.id]=[nb,addD(t,I[nb])];RQ.shift()}
@@ -1100,13 +1104,13 @@ $("#rev").addEventListener("click",e=>{
     D().r++;rFlip=false;rRes="";save();drawRev();top()}
 });
 
-function pRes(c,t){const rows=align(c.it,t),sc=pScore(rows),tips=tipsFor(rows);S.pron=S.pron||{};S.pron[c.id]=sc;D().pr=(D().pr||0)+1;
+function pRes(c,t){const rows=align(c.it,t),sc=pScore(rows),tips=tipsFor(rows);S.pron=S.pron||{};setPron(c.id,sc);D().pr=(D().pr||0)+1;
   return `<div lang="it" style="font-size:22px">${wordsH(rows)}</div><div>سمعتك بتقول: <b lang="it">${esc(t)}</b></div><div class="score" style="font-size:26px;color:${sc>=85?"var(--ok)":sc>=60?"var(--blue)":"var(--red)"}">${sc>=85?"✓ صح! ":""}${ar(sc)}٪ — ${sc>=85?"Perfetto! نطقك مظبوط":sc>=60?"قريب، صلّح الكلمات الملونة ودوس المايك تاني":"لأ، اسمعها ببطء وقولها كلمة كلمة"}</div>${sc<85&&tips.length?`<div class="tips">${tips.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`:""}`}
 function KB(){return `<div class="kbbox"><div class="small" style="margin-top:12px"><b>اتكلم بمايك الكيبورد:</b> دوس في الخانة، وبعدين دوس 🎤 في الكيبورد وقول الجملة.</div><div class="inrow" style="grid-template-columns:minmax(0,1fr) auto"><input class="kbIn" lang="it" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="🎤 Parla qui…"><button class="pri" data-kb="1">صحّح نطقي</button></div><details class="small mut" style="margin-top:6px"><summary>الكيبورد بيكتب إنجليزي؟</summary>لازم تضيف كيبورد إيطالي مرة واحدة: Settings ← General ← Keyboard ← Keyboards ← Add New Keyboard ← Italiano. وبعدين وإنت بتتكلم، دوس على 🌐 أو دوس مطوّل على 🎤 واختار Italiano. على أندرويد: Gboard ← Languages ← Add Italiano.</details></div>`}
 function kbGo(inp){const v=(inp&&inp.value||"").trim();if(!v)return;act();
   if(tab==="nuove"){const c=BY[LQ[0]];if(!c)return;lRes=pRes(c,v);if(S.pron[c.id]>=85)lGood=true;save();drawLearn()}
   else if(tab==="ripasso"){const c=BY[RQ[0]];if(!c)return;rRes=pRes(c,v);save();rFlip=true;drawRev()}
-  else if(tab==="pronuncia"){const c=BY[P.q[P.i]];if(!c)return;P.heard=v;S.pron=S.pron||{};S.pron[c.id]=pScore(align(c.it,v));D().pr=(D().pr||0)+1;save();drawPron()}}
+  else if(tab==="pronuncia"){const c=BY[P.q[P.i]];if(!c)return;P.heard=v;S.pron=S.pron||{};setPron(c.id,pScore(align(c.it,v)));D().pr=(D().pr||0)+1;save();drawPron()}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-kb]");if(b){e.stopPropagation();kbGo(b.closest(".kbbox").querySelector(".kbIn"))}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("kbIn")){e.preventDefault();kbGo(e.target)}});
 document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("kbIn"))act()});
@@ -1643,7 +1647,7 @@ $("#pron").addEventListener("click",e=>{
   const w=e.target.closest("[data-pw]");if(w){say(w.dataset.pw,true);return}
   const b=e.target.closest("[data-p]");if(!b||!P.q.length)return;const c=BY[P.q[P.i]],x=b.dataset.p;act();
   if(x==="play"||x==="slow"){say(c.it,x==="slow");return}
-  if(x==="mic"){mic(t=>{const h=$("#pHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;P.heard=t;const sc=pScore(align(c.it,t));S.pron=S.pron||{};S.pron[c.id]=sc;D().pr=(D().pr||0)+1;save();act();drawPron()});return}
+  if(x==="mic"){mic(t=>{const h=$("#pHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;P.heard=t;const sc=pScore(align(c.it,t));S.pron=S.pron||{};setPron(c.id,sc);D().pr=(D().pr||0)+1;save();act();drawPron()});return}
   if(x==="again"){P.heard="";drawPron();return}
   if(x==="next"){P.i++;P.heard="";if(P.i>=P.q.length)pStart();drawPron();return}});
 $("#pron").addEventListener("keydown",e=>{const w=e.target.closest("[data-pw]");if(w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();say(w.dataset.pw,true)}});
