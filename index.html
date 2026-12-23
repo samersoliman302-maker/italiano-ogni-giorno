@@ -998,21 +998,29 @@ function fillVoices(){const el=$("#voice");if(!el)return;const cur=S.voice||"aut
   $("#vNote").textContent=itV.length?(good?"":"الأصوات الإيطالية اللي على جهازك عادية. لو عايز صوت أحسن، نزّل صوت إيطالي «Enhanced» أو «Premium» من إعدادات الجهاز (تحت).")+"":"مفيش صوت إيطالي متسطب على جهازك"+(tts?"، فهستخدم صوت Claude.":". نزّل صوت إيطالي من إعدادات الجهاز (الطريقة تحت في تبويب «الطريقة»).");
 }
 function webSay(t,r,name){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=r;const v=(name&&itV.find(v=>v.name===name))||itV[0];if(v)u.voice=v;s.speak(u)}catch(e){}}
-function say(t,slow){let clean=t.replace(/\.\.\.|…|\([^)]*\)/g,"").trim();const base=+(S.rate||0.9),r=slow?Math.max(.5,base-.35):base,pref=S.voice||"auto";
+let slowRun=0;
+function sayWords(t,pref){const run=++slowRun,words=t.replace(/[.,!?;:«»"]/g," ").split(/\s+/).filter(Boolean);
+  try{speechSynthesis.cancel()}catch(e){}
+  const useWeb=itV.length&&!pref.startsWith("c:"),wn=pref.startsWith("w:")?pref.slice(2):null,cv=pref.startsWith("c:")?pref.slice(2):null;
+  const one=w=>new Promise(res=>{if(useWeb||!tts){try{const u=new SpeechSynthesisUtterance(w);u.lang="it-IT";u.rate=.6;const v=(wn&&itV.find(v=>v.name===wn))||itV[0];if(v)u.voice=v;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,4000)}catch(e){res()}}
+    else Promise.all([tts.speak(w,Object.assign({language:"it",rate:.6},cv?{voice:cv}:{})).catch(()=>{}),new Promise(r=>setTimeout(r,350+w.length*120))]).then(res,res)});
+  (async()=>{for(const w of words){if(run!==slowRun)return;await one(w);if(run!==slowRun)return;await new Promise(r=>setTimeout(r,450))}})()}
+function say(t,slow){if(!slow)slowRun++;let clean=t.replace(/\.\.\.|…|\([^)]*\)/g,"").trim();const base=+(S.rate||0.9),r=slow?Math.max(.5,base-.35):base,pref=S.voice||"auto";
   try{tts&&tts.stop&&tts.stop()}catch(e){}
-  if(slow){try{speechSynthesis.cancel()}catch(e){}if(itV.length&&!pref.startsWith("c:")){webSay(clean,r,pref.startsWith("w:")?pref.slice(2):null);return}
-    clean=clean.split(/\s+/).join(", ")}
+  if(slow){sayWords(clean,pref);return}
   if(pref.startsWith("w:")){webSay(clean,r,pref.slice(2));return}
   const cv=pref.startsWith("c:")?pref.slice(2):null;
   if(tts&&(cv||!itV.some(v=>vq(v)>=2))){tts.speak(clean,Object.assign({language:"it",rate:r},cv?{voice:cv}:{})).catch(()=>webSay(clean,r));return}
   webSay(clean,r)}
-let micCb=null,micEnd=null,micBuf="",micLast="",listening=false;
+let micCb=null,micEnd=null,micBuf="",micLast="",micSeen="",micTgt="",micRaw="",micCap=null,micOn=false,listening=false;
+function micDone(){micOn=false;clearTimeout(micT);clearTimeout(micCap);micFinish();if(dict&&dict.active())dict.stop().catch(()=>{})}
 function micFinish(){if(!micEnd)return;const f=micEnd;micEnd=null;f((micBuf||micLast).trim())}
 let itOK=true,micAuto=false,micT=null;
 function micNote(t){document.querySelectorAll(".micnote").forEach(x=>x.textContent=t)}
-function mic(cb,end,auto){if(!dict)return;if(dict.active()){clearTimeout(micT);micFinish();dict.stop().catch(()=>{});return}micBuf="";micLast="";micCb=cb;micEnd=end;micAuto=auto!==false;clearTimeout(micT);micT=setTimeout(()=>{micFinish();if(dict&&dict.active())dict.stop().catch(()=>{})},12000);micNote("");
+function mic(cb,end,auto,target){if(!dict)return;if(dict.active()){micDone();return}micBuf="";micLast="";micSeen="";micTgt=target?norm(target):"";micRaw=target||"";micOn=true;micCb=cb;micEnd=end;micAuto=auto!==false;clearTimeout(micT);clearTimeout(micCap);if(end)micCap=setTimeout(micDone,10000);micNote("");
   dict.start(itOK?{language:"it"}:undefined).catch(e=>{const c=e&&e.code;if(c==="not_granted"){document.body.classList.remove("mic");micNote("الميكروفون مقفول للموقع ده. تقدر تفتحه من قايمة Permissions بتاعة الصفحة.")}else if(c==="unavailable"&&itOK){itOK=false;micNote("التعرّف على الكلام الإيطالي مش متاح لحسابك، فهسمعك بلغة جهازك. دوس تاني. النتيجة هتبقى أقل دقة.")}else if(c==="rate_limited")micNote("الميكروفون مشغول. استنى ثواني وجرب تاني.");else if(c&&c!=="stopped"&&c!=="dismissed")micNote("حصلت مشكلة في الميكروفون. جرب تاني.")})}
-function micKick(){if(!micAuto||!dict)return;clearTimeout(micT);micT=setTimeout(()=>{micFinish();if(dict.active())dict.stop().catch(()=>{})},1200)}
+function micGood(){const rows=align(micRaw,micLast);return rows.length&&pScore(rows)>=85&&rows[rows.length-1].v>=.6}
+function micKick(){if(!micAuto||!dict)return;const t=norm(micLast);if(micTgt&&(t===micTgt||t.endsWith(" "+micTgt)||micGood())){micDone();return}if(t===micSeen)return;micSeen=t;clearTimeout(micT);micT=setTimeout(micDone,1200)}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function sim(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return Math.max(0,1-p[n]/Math.max(m,n))}
 function judgeOld(heard,target){const s=Math.round(sim(heard,target)*100);const msg=s>=85?"ممتاز!":s>=60?"قريب، اسمع تاني وكرر":"حاول تاني ببطء";return `<div>سمعتك بتقول: <b lang="it">${esc(heard)}</b></div><div class="score" style="color:${s>=85?"var(--ok)":s>=60?"var(--blue)":"var(--red)"}">${s}٪ — ${msg}</div>`}
@@ -1091,7 +1099,7 @@ $("#rev").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||!RQ.length||b.dataset.prac)return;const c=BY[RQ[0]];
   if(b.id==="rFlip"){rFlip=true;drawRev();return}
   if(b.id==="rPlay"||b.id==="rSlow"){say(c.it,b.id==="rSlow");return}
-  if(b.id==="rMic"){act();mic(t=>{const h=$("#rHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;rRes=pRes(c,t);save();rFlip=true;drawRev()});return}
+  if(b.id==="rMic"){act();mic(t=>{const h=$("#rHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;rRes=pRes(c,t);save();rFlip=true;drawRev()},true,c.it);return}
   if(rPrac&&/^r[012]$/.test(b.id)){const t=today(),cur=S.cards[c.id]||[1,t];
     if(b.id==="r0"){RQ.push(RQ.shift());markEasy(c.id,false);if(cur[1]>addD(t,1))S.cards[c.id]=[1,addD(t,1)]}
     else if(b.id==="r1"){RQ.shift();markEasy(c.id,false);if(cur[1]>addD(t,2))S.cards[c.id]=[Math.max(1,cur[0]-1),addD(t,2)]}
@@ -1125,7 +1133,7 @@ function webDict(){const R=window.SpeechRecognition||window.webkitSpeechRecognit
       r.onstart=()=>{on=true;hs&&hs({state:"listening"})};
       r.onend=()=>{on=false;hs&&hs({state:"idle",reason:err||"stopped"});err=null};
       r.start()}catch(e){dict=null;document.body.classList.remove("mic");redrawMic()}res()})},
-    stop(){try{r&&r.stop()}catch(e){}return Promise.resolve()},active(){return on},onPartial(h){hp=h},onFinal(h){hf=h},onState(h){hs=h}}}
+    stop(){try{r&&r.stop()}catch(e){}const q=r;setTimeout(()=>{try{if(on&&q===r)q.abort()}catch(e){}},800);return Promise.resolve()},active(){return on},onPartial(h){hp=h},onFinal(h){hf=h},onState(h){hs=h}}}
 function redrawMic(){if(tab==="nuove"&&LQ.length)drawLearn();else if(tab==="ripasso"&&RQ.length)drawRev();else if(tab==="pronuncia")drawPron()}
 /* ---------- learn ---------- */
 let LQ=[],lPlays=0,lRes="",lGood=false;
@@ -1149,7 +1157,7 @@ $("#learn").addEventListener("click",e=>{
   const c=BY[LQ[0]];if(!c)return;
   if(b.id==="lPlay"||b.id==="lSlow"){say(c.it,b.id==="lSlow");lPlays++;drawLearn();return}
   if(b.id==="lMic"){act();mic(t=>{const h=$("#lHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;lRes=pRes(c,t);if(S.pron[c.id]>=85)lGood=true;
-    save();act();drawLearn()});return}
+    save();act();drawLearn()},true,c.it);return}
   if(b.id==="lOk"){S.cards[c.id]=[1,addD(today(),1)];D().n++;(D().nl=D().nl||[]).push(c.id);LQ.shift();lPlays=0;lRes="";lGood=false;save();drawLearn();top()}
 });
 
@@ -1650,7 +1658,7 @@ $("#pron").addEventListener("click",e=>{
   const w=e.target.closest("[data-pw]");if(w){say(w.dataset.pw,true);return}
   const b=e.target.closest("[data-p]");if(!b||!P.q.length)return;const c=BY[P.q[P.i]],x=b.dataset.p;act();
   if(x==="play"||x==="slow"){say(c.it,x==="slow");return}
-  if(x==="mic"){mic(t=>{const h=$("#pHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;P.heard=t;const sc=pScore(align(c.it,t));S.pron=S.pron||{};setPron(c.id,sc);D().pr=(D().pr||0)+1;save();act();drawPron()});return}
+  if(x==="mic"){mic(t=>{const h=$("#pHeard");if(h)h.innerHTML=`بسمعك: <b lang="it">${esc(t)}</b>`},t=>{if(!t)return;P.heard=t;const sc=pScore(align(c.it,t));S.pron=S.pron||{};setPron(c.id,sc);D().pr=(D().pr||0)+1;save();act();drawPron()},true,c.it);return}
   if(x==="again"){P.heard="";drawPron();return}
   if(x==="next"){P.i++;P.heard="";if(P.i>=P.q.length)pStart();drawPron();return}});
 $("#pron").addEventListener("keydown",e=>{const w=e.target.closest("[data-pw]");if(w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();say(w.dataset.pw,true)}});
@@ -1660,9 +1668,9 @@ document.addEventListener("click",e=>{const w=e.target.closest("#learn [data-pw]
 const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 use("tts").then(t=>{tts=t;fillVoices()});
 use("dictation").then(d=>d||webDict()).then(d=>{if(!d){if(tab==="pronuncia")renderPron();return}dict=d;document.body.classList.add("mic");redrawMic();
-  d.onPartial(({text})=>{micLast=(micBuf+" "+text).trim();micCb&&micCb(micLast);if(text)micKick()});
-  d.onFinal(({text})=>{micBuf=(micBuf+" "+text).trim();micLast=micBuf;micCb&&micCb(micBuf);micKick()});
-  d.onState(({state,reason})=>{listening=state!=="idle";if(state==="idle"&&reason==="unavailable"&&itOK){itOK=false;micNote("التعرّف على الكلام الإيطالي مش متاح لحسابك، فهسمعك بلغة جهازك. دوس تاني.")}document.body.classList.toggle("listening",listening);if(state==="idle")micFinish()});
+  d.onPartial(({text})=>{if(!micOn)return;micLast=(micBuf+" "+text).trim();micCb&&micCb(micLast);if(text)micKick()});
+  d.onFinal(({text})=>{if(!micOn)return;micBuf=(micBuf+" "+text).trim();micLast=micBuf;micCb&&micCb(micBuf);micKick()});
+  d.onState(({state,reason})=>{listening=state!=="idle";if(state==="idle"&&reason==="unavailable"&&itOK){itOK=false;micNote("التعرّف على الكلام الإيطالي مش متاح لحسابك، فهسمعك بلغة جهازك. دوس تاني.")}document.body.classList.toggle("listening",listening);if(state==="idle"){micOn=false;micFinish()}});
   if(tab==="parla")renderTalk();if(tab==="pronuncia")renderPron()});
 use("sample").then(s=>{sample=s;if(tab==="parla")renderTalk();if(tab==="storie")renderStories();if(tab==="esami"&&!X)renderExams()});
 Promise.all([use("db"),use("user")]).then(async([db,us])=>{
