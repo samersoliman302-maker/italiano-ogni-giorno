@@ -1013,14 +1013,14 @@ function say(t,slow){if(!slow)slowRun++;let clean=t.replace(/\.\.\.|…|\([^)]*\
   if(tts&&(cv||!itV.some(v=>vq(v)>=2))){tts.speak(clean,Object.assign({language:"it",rate:r},cv?{voice:cv}:{})).catch(()=>webSay(clean,r));return}
   webSay(clean,r)}
 let micCb=null,micEnd=null,micBuf="",micLast="",micSeen="",micTgt="",micRaw="",micCap=null,micOn=false,listening=false;
-function micDone(){micOn=false;clearTimeout(micT);clearTimeout(micCap);micFinish();if(dict&&dict.active())dict.stop().catch(()=>{})}
+function micDone(){micOn=false;micNote("");clearTimeout(micT);clearTimeout(micCap);micFinish();if(dict&&dict.active())dict.stop().catch(()=>{})}
 function micFinish(){if(!micEnd)return;const f=micEnd;micEnd=null;f((micBuf||micLast).trim())}
 let itOK=true,micAuto=false,micT=null;
 function micNote(t){document.querySelectorAll(".micnote").forEach(x=>x.textContent=t)}
-function mic(cb,end,auto,target){if(!dict)return;if(dict.active()){micDone();return}micBuf="";micLast="";micSeen="";micTgt=target?norm(target):"";micRaw=target||"";micOn=true;micCb=cb;micEnd=end;micAuto=auto!==false;clearTimeout(micT);clearTimeout(micCap);if(end)micCap=setTimeout(micDone,10000);micNote("");
+function mic(cb,end,auto,target){if(!dict)return;if(dict.active()){micDone();return}micBuf="";micLast="";micSeen=0;micTgt=target?norm(target):"";micRaw=target||"";micOn=true;micCb=cb;micEnd=end;micAuto=auto!==false;clearTimeout(micT);clearTimeout(micCap);if(end)micCap=setTimeout(micDone,target?Math.min(9000,3500+target.split(/\s+/).length*600):9000);micNote(end?"🎙️ بسمعك… لو خلصت ومقفلش، دوس المايك تاني وهيصحّح على طول.":"");
   dict.start(itOK?{language:"it"}:undefined).catch(e=>{const c=e&&e.code;if(c==="not_granted"){document.body.classList.remove("mic");micNote("الميكروفون مقفول للموقع ده. تقدر تفتحه من قايمة Permissions بتاعة الصفحة.")}else if(c==="unavailable"&&itOK){itOK=false;micNote("التعرّف على الكلام الإيطالي مش متاح لحسابك، فهسمعك بلغة جهازك. دوس تاني. النتيجة هتبقى أقل دقة.")}else if(c==="rate_limited")micNote("الميكروفون مشغول. استنى ثواني وجرب تاني.");else if(c&&c!=="stopped"&&c!=="dismissed")micNote("حصلت مشكلة في الميكروفون. جرب تاني.")})}
 function micGood(){const rows=align(micRaw,micLast);return rows.length&&pScore(rows)>=85&&rows[rows.length-1].v>=.6}
-function micKick(){if(!micAuto||!dict)return;const t=norm(micLast);if(micTgt&&(t===micTgt||t.endsWith(" "+micTgt)||micGood())){micDone();return}if(t===micSeen)return;micSeen=t;clearTimeout(micT);micT=setTimeout(micDone,1200)}
+function micKick(){if(!micAuto||!dict)return;const t=norm(micLast);if(micTgt&&(t===micTgt||t.endsWith(" "+micTgt)||micGood())){micDone();return}const n=t?t.split(" ").length:0;if(n<=micSeen)return;micSeen=n;clearTimeout(micT);micT=setTimeout(micDone,1100)}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function sim(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return Math.max(0,1-p[n]/Math.max(m,n))}
 function judgeOld(heard,target){const s=Math.round(sim(heard,target)*100);const msg=s>=85?"ممتاز!":s>=60?"قريب، اسمع تاني وكرر":"حاول تاني ببطء";return `<div>سمعتك بتقول: <b lang="it">${esc(heard)}</b></div><div class="score" style="color:${s>=85?"var(--ok)":s>=60?"var(--blue)":"var(--red)"}">${s}٪ — ${msg}</div>`}
